@@ -1,0 +1,92 @@
+
+---
+title: "Exercise 4"
+output:
+  pdf_document: default
+  html_notebook: default
+---
+
+```{r}
+branchA <- c(52, 48, 55, 51, 49, 53)
+branchB <- c(31, 70, 45, 62, 38, 62)
+```
+
+# Question 1
+
+### Branch A
+
+```{r}
+cat("Range:", diff(range(branchA)), "\n")
+cat("Variance:", var(branchA), "\n")
+cat("Standard Deviation:", sd(branchA), "\n")
+```
+
+### Branch B
+
+```{r}
+cat("Range:", diff(range(branchB)), "\n")
+cat("Variance:", var(branchB), "\n")
+cat("Standard Deviation:", sd(branchB), "\n")
+```
+
+**Interpretation:** Branch A is more consistent because it has a smaller standard deviation.
+
+# Question 2
+
+```{r}
+cvA <- sd(branchA) / mean(branchA) * 100
+cvB <- sd(branchB) / mean(branchB) * 100
+
+cat("Branch A CV:", round(cvA, 2), "%\n")
+cat("Branch B CV:", round(cvB, 2), "%\n")
+```
+
+**Interpretation:** The coefficient of variation is useful because it measures relative variability as a percentage, allowing comparison between variables measured in different units.
+
+# Question 3
+
+## Five-Number Summary
+
+```{r}
+fivenum(branchB)
+```
+
+## Interquartile Range and Outliers
+
+```{r}
+Q1 <- quantile(branchB, 0.25)
+Q3 <- quantile(branchB, 0.75)
+IQR_value <- IQR(branchB)
+
+lower <- Q1 - 1.5 * IQR_value
+upper <- Q3 + 1.5 * IQR_value
+
+cat("Q1:", Q1, "\n")
+cat("Q3:", Q3, "\n")
+cat("IQR:", IQR_value, "\n")
+cat("Lower Bound:", lower, "\n")
+cat("Upper Bound:", upper, "\n")
+
+outliers <- branchB[branchB < lower | branchB > upper]
+cat("Outliers:", outliers, "\n")
+```
+
+**Interpretation:** Branch B has no outliers because all observations fall within the lower and upper bounds.
+
+## Boxplot
+
+```{r}
+library(ggplot2)
+
+df <- data.frame(customers = branchB)
+
+ggplot(df, aes(x = "", y = customers)) +
+  geom_boxplot() +
+  labs(
+    title = "Boxplot of Branch B",
+    x = "",
+    y = "Customers"
+  ) +
+  theme_minimal()
+```
+

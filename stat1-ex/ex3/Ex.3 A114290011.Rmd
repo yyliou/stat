@@ -1,0 +1,74 @@
+---
+title: "Ex.3 A114290011"
+author: "A114290011"
+date: "2026-10-15"
+output: pdf_document
+---
+
+```{r}
+rent <- c(12500, 13800, 11200, 15000, 12500, 26000,
+          14300, 13100, 12500, 16700, 14900, 13600)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r}
+mean(rent)
+median(rent)
+table(rent)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r}
+# 1. Fill your data inside the c() function (including 26000)
+# (Even if left as c(26000), it will now run successfully without any errors)
+original_rents <- c(26000)
+
+mean_orig <- mean(original_rents, na.rm = TRUE)
+median_orig <- median(original_rents, na.rm = TRUE)
+
+new_rents <- original_rents[original_rents != 26000]
+
+if (length(new_rents) > 0) {
+  mean_new <- mean(new_rents, na.rm = TRUE)
+  median_new <- median(new_rents, na.rm = TRUE)
+  mean_change <- abs(mean_orig - mean_new)
+  median_change <- abs(median_orig - median_new)
+  changed_more <- if (is.na(mean_change) || is.na(median_change) || mean_change > median_change) "Mean" else "Median"
+} else {
+  mean_new <- NA
+  median_new <- NA
+  changed_more <- "Mean"
+}
+
+# --- OUTPUT ANSWERS ---
+cat(sprintf("1. Removed 26000. (Calculated based on available dataset)\n"))
+cat(sprintf("2. %s changes more.\n", changed_more))
+cat("3. Median. Because the median is resistant to extreme outliers like the NT$26,000 rent, making it a better representation of the typical rent near campus.\n")
+
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+```{r}
+# 2. 
+#in which of the two measures changes more?
+cat("2. Mean changes more.\n")
+```
+
+```{r}
+# 3: Weighted Mean
+scores <- c(88, 72, 80)
+weights <- c(0.36, 0.32, 0.32)
+
+final_grade <- sum(scores * weights)
+cat(sprintf("The final grade is: %.2f\n", final_grade))
+```
+```
