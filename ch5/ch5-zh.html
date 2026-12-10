@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="劉昱佑">
-  <meta name="dcterms.date" content="2026-10-08">
+  <meta name="dcterms.date" content="2026-12-10">
   <title>統計學</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -227,7 +227,7 @@
     </div>
 </div>
 
-  <p class="date">2026-10-08</p>
+  <p class="date">2026-12-10</p>
 </section>
 <section id="本章概覽" class="slide level2">
 <h2>本章概覽</h2>
@@ -275,11 +275,11 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>為隨機變數建構機率分配。</li>
-<li>求離散隨機變數的平均數、變異數、標準差與期望值。</li>
-<li>求二項實驗在 <span class="math inline">n</span> 次試驗中恰有 <span class="math inline">X</span> 次成功的精確機率。</li>
-<li>求二項分配變數的平均數、變異數與標準差。</li>
-<li>利用卜瓦松、超幾何、幾何與多項分配求各種變數結果的機率。</li>
+<li>建構離散隨機變數的機率分配，並檢查它是否成立。</li>
+<li>計算離散隨機變數的平均數、變異數、標準差與期望值。</li>
+<li>辨認二項實驗，並計算 <span class="math inline">n</span> 次試驗中恰有 <span class="math inline">X</span> 次成功的機率。</li>
+<li>計算二項隨機變數的平均數、變異數與標準差。</li>
+<li>判斷何時使用多項、卜瓦松、超幾何與幾何分配，並用來計算機率。</li>
 </ol>
 </div>
 </div>
@@ -292,7 +292,7 @@
 </section>
 <section id="隨機變數" class="slide level2">
 <h2>隨機變數</h2>
-<p>第1章將變數定義為「可以取不同數值的特徵或屬性」。由於本章的變數都與機率有關，因此稱為<strong>隨機變數</strong>。</p>
+<p>第1章的變數是指會隨觀察對象而改變的特徵。若變數的值來自機遇過程，例如擲三枚硬幣出現的正面個數，就稱為<strong>隨機變數</strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -302,7 +302,7 @@
 <p><strong>隨機變數</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>隨機變數</strong>是取值由機遇決定的變數。</p>
+<p><strong>隨機變數</strong>的數值取決於機遇實驗的結果。</p>
 </div>
 </div>
 </div>
@@ -316,8 +316,8 @@
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>離散變數</strong>的可能值個數有限，或雖為無限但可以<strong>計數</strong>——即能用 <span class="math inline">1, 2, 3, \ldots</span> 一一列舉。</li>
-<li><strong>連續變數</strong>可以取任意兩個給定數值之間區間內的所有值；它來自<strong>量測</strong>而非計數的資料。</li>
+<li><strong>離散</strong>隨機變數的值可以一一列出並<strong>計數</strong>，例如 <span class="math inline">0, 1, 2, \ldots</span>（遲到的包裹件數、正面個數）。</li>
+<li><strong>連續</strong>隨機變數可以取某個區間內的任何值，因為它是<strong>量測</strong>而來的（等候時間、重量、身高）。</li>
 </ul>
 </div>
 </div>
@@ -326,7 +326,7 @@
 </section>
 <section id="建構機率分配" class="slide level2">
 <h2>建構機率分配</h2>
-<p>投擲三枚硬幣，樣本空間為 TTT、TTH、THT、HTT、HHT、HTH、THH、HHH；若 <span class="math inline">X</span> 為正面的個數，則 <span class="math inline">X</span> 可取 <span class="math inline">0</span>、<span class="math inline">1</span>、<span class="math inline">2</span>、<span class="math inline">3</span>。</p>
+<p>投擲三枚硬幣，令 <span class="math inline">X</span> 為正面的個數。8 個等可能的結果為 TTT、TTH、THT、HTT、HHT、HTH、THH、HHH，所以 <span class="math inline">X</span> 可能是 <span class="math inline">0</span>、<span class="math inline">1</span>、<span class="math inline">2</span> 或 <span class="math inline">3</span>，機率如下：</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 20%">
@@ -363,7 +363,7 @@
 <p><strong>離散機率分配</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>離散機率分配</strong>由隨機變數可以取到的各個值，以及這些值所對應的機率組成。機率可由理論推導或由觀察取得。</p>
+<p><strong>離散機率分配</strong>列出離散隨機變數的每一個可能值及其機率。機率可以來自理論（例如公正的硬幣），也可以來自觀察到的相對次數。</p>
 </div>
 </div>
 </div>
@@ -379,13 +379,13 @@
 <p><strong>建構機率分配的步驟</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1</strong> 為變數的各個結果製作次數分配。</p>
-<p><strong>步驟 2</strong> 以各結果的次數除以總次數，求出每個結果的機率。</p>
-<p><strong>步驟 3</strong> 若需要繪圖，將結果放在 <span class="math inline">x</span> 軸、機率放在 <span class="math inline">y</span> 軸，為每個結果及其對應機率畫出垂直長條。</p>
+<p><strong>步驟 1</strong> 數出變數每個值出現的次數（次數表）。</p>
+<p><strong>步驟 2</strong> 把各次數除以總次數，得到 <span class="math inline">P(X)</span>。</p>
+<p><strong>步驟 3</strong> 要畫圖時，每個值畫一根垂直長條：值放在橫軸，長條高度就是它的機率。</p>
 </div>
 </div>
 </div>
-<p>離散機率分配可以用圖形、表格或公式呈現。</p>
+<p>機率分配可以用表格、圖形或公式呈現。</p>
 </section>
 <section id="example-5-1" class="slide level2">
 <h2>範例 5-1</h2>
@@ -414,7 +414,7 @@
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>整理資料</strong></p>
+<p><strong>準備資料</strong></p>
 <p>樣本空間為 <span class="math inline">1, 2, 3, 4, 5, 6, 7, 8</span>，每個結果的機率都是 <span class="math inline">\frac{1}{8} = 0.125</span>，因此分配如下。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a><span class="fu">data.frame</span>(<span class="at">X =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">8</span>, <span class="at">P =</span> <span class="fu">rep</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">8</span>, <span class="dv">8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -445,7 +445,7 @@
 <p><strong>投擲四枚硬幣</strong></p>
 </div>
 <div class="callout-content">
-<p>請以圖形表示投擲四枚硬幣時，出現正面個數的機率分配。</p>
+<p>投擲四枚硬幣。請畫出正面個數的機率分配圖。</p>
 <pre><code>Number of heads X      0      1      2      3      4
 Probability  P(X)    1/16   4/16   6/16   4/16   1/16</code></pre>
 <p>回到<a href="#/example-5-7">範例 5-7</a></p>
@@ -464,8 +464,8 @@ Probability  P(X)    1/16   4/16   6/16   4/16   1/16</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>整理資料</strong></p>
-<p><span class="math inline">X</span> 的各個值放在 <span class="math inline">x</span> 軸，<span class="math inline">P(X)</span> 的值放在 <span class="math inline">y</span> 軸。16 個等可能的結果中，出現 <span class="math inline">0, 1, 2, 3, 4</span> 個正面的方法數分別為 <span class="math inline">1, 4, 6, 4, 1</span>。</p>
+<p><strong>準備資料</strong></p>
+<p>16 個等可能的結果中，出現 <span class="math inline">0, 1, 2, 3, 4</span> 個正面的分別有 <span class="math inline">1, 4, 6, 4, 1</span> 種，所以 <span class="math inline">P(X)</span> 就是各方法數除以 16。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>coin_dist <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">X =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">P =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">16</span>)</span>
 <span id="cb4-2"><a href=""></a>coin_dist</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -493,7 +493,7 @@ Probability  P(X)    1/16   4/16   6/16   4/16   1/16</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>繪製圖形</strong>（圖 5-1：範例 5-2 的機率分配）</p>
+<p><strong>繪製圖形</strong>——<span class="math inline">X</span> 的值放在橫軸，<span class="math inline">P(X)</span> 為長條高度</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a><span class="fu">ggplot</span>(coin_dist, <span class="fu">aes</span>(X, P)) <span class="sc">+</span></span>
 <span id="cb6-2"><a href=""></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
@@ -521,7 +521,7 @@ Probability  P(X)    1/16   4/16   6/16   4/16   1/16</code></pre>
 <p><strong>外送員的遲到件數</strong></p>
 </div>
 <div class="callout-content">
-<p>高雄某外送平台在一個晚班時段追蹤旗下 50 位機車外送員，記錄每人有幾筆訂單是遲到送達的。請為每位外送員的遲到件數建構機率分配（模擬資料）。</p>
+<p>高雄某外送平台在一個晚班時段追蹤旗下 50 位機車外送員，記錄每人有幾筆訂單是遲到送達的。請為每位外送員的遲到件數建構機率分配<em>（模擬資料）</em>。</p>
 <pre><code>Late deliveries    1     2     3     4
 Frequency         10    20    15     5</code></pre>
 <p>回到<a href="#/example-5-8">範例 5-8</a></p>
@@ -567,7 +567,7 @@ Frequency         10    20    15     5</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 3——繪製圖形</strong>（圖 5-2：範例 5-3 的機率分配）</p>
+<p><strong>步驟 3——繪製圖形</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href=""></a><span class="fu">ggplot</span>(courier_dist, <span class="fu">aes</span>(X, P)) <span class="sc">+</span></span>
 <span id="cb10-2"><a href=""></a>  <span class="fu">geom_col</span>() <span class="sc">+</span></span>
@@ -596,13 +596,13 @@ Frequency         10    20    15     5</code></pre>
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>樣本空間中所有事件的機率總和必須等於 1，即 <span class="math inline">\Sigma P(X) = 1</span>。</li>
-<li>樣本空間中每個事件的機率必須介於 0 與 1 之間（含 0 與 1），即 <span class="math inline">0 \leq P(X) \leq 1</span>。</li>
+<li>所有可能值的機率加起來等於 1：<span class="math inline">\Sigma P(X) = 1</span>。</li>
+<li>每個機率都介於 0 與 1 之間（含端點）：<span class="math inline">0 \leq P(X) \leq 1</span>。</li>
 </ol>
 </div>
 </div>
 </div>
-<p>因為樣本空間已包含機率實驗的所有可能結果，機率總和不可能小於 1 或大於 1。單一機率也不可能是負數或大於 1。</p>
+<p><span class="math inline">X</span> 的各個值涵蓋了所有可能的結果，所以機率總和恰好是 1，不多也不少。機率也不可能是負數或大於 1。</p>
 </section>
 <section id="example-5-4" class="slide level2">
 <h2>範例 5-4</h2>
@@ -615,7 +615,7 @@ Frequency         10    20    15     5</code></pre>
 <p><strong>判斷是否為機率分配</strong></p>
 </div>
 <div class="callout-content">
-<p>判斷下列各分配是否為機率分配。</p>
+<p>判斷下列各表是否為合格的機率分配，並說明理由。</p>
 <pre><code>a.  X      2     4     6     8
     P(X)  0.3   0.3   0.2   0.4
 
@@ -718,7 +718,7 @@ d.  X     10    20    30    40
 </section>
 <section id="機率分配的平均數" class="slide level2">
 <h2>機率分配的平均數</h2>
-<p>樣本平均數 <span class="math inline">\bar{X} = \frac{\Sigma X}{n}</span> 與母體平均數 <span class="math inline">\mu = \frac{\Sigma X}{N}</span> 無法用於機率分配的隨機變數，因為骰子必須擲無限多次。以下的新公式可給出<strong>精確的理論值</strong>。</p>
+<p>第3章的資料平均數是 <span class="math inline">\frac{\Sigma X}{n}</span>。隨機變數沒有一串資料，只有各個值的機率，所以改以機率為權數，把各個值加權平均。得到的是<strong>理論</strong>（長期）平均數 <span class="math inline">\mu</span>，也就是實驗重複無限多次時會趨近的平均。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -728,9 +728,9 @@ d.  X     10    20    30    40
 <p><strong>機率分配平均數的公式</strong></p>
 </div>
 <div class="callout-content">
-<p>具離散機率分配之隨機變數的平均數為</p>
+<p>把每個值乘上它的機率，再全部相加：</p>
 <p><span class="math display">\mu = X_1 \cdot P(X_1) + X_2 \cdot P(X_2) + \cdots + X_n \cdot P(X_n) = \Sigma X \cdot P(X)</span></p>
-<p>其中 <span class="math inline">X_1, X_2, \ldots, X_n</span> 為各個結果，<span class="math inline">P(X_1), P(X_2), \ldots, P(X_n)</span> 為對應的機率。</p>
+<p>其中 <span class="math inline">X_1, \ldots, X_n</span> 為各個可能值，<span class="math inline">P(X_1), \ldots, P(X_n)</span> 為其機率。</p>
 </div>
 </div>
 </div>
@@ -746,7 +746,7 @@ d.  X     10    20    30    40
 <p><strong>平均數、變異數與標準差的四捨五入原則</strong></p>
 </div>
 <div class="callout-content">
-<p>機率分配的平均數、變異數與標準差，應比結果 <span class="math inline">X</span> <strong>多保留一位小數</strong>。若使用分數，則應化為最簡分數。</p>
+<p>平均數、變異數與標準差的最後答案，比 <span class="math inline">X</span> 的值<strong>多保留一位小數</strong>（<span class="math inline">X</span> 為整數時保留一位小數）。中間計算保留完整位數；分數則化為最簡分數。</p>
 </div>
 </div>
 </div>
@@ -762,7 +762,7 @@ d.  X     10    20    30    40
 <p><strong>擲四面骰</strong></p>
 </div>
 <div class="callout-content">
-<p>擲一顆四個面分別標有 1 到 4 的四面骰，求所得點數的平均數。</p>
+<p>一顆四面骰的四個面分別標有 1 到 4。求擲出點數的平均數。</p>
 <p>回到<a href="#/example-5-9">範例 5-9</a></p>
 </div>
 </div>
@@ -794,7 +794,7 @@ d.  X     10    20    30    40
 <pre><code>[1] 2.5</code></pre>
 </div>
 </div>
-<p>擲很多次之後，理論平均數是 2.5，儘管骰子不可能出現 2.5 點。</p>
+<p>2.5 是擲很多次之後的長期平均，雖然任何一次都不可能擲出 2.5 點。</p>
 </div>
 </div>
 </div>
@@ -810,7 +810,7 @@ d.  X     10    20    30    40
 <p><strong>條碼掃描器</strong></p>
 </div>
 <div class="callout-content">
-<p>某物流中心一條老舊分揀線上裝有 3 台各自獨立的條碼掃描器，每台在一年後仍能正常運作（W）而非故障（B）的機率為 50%。求該分揀線上正常運作之掃描器台數的平均數。</p>
+<p>某物流中心一條老舊分揀線上裝有 3 台各自獨立的條碼掃描器，每台在一年後仍能正常運作（W）而非故障（B）的機率為 50%。求該分揀線上正常運作之掃描器台數的平均數 <em>（模擬資料）</em>。</p>
 <pre><code>BBB   WBB
 BBW   WBW
 BWB   WWB
@@ -830,7 +830,7 @@ BWW   WWW</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>整理資料</strong>——共有 8 個等可能的結果，因此正常運作台數 <span class="math inline">X</span> 的機率分配為</p>
+<p><strong>準備資料</strong>——共有 8 個等可能的結果，因此正常運作台數 <span class="math inline">X</span> 的機率分配為</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href=""></a>X <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">3</span></span>
 <span id="cb33-2"><a href=""></a>P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">8</span></span>
@@ -864,7 +864,7 @@ BWW   WWW</code></pre>
 <p><strong>投擲四枚硬幣</strong></p>
 </div>
 <div class="callout-content">
-<p>投擲四枚硬幣，求出現正面個數的平均數。（分配見<a href="#/example-5-2">範例 5-2</a>。）</p>
+<p>利用<a href="#/example-5-2">範例 5-2</a>的分配，求投擲四枚硬幣時正面個數的平均數。</p>
 </div>
 </div>
 </div>
@@ -895,7 +895,7 @@ BWW   WWW</code></pre>
 <pre><code>[1] 2</code></pre>
 </div>
 </div>
-<p>平均出現 2 個正面，是多次重複「投擲四枚硬幣」之後的長期理論平均。</p>
+<p>重複「投擲四枚硬幣」很多次，平均每次出現的正面個數會趨近 2。</p>
 </div>
 </div>
 </div>
@@ -964,7 +964,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><span class="math display">\sigma^2 = \Sigma[X^2 \cdot P(X)] - \mu^2</span></p>
 <p>機率分配的標準差為</p>
 <p><span class="math display">\sigma = \sqrt{\sigma^2} \qquad\text{或}\qquad \sigma = \sqrt{\Sigma[X^2 \cdot P(X)] - \mu^2}</span></p>
-<p>請記得，變異數與標準差不可能為負值。</p>
+<p>若算出負的變異數，一定是計算錯誤：變異數與標準差不會是負值。</p>
 </div>
 </div>
 </div>
@@ -980,7 +980,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><strong>擲四面骰</strong></p>
 </div>
 <div class="callout-content">
-<p>計算<a href="#/example-5-5">範例 5-5</a>中機率分配的變異數與標準差。</p>
+<p>求<a href="#/example-5-5">範例 5-5</a>四面骰擲出點數的變異數與標準差。</p>
 </div>
 </div>
 </div>
@@ -1012,7 +1012,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <pre><code>[1] 1.118034</code></pre>
 </div>
 </div>
-<p>因此，擲四面骰的標準差約為 1.118。</p>
+<p>依四捨五入原則，<span class="math inline">\sigma^2 = 1.25 \approx 1.3</span>、<span class="math inline">\sigma = \sqrt{1.25} \approx 1.1</span>。</p>
 </div>
 </div>
 </div>
@@ -1025,10 +1025,10 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>抽取號碼籌碼</strong></p>
+<p><strong>咖啡店的杯型</strong></p>
 </div>
 <div class="callout-content">
-<p>袋中有 8 枚籌碼：3 枚標示 2，2 枚標示 4，3 枚標示 6。將籌碼混合後隨機抽出一枚，記下號碼後放回。若此實驗重複很多次，求籌碼號碼的變異數與標準差。</p>
+<p>某咖啡店的飲料有三種杯型。售出的杯數中，30% 是 240 毫升、50% 是 360 毫升、20% 是 480 毫升。令 <span class="math inline">X</span> 為隨機選出一杯的容量，求 <span class="math inline">X</span> 的變異數與標準差 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1044,26 +1044,26 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>整理資料並求解</strong></p>
-<p><span class="math display">\mu = 2 \cdot \tfrac{3}{8} + 4 \cdot \tfrac{2}{8} + 6 \cdot \tfrac{3}{8} = 4 \qquad
-\sigma^2 = 19 - 16 = 3</span></p>
+<p><strong>準備資料並求解</strong></p>
+<p><span class="math display">\mu = 240(0.3) + 360(0.5) + 480(0.2) = 348</span></p>
+<p><span class="math display">\sigma^2 = 240^2(0.3) + 360^2(0.5) + 480^2(0.2) - 348^2 = 128160 - 121104 = 7056 \qquad \sigma = \sqrt{7056} = 84</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href=""></a>X <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>)</span>
-<span id="cb52-2"><a href=""></a>P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">3</span>) <span class="sc">/</span> <span class="dv">8</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href=""></a>X <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">240</span>, <span class="dv">360</span>, <span class="dv">480</span>)</span>
+<span id="cb52-2"><a href=""></a>P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.5</span>, <span class="fl">0.2</span>)</span>
 <span id="cb52-3"><a href=""></a>mu       <span class="ot">&lt;-</span> <span class="fu">sum</span>(X <span class="sc">*</span> P)</span>
 <span id="cb52-4"><a href=""></a>variance <span class="ot">&lt;-</span> <span class="fu">sum</span>(X<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> P) <span class="sc">-</span> mu<span class="sc">^</span><span class="dv">2</span></span>
 <span id="cb52-5"><a href=""></a></span>
 <span id="cb52-6"><a href=""></a>mu</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 4</code></pre>
+<pre><code>[1] 348</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href=""></a>variance</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 3</code></pre>
+<pre><code>[1] 7056</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href=""></a><span class="fu">sqrt</span>(variance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 1.732051</code></pre>
+<pre><code>[1] 84</code></pre>
 </div>
 </div>
 </div>
@@ -1081,7 +1081,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><strong>轉接主管的客訴電話</strong></p>
 </div>
 <div class="callout-content">
-<p>台中某客服中心在隨機選出的某一天，記錄旗下 40 位客服人員各自將幾通電話轉接給主管。12 人沒有轉接、14 人轉接 1 通、8 人轉接 2 通、4 人轉接 3 通、2 人轉接 4 通。求每位客服人員轉接通數的變異數與標準差（模擬資料）。</p>
+<p>台中某客服中心在隨機選出的某一天，記錄旗下 40 位客服人員各自將幾通電話轉接給主管。12 人沒有轉接、14 人轉接 1 通、8 人轉接 2 通、4 人轉接 3 通、2 人轉接 4 通。求每位客服人員轉接通數的變異數與標準差<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1097,7 +1097,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>整理資料</strong>——將各次數除以 40 得到 <span class="math inline">P(X)</span>。</p>
+<p><strong>準備資料</strong>——將各次數除以 40 得到 <span class="math inline">P(X)</span>。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href=""></a>X <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">4</span></span>
 <span id="cb58-2"><a href=""></a>P <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">14</span>, <span class="dv">8</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">40</span></span>
@@ -1140,7 +1140,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <pre><code>[1] 1.134681</code></pre>
 </div>
 </div>
-<p>平均數為 1.25 通，變異數為 1.2875，標準差約為 1.135 通。</p>
+<p>四捨五入到小數第一位，平均數為 1.3 通，變異數為 1.3，標準差為 1.1 通。</p>
 </div>
 </div>
 </div>
@@ -1156,13 +1156,12 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><strong>期望值</strong></p>
 </div>
 <div class="callout-content">
-<p>機率分配中離散隨機變數的<strong>期望值</strong>，就是該變數的理論平均數，公式為</p>
+<p>離散隨機變數的<strong>期望值</strong> <span class="math inline">E(X)</span>，是實驗重複很多次之後的長期平均：</p>
 <p><span class="math display">\mu = E(X) = \Sigma X \cdot P(X)</span></p>
-<p>期望值以符號 <span class="math inline">E(X)</span> 表示。</p>
 </div>
 </div>
 </div>
-<p>期望值的公式與理論平均數的公式相同，因此 <span class="math inline">E(X) = \mu</span>。當期望值問題牽涉金額時，答案四捨五入到最小的貨幣單位。</p>
+<p>期望值與機率分配的平均數是同一個數，算法也相同；在金錢、遊戲與保險的決策中，通常稱為「期望值」。牽涉金額時，答案四捨五入到元。</p>
 </section>
 <section id="example-5-12" class="slide level2">
 <h2>範例 5-12</h2>
@@ -1175,7 +1174,7 @@ Probability P(X) 0.20   0.40   0.30   0.10</code></pre>
 <p><strong>摸彩券</strong></p>
 </div>
 <div class="callout-content">
-<p>某學生會以每張 NT$100 的價格賣出 500 張摸彩券，獎品是一台價值 NT$12,000 的平板電腦。若你買一張券，收益的期望值是多少？</p>
+<p>某學生會賣出 500 張摸彩券，每張 NT$100，唯一的獎品是一台價值 NT$12,000 的平板電腦。求買一張券的人的期望收益 <em>（模擬資料）</em>。</p>
 <pre><code>                    Win          Lose
 Gain X           NT$11,900     -NT$100
 Probability P(X)   1/500        499/500</code></pre>
@@ -1209,7 +1208,7 @@ Probability P(X)   1/500        499/500</code></pre>
 <pre><code>[1] -76</code></pre>
 </div>
 </div>
-<p>平均而言，每買一張券會損失 NT$76。</p>
+<p>第二行是簡便算法：獎品的期望價值 <span class="math inline">12000 \cdot \tfrac{1}{500} = 24</span>，減去 NT$100 的券價。平均而言，每買一張券會損失 NT$76。</p>
 </div>
 </div>
 </div>
@@ -1225,7 +1224,7 @@ Probability P(X)   1/500        499/500</code></pre>
 <p><strong>獎品抵用券</strong></p>
 </div>
 <div class="callout-content">
-<p>某夜市遊戲攤位的抽獎箱中放有 20 張抵用券：10 張面額 NT$50、5 張 NT$100、3 張 NT$200、1 張 NT$500、1 張 NT$1,000。若隨機抽出一張，求該抵用券面額的期望值。</p>
+<p>某夜市遊戲攤位的抽獎箱中放有 20 張抵用券：10 張面額 NT$50、5 張 NT$100、3 張 NT$200、1 張 NT$500、1 張 NT$1,000。若隨機抽出一張，求該抵用券面額的期望值 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1269,10 +1268,10 @@ Probability P(X)   1/500        499/500</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>選擇債券</strong></p>
+<p><strong>選擇週末活動</strong></p>
 </div>
 <div class="callout-content">
-<p>某投資顧問建議客戶把 NT$400,000 投入兩檔公司債之一。債券 A 的報酬率為 5%，違約率為 1%；債券 B 的報酬率為 8%，違約率為 4%。求兩者的期望報酬，並判斷哪一檔是比較好的投資。債券違約時，投資人將損失全部本金（模擬資料）。</p>
+<p>某餐車老闆要在兩個週末活動中擇一參加。戶外演唱會若天氣好可獲利 NT$30,000，若下雨則虧損 NT$6,000（攤位費），氣象預報的降雨機率為 30%。室內展覽若人潮多可獲利 NT$18,000，否則獲利 NT$9,000，主辦單位估計人潮多的機率為 0.6。求兩個活動的期望獲利，並判斷應選哪一個 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1289,18 +1288,18 @@ Probability P(X)   1/500        499/500</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>求解</strong></p>
-<p><span class="math display">E(A) = 20000(0.99) - 400000(0.01) = 15800 \qquad E(B) = 32000(0.96) - 400000(0.04) = 14720</span></p>
+<p><span class="math display">E(\text{演唱會}) = 30000(0.7) + (-6000)(0.3) = 19200 \qquad E(\text{展覽}) = 18000(0.6) + 9000(0.4) = 14400</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href=""></a><span class="dv">20000</span> <span class="sc">*</span> <span class="fl">0.99</span> <span class="sc">-</span> <span class="dv">400000</span> <span class="sc">*</span> <span class="fl">0.01</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href=""></a><span class="dv">30000</span> <span class="sc">*</span> <span class="fl">0.7</span> <span class="sc">+</span> (<span class="sc">-</span><span class="dv">6000</span>) <span class="sc">*</span> <span class="fl">0.3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 15800</code></pre>
+<pre><code>[1] 19200</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href=""></a><span class="dv">32000</span> <span class="sc">*</span> <span class="fl">0.96</span> <span class="sc">-</span> <span class="dv">400000</span> <span class="sc">*</span> <span class="fl">0.04</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href=""></a><span class="dv">18000</span> <span class="sc">*</span> <span class="fl">0.6</span> <span class="sc">+</span> <span class="dv">9000</span> <span class="sc">*</span> <span class="fl">0.4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 14720</code></pre>
+<pre><code>[1] 14400</code></pre>
 </div>
 </div>
-<p>債券 A 是比較好的投資，因為其期望收益 NT$15,800 高於債券 B 的 NT$14,720。</p>
+<p>演唱會的期望獲利 NT$19,200 高於展覽的 NT$14,400，不過只有演唱會可能虧錢。</p>
 </div>
 </div>
 </div>
@@ -1316,7 +1315,7 @@ Probability P(X)   1/500        499/500</code></pre>
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>在賭博遊戲中，若遊戲的期望值為<strong>零</strong>，稱該遊戲是<em>公平的</em>。若期望值為<strong>正</strong>，則對玩家有利；若為<strong>負</strong>，則對莊家有利——長期而言玩家會輸錢。</p>
+<p>對機遇遊戲的玩家而言，<span class="math inline">E(X) = 0</span> 表示遊戲<em>公平</em>，<span class="math inline">E(X) &gt; 0</span> 對玩家有利，<span class="math inline">E(X) &lt; 0</span> 則對莊家有利：一直玩下去的玩家長期會輸錢。賭場遊戲與彩券對玩家而言都是 <span class="math inline">E(X) &lt; 0</span>。</p>
 </div>
 </div>
 </div>
@@ -1328,7 +1327,7 @@ Probability P(X)   1/500        499/500</code></pre>
 </section>
 <section id="二項實驗" class="slide level2">
 <h2>二項實驗</h2>
-<p>許多機率問題只有兩種結果，或可化簡為兩種結果：硬幣出現正面或反面、球隊贏或輸、療法有效或無效、答案對或錯。實驗的每一次重複稱為一次<strong>試驗</strong>。</p>
+<p>許多問題只有兩種可能的答案：包裹準時或遲到、顧客買或不買、零件檢驗合格或不合格。擲骰子也可以化簡成兩種結果，例如「6 點」與「不是 6 點」。每一次重複稱為一次<strong>試驗</strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1338,17 +1337,17 @@ Probability P(X)   1/500        499/500</code></pre>
 <p><strong>二項實驗</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>二項實驗</strong>是滿足下列四項要求的機率實驗：</p>
+<p>同時符合下列四個條件的實驗稱為<strong>二項實驗</strong>：</p>
 <ol type="1">
-<li>必須有<strong>固定的試驗次數</strong>。</li>
-<li>每次試驗只能有<strong>兩種結果</strong>，或可化簡為兩種結果。這兩種結果可視為<em>成功</em>與<em>失敗</em>。</li>
-<li>各次試驗的結果必須彼此<strong>獨立</strong>。</li>
-<li>每次試驗<strong>成功的機率必須維持不變</strong>。</li>
+<li>試驗次數 <span class="math inline">n</span> <strong>事先固定</strong>。</li>
+<li>每次試驗的結果<strong>只有兩種</strong>，稱為<em>成功</em>與<em>失敗</em>。</li>
+<li>各次試驗彼此<strong>獨立</strong>。</li>
+<li>每次試驗的成功機率 <span class="math inline">p</span> <strong>都相同</strong>。</li>
 </ol>
 </div>
 </div>
 </div>
-<p>「成功」一詞並不表示發生了什麼好事或正面的事。</p>
+<p>「成功」只是我們要計數的那個結果，不一定是好事：遲到的包裹也可以是「成功」。</p>
 </section>
 <section id="example-5-15" class="slide level2">
 <h2>範例 5-15</h2>
@@ -1361,12 +1360,12 @@ Probability P(X)   1/500        499/500</code></pre>
 <p><strong>判斷是否為二項實驗</strong></p>
 </div>
 <div class="callout-content">
-<p>判斷下列各實驗是否為二項實驗。若否，請說明理由。</p>
-<pre><code>a. 選出 30 位 ETP 學生，記錄他們就讀的年級
-b. 在百貨公司選出 30 位購物者，記錄每人是否以行動支付付款
-c. 從一副牌中不放回抽出四張，記錄每張是否為人頭牌
-d. 從一家大型貿易公司選出八位員工，詢問每人是否持有多益證書
-e. 記錄 60 筆隨機選出之網路訂單各自的商品件數</code></pre>
+<p>下列各實驗是否為二項實驗？若否，請指出哪一個條件不成立。</p>
+<pre><code>a. 一直擲骰子到出現 6 點為止，記錄擲了幾次
+b. 隨機詢問某大型銀行的 12 位顧客是否使用該行的行動 App
+c. 記錄 25 位捐血人的血型（A、B、AB 或 O）
+d. 從某小店的 10 位員工中不放回選出 3 位，記錄每位是否為兼職
+e. 某充填線有 2% 的瓶子容量不足，抽查 50 瓶並記錄每瓶是否不足</code></pre>
 </div>
 </div>
 </div>
@@ -1384,11 +1383,11 @@ e. 記錄 60 筆隨機選出之網路訂單各自的商品件數</code></pre>
 <div class="callout-content">
 <p><strong>逐一檢查四項要求</strong></p>
 <ul>
-<li><strong>a.</strong> 否。結果有四種：大一、大二、大三、大四。</li>
-<li><strong>b.</strong> 是。四項要求都滿足。</li>
-<li><strong>c.</strong> 否。抽出的牌不放回，因此各次事件並不獨立。</li>
-<li><strong>d.</strong> 是。四項要求都滿足。</li>
-<li><strong>e.</strong> 否。一筆訂單可以包含任意件數的商品，結果不只兩種。</li>
+<li><strong>a.</strong> 否。試驗次數不固定，要擲到出現 6 點為止。</li>
+<li><strong>b.</strong> 是。四個條件都成立。</li>
+<li><strong>c.</strong> 否。每位捐血人的結果有四種，不是兩種。</li>
+<li><strong>d.</strong> 否。只有 10 位員工又不放回，每選一人 <span class="math inline">p</span> 就改變，各次試驗並不獨立。</li>
+<li><strong>e.</strong> 是。四個條件都成立。</li>
 </ul>
 </div>
 </div>
@@ -1405,7 +1404,7 @@ e. 記錄 60 筆隨機選出之網路訂單各自的商品件數</code></pre>
 <p><strong>二項分配</strong></p>
 </div>
 <div class="callout-content">
-<p>二項實驗的各個結果及其對應機率所構成的分配，稱為<strong>二項分配</strong>。</p>
+<p>二項實驗中成功次數 <span class="math inline">X</span> 的機率分配，稱為<strong>二項分配</strong>。</p>
 </div>
 </div>
 </div>
@@ -1427,32 +1426,23 @@ e. 記錄 60 筆隨機選出之網路訂單各自的商品件數</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td><span class="math inline">P(S)</span></td>
-<td>成功機率的符號</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">P(F)</span></td>
-<td>失敗機率的符號</td>
-</tr>
-<tr class="odd">
-<td><span class="math inline">p</span></td>
-<td>成功的數值機率</td>
-</tr>
-<tr class="even">
-<td><span class="math inline">q</span></td>
-<td>失敗的數值機率</td>
-</tr>
-<tr class="odd">
 <td><span class="math inline">n</span></td>
 <td>試驗次數</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">X</span></td>
-<td><span class="math inline">n</span> 次試驗中成功的次數</td>
+<td><span class="math inline">n</span> 次試驗中成功的次數，<span class="math inline">X = 0, 1, \ldots, n</span></td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">p</span></td>
+<td>每次試驗成功的機率</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">q</span></td>
+<td>每次試驗失敗的機率，<span class="math inline">q = 1 - p</span></td>
 </tr>
 </tbody>
 </table>
-<p><span class="math inline">P(S) = p</span> 且 <span class="math inline">P(F) = 1 - p = q</span>。注意 <span class="math inline">0 \leq X \leq n</span>，且 <span class="math inline">X = 0, 1, 2, 3, \ldots, n</span>。</p>
 </div>
 </div>
 </div>
@@ -1475,9 +1465,8 @@ P(X) = {}_{n}C_{X} \cdot p^X \cdot q^{n-X}</span></p>
 </div>
 </div>
 </div>
-<p>這兩種寫法是同一個公式：在 <span class="math inline">n</span> 次試驗中取得 <span class="math inline">X</span> 次成功而<strong>不計順序</strong>的方法數，就是組合數</p>
-<p><span class="math display">_{n}C_{X} = \frac{n!}{(n-X)!\,X!}</span></p>
-<p>每次成功的機率為 <span class="math inline">p</span> 且出現 <span class="math inline">X</span> 次，每次失敗的機率為 <span class="math inline">q</span> 且出現 <span class="math inline">n - X</span> 次。</p>
+<p>公式的道理：某一個特定順序、含 <span class="math inline">X</span> 次成功與 <span class="math inline">n - X</span> 次失敗的結果，機率是 <span class="math inline">p^X q^{n-X}</span>，因為各次試驗獨立。從 <span class="math inline">n</span> 次試驗中選出哪 <span class="math inline">X</span> 次成功，共有 <span class="math inline">{}_{n}C_{X}</span> 種順序，所以相乘。兩種寫法完全相同，因為</p>
+<p><span class="math display">{}_{n}C_{X} = \frac{n!}{(n-X)!\,X!}</span></p>
 </section>
 <section id="example-5-16" class="slide level2">
 <h2>範例 5-16</h2>
@@ -1533,7 +1522,7 @@ THHT  THTH  TTHH  HTTT  THTT  TTHT  TTTH  TTTT</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>以二項公式求解</strong>——此處 <span class="math inline">n = 4</span>、<span class="math inline">X = 3</span>、<span class="math inline">p = \frac{1}{2}</span>、<span class="math inline">q = \frac{1}{2}</span>。</p>
-<p><span class="math display">P(3\text{ heads}) = {}_{4}C_{3} \left(\tfrac{1}{2}\right)^3 \left(\tfrac{1}{2}\right)^1
+<p><span class="math display">P(3\text{ 個正面}) = {}_{4}C_{3} \left(\tfrac{1}{2}\right)^3 \left(\tfrac{1}{2}\right)^1
 = \frac{4!}{(4-3)!\,3!} \left(\tfrac{1}{2}\right)^3 \left(\tfrac{1}{2}\right)^1 = 0.25</span></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb83"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb83-1"><a href=""></a><span class="fu">factorial</span>(<span class="dv">4</span>) <span class="sc">/</span> (<span class="fu">factorial</span>(<span class="dv">4</span> <span class="sc">-</span> <span class="dv">3</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">3</span>)) <span class="sc">*</span> <span class="fl">0.5</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">*</span> <span class="fl">0.5</span><span class="sc">^</span><span class="dv">1</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1560,7 +1549,7 @@ THHT  THTH  TTHH  HTTT  THTT  TTHT  TTTH  TTTT</code></pre>
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>當抽樣不放回時（例如問卷調查），各事件是<strong>相依的</strong>。不過，若樣本數不超過母體的 5%，即 <span class="math inline">n \leq 0.05N</span>，仍可視為獨立。</p>
+<p>問卷調查是不放回抽樣，嚴格來說各次試驗是<strong>相依的</strong>。若樣本只佔母體的一小部分，不超過 5%（<span class="math inline">n \leq 0.05N</span>），抽走幾個人幾乎不會改變 <span class="math inline">p</span>，仍可使用二項分配。</p>
 </div>
 </div>
 </div>
@@ -1576,7 +1565,7 @@ THHT  THTH  TTHH  HTTT  THTT  TTHT  TTTH  TTTT</code></pre>
 <p><strong>行動支付付款</strong></p>
 </div>
 <div class="callout-content">
-<p>某台灣線上購物平台的支付研究發現，每 10 筆訂單中有 3 筆是以行動支付付款。若隨機選出 12 筆訂單，求其中恰有 3 筆以行動支付付款的機率（模擬資料）。</p>
+<p>某台灣線上購物平台的支付研究發現，每 10 筆訂單中有 3 筆是以行動支付付款。若隨機選出 12 筆訂單，求其中恰有 3 筆以行動支付付款的機率<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1651,7 +1640,7 @@ THHT  THTH  TTHH  HTTT  THTT  TTHT  TTTH  TTTT</code></pre>
 <p><strong>委託承攬運送業者</strong></p>
 </div>
 <div class="callout-content">
-<p>一項貿易研究發現，台灣中小型出口商中有 40% 是把貨物交給承攬運送業者，而不是自行訂艙。若隨機選出 6 家出口商，求其中至少有 4 家委託承攬運送業者的機率（模擬資料）。</p>
+<p>一項貿易研究發現，台灣中小型出口商中有 40% 是把貨物交給承攬運送業者，而不是自行訂艙。若隨機選出 6 家出口商，求其中至少有 4 家委託承攬運送業者的機率<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1718,7 +1707,7 @@ P(5) = \frac{6!}{(6-5)!\,5!}(0.4)^5(0.6)^1 \approx 0.037</span></p>
 </section>
 <section id="使用二項機率表" class="slide level2">
 <h2>使用二項機率表</h2>
-<p>以二項公式逐項計算相當繁瑣，因此附錄 A 的 <strong>Table A-2</strong> 針對常用的 <span class="math inline">n</span> 與 <span class="math inline">p</span> 列出個別事件的機率。在 R 中同樣的值可由 <code>dbinom(X, n, p)</code> 取得，累積機率則由 <code>pbinom(X, n, p)</code> 取得。</p>
+<p><span class="math inline">n</span> 較大時，逐項代公式很繁瑣。附錄 A 的<strong>表 A-2</strong> 列出常用 <span class="math inline">n</span> 與 <span class="math inline">p</span> 下的 <span class="math inline">P(X)</span>，四捨五入到小數第三位。在 R 中，<code>dbinom(X, n, p)</code> 給出同樣的 <span class="math inline">P(X)</span>，<code>pbinom(x, n, p)</code> 則給出累積機率 <span class="math inline">P(X \leq x)</span>。</p>
 </section>
 <section id="example-5-19" class="slide level2">
 <h2>範例 5-19</h2>
@@ -1731,7 +1720,7 @@ P(5) = \frac{6!}{(6-5)!\,5!}(0.4)^5(0.6)^1 \approx 0.037</span></p>
 <p><strong>投擲四枚硬幣</strong></p>
 </div>
 <div class="callout-content">
-<p>利用 Table A-2 解<a href="#/example-5-16">範例 5-16</a>的問題。</p>
+<p>利用表 A-2 解<a href="#/example-5-16">範例 5-16</a>的問題。</p>
 </div>
 </div>
 </div>
@@ -1747,7 +1736,7 @@ P(5) = \frac{6!}{(6-5)!\,5!}(0.4)^5(0.6)^1 \approx 0.037</span></p>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>查表</strong>——因為 <span class="math inline">n = 4</span>、<span class="math inline">X = 3</span>、<span class="math inline">p = 0.5</span>，可在 Table A-2 中查得 0.25（圖 5-3）。</p>
+<p><strong>查表</strong>——在表 A-2 中找到 <span class="math inline">n = 4</span> 的區塊、<span class="math inline">X = 3</span> 的列與 <span class="math inline">p = 0.5</span> 的欄，表值為 0.250。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb105"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb105-1"><a href=""></a><span class="fu">dbinom</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="fl">0.5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1773,10 +1762,10 @@ P(5) = \frac{6!}{(6-5)!\,5!}(0.4)^5(0.6)^1 \approx 0.037</span></p>
 <p><strong>保固退回手機的維修</strong></p>
 </div>
 <div class="callout-content">
-<p>新竹某維修中心發現，保固期內退回的手機有 10% 需要更換主機板。若隨機選出 15 支退回的手機，請利用附錄 A 的二項機率表求下列機率（模擬資料）。</p>
-<pre><code>a. 樣本中恰有 4 支需要更換主機板。
-b. 樣本中至多有 3 支需要更換主機板。
-c. 樣本中至少有 3 支需要更換主機板。</code></pre>
+<p>新竹某維修中心發現，保固期內退回的手機有 10% 需要更換主機板。隨機選出 15 支退回的手機，利用表 A-2 求下列機率 <em>（模擬資料）</em>：</p>
+<pre><code>a. 沒有任何一支需要更換主機板
+b. 恰有 2 支需要更換主機板
+c. 超過 3 支需要更換主機板</code></pre>
 </div>
 </div>
 </div>
@@ -1792,22 +1781,26 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——<span class="math inline">n = 15</span>、<span class="math inline">p = 0.10</span>。「至多 3 支」指 0、1、2 或 3 支；「至少 3 支」則以 <span class="math inline">1 - P(X \leq 2)</span> 計算最為方便。</p>
+<p><strong>求解</strong>——<span class="math inline">n = 15</span>、<span class="math inline">p = 0.10</span>。由表 A-2 查得 <span class="math inline">P(0) = 0.206</span>、<span class="math inline">P(1) = 0.343</span>、<span class="math inline">P(2) = 0.267</span>、<span class="math inline">P(3) = 0.129</span>。「超過 3 支」是「3 支以下」的餘事件。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href=""></a><span class="fu">dbinom</span>(<span class="dv">4</span>, <span class="dv">15</span>, <span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb110-1"><a href=""></a><span class="fu">dbinom</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">15</span>, <span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.04283515</code></pre>
+<pre><code>[1] 0.2058911 0.3431519 0.2668959 0.1285054</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href=""></a><span class="fu">pbinom</span>(<span class="dv">3</span>, <span class="dv">15</span>, <span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb112-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> (<span class="fl">0.206</span> <span class="sc">+</span> <span class="fl">0.343</span> <span class="sc">+</span> <span class="fl">0.267</span> <span class="sc">+</span> <span class="fl">0.129</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9444444</code></pre>
+<pre><code>[1] 0.055</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">2</span>, <span class="dv">15</span>, <span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb114-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">pbinom</span>(<span class="dv">3</span>, <span class="dv">15</span>, <span class="fl">0.10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.1840611</code></pre>
+<pre><code>[1] 0.05555563</code></pre>
 </div>
 </div>
-<p><span class="math inline">P(X = 4) = 0.043</span>、<span class="math inline">P(X \leq 3) = 0.944</span>、<span class="math inline">P(X \geq 3) = 0.184</span>。</p>
+<ul>
+<li><strong>a.</strong> <span class="math inline">P(0) = 0.206</span></li>
+<li><strong>b.</strong> <span class="math inline">P(2) = 0.267</span></li>
+<li><strong>c.</strong> <span class="math inline">P(X &gt; 3) = 1 - 0.945 = 0.055</span>。以 <code>pbinom()</code> 算出的精確值為 0.0556，小小的差距來自表值的四捨五入。</li>
+</ul>
 </div>
 </div>
 </div>
@@ -1823,7 +1816,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>如期入住的訂房</strong></p>
 </div>
 <div class="callout-content">
-<p>台北某精品旅館發現，已確認的訂房中有 80% 會如期入住，其餘為訂房未到。若隨機選出 25 筆已確認的訂房，求其中如期入住的筆數介於 18 到 22（含）之間的機率（模擬資料）。</p>
+<p>台北某精品旅館發現，已確認的訂房中有 80% 會如期入住，其餘為訂房未到。若隨機選出 25 筆已確認的訂房，求其中如期入住的筆數介於 18 到 22（含）之間的機率<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -1857,7 +1850,8 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 </section>
 <section id="以-r-繪製二項分配" class="slide level2">
 <h2>以 R 繪製二項分配</h2>
-<p>改變 <span class="math inline">n</span> 與 <span class="math inline">p</span> 會同時改變二項分配的中心位置與形狀。<strong>整理資料</strong></p>
+<p>改變 <span class="math inline">n</span> 與 <span class="math inline">p</span>，二項分配的中心位置與形狀都會跟著改變。<span class="math inline">p = 0.5</span> 時長條左右對稱；<span class="math inline">p = 0.3</span> 時右偏，而 <span class="math inline">n</span> 愈大偏態愈不明顯。</p>
+<p><strong>準備資料</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb120-1"><a href=""></a>binomials <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb120-2"><a href=""></a>  <span class="at">X =</span> <span class="fu">rep</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">20</span>, <span class="dv">3</span>),</span>
@@ -1905,7 +1899,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>投擲硬幣</strong></p>
 </div>
 <div class="callout-content">
-<p>投擲一枚硬幣 16 次，求出現正面次數的平均數、變異數與標準差。</p>
+<p>將一枚公正硬幣投擲 16 次，令 <span class="math inline">X</span> 為正面次數。求 <span class="math inline">X</span> 的平均數、變異數與標準差。</p>
 </div>
 </div>
 </div>
@@ -1980,10 +1974,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>擲骰子</strong></p>
+<p><strong>免運抽獎</strong></p>
 </div>
 <div class="callout-content">
-<p>擲一顆十面骰（十個面分別標有 1 到 10）500 次，求出現 7 點次數的平均數、變異數與標準差。</p>
+<p>某網路商店在促銷期間，每筆訂單都有 1/10 的機率隨機抽中免運。若共有 500 筆訂單，求免運訂單筆數的平均數、變異數與標準差 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2000,7 +1994,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>求解</strong>——這是一個 <span class="math inline">n = 500</span>、<span class="math inline">p = \frac{1}{10}</span>、<span class="math inline">q = \frac{9}{10}</span> 的二項實驗。</p>
-<p><span class="math display">\mu = 500 \cdot \tfrac{1}{10} = 50 \qquad \sigma^2 = 500 \cdot \tfrac{1}{10} \cdot \tfrac{9}{10} = 45 \qquad \sigma = \sqrt{45} \approx 6.708</span></p>
+<p><span class="math display">\mu = 500 \cdot \tfrac{1}{10} = 50 \qquad \sigma^2 = 500 \cdot \tfrac{1}{10} \cdot \tfrac{9}{10} = 45 \qquad \sigma = \sqrt{45} \approx 6.7</span></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb132-1"><a href=""></a><span class="dv">500</span> <span class="sc">*</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2030,7 +2024,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>跨境網購</strong></p>
 </div>
 <div class="callout-content">
-<p>一項消費研究指出，台灣線上購物者中有 75% 曾在跨境電商網站下過至少一筆訂單。若隨機選出 1,200 位購物者，求其中有跨境網購經驗者人數的平均數、變異數與標準差（模擬資料）。</p>
+<p>一項消費研究指出，台灣線上購物者中有 75% 曾在跨境電商網站下過至少一筆訂單。若隨機選出 1,200 位購物者，求其中有跨境網購經驗者人數的平均數、變異數與標準差<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2073,7 +2067,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 </section>
 <section id="另外四種離散分配" class="slide level2">
 <h2>另外四種離散分配</h2>
-<p>除了二項分配之外，最常使用的四種分配是<strong>多項分配</strong>、<strong>卜瓦松分配</strong>、<strong>超幾何分配</strong>與<strong>幾何分配</strong>。</p>
+<p>二項分配需要兩種結果、獨立試驗與固定的 <span class="math inline">n</span>。其中一個條件不成立時，通常可改用下列四種分配之一：</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2103,7 +2097,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 </section>
 <section id="多項分配" class="slide level2">
 <h2>多項分配</h2>
-<p>若實驗中每次試驗的結果超過兩種——例如「贊成」、「反對」、「無意見」——就不能使用二項分配。</p>
+<p>每次試驗的結果超過兩種時，例如顧客以現金、信用卡或行動支付付款，就不能使用二項分配，而要改用多項分配。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2113,12 +2107,12 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>多項實驗</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>多項實驗</strong>是滿足下列四項要求的機率實驗：</p>
+<p>符合下列條件的實驗稱為<strong>多項實驗</strong>：</p>
 <ol type="1">
-<li>必須有固定的試驗次數。</li>
-<li>每次試驗有特定數目的結果，但各次不必相同。</li>
-<li>各次試驗彼此獨立。</li>
-<li>特定結果發生的機率維持不變。</li>
+<li>試驗次數 <span class="math inline">n</span> 固定；</li>
+<li>每次試驗的結果恰好落在 <span class="math inline">k</span> 個類別之一（<span class="math inline">k \geq 2</span>）；</li>
+<li>各次試驗彼此獨立；</li>
+<li>每個類別的機率在各次試驗中都相同。</li>
 </ol>
 </div>
 </div>
@@ -2135,13 +2129,13 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>多項分配的公式</strong></p>
 </div>
 <div class="callout-content">
-<p>若 <span class="math inline">X</span> 由事件 <span class="math inline">E_1, E_2, \ldots, E_k</span> 構成，對應機率為 <span class="math inline">p_1, p_2, \ldots, p_k</span>，且 <span class="math inline">X_i</span> 為 <span class="math inline">E_i</span> 發生的次數，則</p>
+<p>設第 <span class="math inline">i</span> 類的機率為 <span class="math inline">p_i</span>。在 <span class="math inline">n</span> 次試驗中，第 1 類出現 <span class="math inline">X_1</span> 次、第 2 類出現 <span class="math inline">X_2</span> 次……第 <span class="math inline">k</span> 類出現 <span class="math inline">X_k</span> 次的機率為</p>
 <p><span class="math display">P(X) = \frac{n!}{X_1! \cdot X_2! \cdot X_3! \cdots X_k!} \cdot p_1^{X_1} \cdot p_2^{X_2} \cdots p_k^{X_k}</span></p>
 <p>其中 <span class="math inline">X_1 + X_2 + \cdots + X_k = n</span> 且 <span class="math inline">p_1 + p_2 + \cdots + p_k = 1</span>。</p>
 </div>
 </div>
 </div>
-<p>多項分配是一種<strong>一般化</strong>的分配，二項分配則是其 <span class="math inline">k = 2</span> 的特例。</p>
+<p>只有 <span class="math inline">k = 2</span> 類時，這就是二項公式，所以二項分配是多項分配的特例。</p>
 </section>
 <section id="example-5-25" class="slide level2">
 <h2>範例 5-25</h2>
@@ -2154,7 +2148,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>電商平台的每月訂單數</strong></p>
 </div>
 <div class="callout-content">
-<p>某電商平台發現，一位活躍顧客在一個月內下 1、2、3、4 筆訂單的機率分別為 0.45、0.30、0.20、0.05。若選出 10 位活躍顧客，求其中 4 位下 1 筆、3 位下 2 筆、2 位下 3 筆、1 位下 4 筆訂單的機率（模擬資料）。</p>
+<p>某電商平台發現，一位活躍顧客在一個月內下 1、2、3、4 筆訂單的機率分別為 0.45、0.30、0.20、0.05。若選出 10 位活躍顧客，求其中 4 位下 1 筆、3 位下 2 筆、2 位下 3 筆、1 位下 4 筆訂單的機率<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2186,7 +2180,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <pre><code>[1] 0.02790065</code></pre>
 </div>
 </div>
-<p>這 10 位顧客恰好如上分布的機率約為 0.0279。</p>
+<p>這 10 位顧客恰好如上分配的機率約為 0.0279。</p>
 </div>
 </div>
 </div>
@@ -2199,10 +2193,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>手搖飲的購買杯數</strong></p>
+<p><strong>付款方式</strong></p>
 </div>
 <div class="callout-content">
-<p>某手搖飲連鎖店發現，進店顧客購買 0、1、2、3 杯飲料的機率分別為 0.20、0.50、0.20、0.10。若有 9 位顧客進店，求其中 2 位沒買、4 位買 1 杯、2 位買 2 杯、1 位買 3 杯的機率（模擬資料）。</p>
+<p>某超商的消費中，40% 以現金付款、35% 以行動支付、25% 以信用卡付款。求接下來的 8 筆消費中，恰有 3 筆付現金、3 筆用行動支付、2 筆刷信用卡的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2218,19 +2212,23 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——<span class="math inline">n = 9</span>；<span class="math inline">X_1 = 2</span>、<span class="math inline">X_2 = 4</span>、<span class="math inline">X_3 = 2</span>、<span class="math inline">X_4 = 1</span>；<span class="math inline">p_1 = 0.20</span>、<span class="math inline">p_2 = 0.50</span>、<span class="math inline">p_3 = 0.20</span>、<span class="math inline">p_4 = 0.10</span>。</p>
-<p><span class="math display">P(X) = \frac{9!}{2!\,4!\,2!\,1!}(0.20)^2(0.50)^4(0.20)^2(0.10)^1 = 0.0378</span></p>
+<p><strong>求解</strong>——<span class="math inline">n = 8</span>；<span class="math inline">X_1 = 3</span>、<span class="math inline">X_2 = 3</span>、<span class="math inline">X_3 = 2</span>；<span class="math inline">p_1 = 0.40</span>、<span class="math inline">p_2 = 0.35</span>、<span class="math inline">p_3 = 0.25</span>。</p>
+<p><span class="math display">P(X) = \frac{8!}{3!\,3!\,2!}(0.40)^3(0.35)^3(0.25)^2 = 560(0.064)(0.042875)(0.0625) \approx 0.0960</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href=""></a><span class="fu">factorial</span>(<span class="dv">9</span>) <span class="sc">/</span> (<span class="fu">factorial</span>(<span class="dv">2</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">4</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">2</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb150-1"><a href=""></a><span class="fu">factorial</span>(<span class="dv">8</span>) <span class="sc">/</span> (<span class="fu">factorial</span>(<span class="dv">3</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">3</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 3780</code></pre>
+<pre><code>[1] 560</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb152"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb152-1"><a href=""></a><span class="fu">dmultinom</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.20</span>, <span class="fl">0.50</span>, <span class="fl">0.20</span>, <span class="fl">0.10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb152"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb152-1"><a href=""></a><span class="dv">560</span> <span class="sc">*</span> <span class="fl">0.40</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">*</span> <span class="fl">0.35</span><span class="sc">^</span><span class="dv">3</span> <span class="sc">*</span> <span class="fl">0.25</span><span class="sc">^</span><span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.0378</code></pre>
+<pre><code>[1] 0.09604</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb154"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb154-1"><a href=""></a><span class="fu">dmultinom</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">2</span>), <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.40</span>, <span class="fl">0.35</span>, <span class="fl">0.25</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.09604</code></pre>
 </div>
 </div>
-<p>出現題目所述結果的機率為 0.0378。</p>
+<p>恰好出現這種付款組合的機率約為 0.0960。</p>
 </div>
 </div>
 </div>
@@ -2243,10 +2241,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>抽取彩色彈珠</strong></p>
+<p><strong>扭蛋</strong></p>
 </div>
 <div class="callout-content">
-<p>盒中有 5 顆紅色彈珠、3 顆白色彈珠與 2 顆黑色彈珠。每次隨機抽出一顆，記下顏色後放回。求抽出 6 顆時，其中 3 顆紅色、2 顆白色、1 顆黑色的機率。</p>
+<p>火車站的一台扭蛋機裡有大量三種公仔：一半是貓、30% 是狗、20% 是兔子。某旅客轉了 6 個扭蛋，求她恰好得到 3 隻貓、2 隻狗、1 隻兔子的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2262,14 +2260,14 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——<span class="math inline">n = 6</span>；<span class="math inline">X_1 = 3</span>、<span class="math inline">X_2 = 2</span>、<span class="math inline">X_3 = 1</span>；<span class="math inline">p_1 = \frac{5}{10}</span>、<span class="math inline">p_2 = \frac{3}{10}</span>、<span class="math inline">p_3 = \frac{2}{10}</span>。</p>
-<p><span class="math display">P(X) = \frac{6!}{3!\,2!\,1!}\left(\tfrac{5}{10}\right)^3\left(\tfrac{3}{10}\right)^2\left(\tfrac{2}{10}\right)^1 = 60(0.00225) = 0.135</span></p>
+<p><strong>求解</strong>——<span class="math inline">n = 6</span>；<span class="math inline">X_1 = 3</span>、<span class="math inline">X_2 = 2</span>、<span class="math inline">X_3 = 1</span>；<span class="math inline">p_1 = 0.5</span>、<span class="math inline">p_2 = 0.3</span>、<span class="math inline">p_3 = 0.2</span>。存量很大，所以每個扭蛋的比例都不變。</p>
+<p><span class="math display">P(X) = \frac{6!}{3!\,2!\,1!}(0.5)^3(0.3)^2(0.2)^1 = 60(0.00225) = 0.135</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb154"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb154-1"><a href=""></a><span class="fu">factorial</span>(<span class="dv">6</span>) <span class="sc">/</span> (<span class="fu">factorial</span>(<span class="dv">3</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">2</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb156"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb156-1"><a href=""></a><span class="fu">factorial</span>(<span class="dv">6</span>) <span class="sc">/</span> (<span class="fu">factorial</span>(<span class="dv">3</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">2</span>) <span class="sc">*</span> <span class="fu">factorial</span>(<span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 60</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb156"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb156-1"><a href=""></a><span class="fu">dmultinom</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">prob =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">2</span>) <span class="sc">/</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb158"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb158-1"><a href=""></a><span class="fu">dmultinom</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>), <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.3</span>, <span class="fl">0.2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.135</code></pre>
 </div>
@@ -2289,17 +2287,16 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>卜瓦松實驗</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>卜瓦松實驗</strong>是滿足下列要求的機率實驗：</p>
+<p>次數 <span class="math inline">X</span> 符合下列條件時，可用<strong>卜瓦松</strong>模型描述：</p>
 <ol type="1">
-<li>隨機變數 <span class="math inline">X</span> 為某一區間（長度、面積、體積、時間等）內事件發生的次數。</li>
-<li>事件隨機發生。</li>
-<li>各次發生彼此獨立。</li>
-<li>每單位區間平均發生次數為已知。</li>
+<li><span class="math inline">X</span> 計數某個固定的時間、長度、面積或體積區間內，事件發生的次數；</li>
+<li>事件隨機發生，彼此獨立；</li>
+<li>每個區間的平均次數 <span class="math inline">\lambda</span> 已知且固定不變。</li>
 </ol>
 </div>
 </div>
 </div>
-<p>當 <span class="math inline">n</span> 大而 <span class="math inline">p</span> 小，且事件發生於一段時間之內，或某種密度分布於給定的面積或體積之上時，<strong>卜瓦松分配</strong>特別有用。</p>
+<p>常見的例子有客服專線每小時的來電數、每公尺布料的瑕疵點數、每公里道路的坑洞數。<span class="math inline">n</span> 大而 <span class="math inline">p</span> 小時，<strong>卜瓦松分配</strong>也是二項分配很好的近似。</p>
 </section>
 <section id="卜瓦松分配的公式" class="slide level2">
 <h2>卜瓦松分配的公式</h2>
@@ -2312,13 +2309,13 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>卜瓦松分配的公式</strong></p>
 </div>
 <div class="callout-content">
-<p>若 <span class="math inline">\lambda</span> 為每單位平均發生次數，則在某一段時間、體積、面積等區間內恰發生 <span class="math inline">X</span> 次的機率為</p>
+<p>若事件平均每個區間發生 <span class="math inline">\lambda</span> 次，則某一區間內恰好發生 <span class="math inline">X</span> 次的機率為</p>
 <p><span class="math display">P(X;\, \lambda) = \frac{e^{-\lambda}\lambda^X}{X!} \qquad\text{其中 } X = 0, 1, 2, \ldots</span></p>
-<p>其中 <span class="math inline">e</span> 為常數，約等於 2.7183。答案四捨五入到小數點後四位。</p>
+<p>其中 <span class="math inline">e \approx 2.7183</span> 是自然對數的底數。卜瓦松機率四捨五入到小數第四位，與表 A-3 相同。</p>
 </div>
 </div>
 </div>
-<p>附錄 A 的 <strong>Table A-3</strong> 列出各種 <span class="math inline">\lambda</span> 與 <span class="math inline">X</span> 之下的 <span class="math inline">P</span> 值；在 R 中同樣的值可由 <code>dpois(X, lambda)</code> 取得。</p>
+<p>附錄 A 的<strong>表 A-3</strong> 列出各種 <span class="math inline">\lambda</span> 與 <span class="math inline">X</span> 之下的機率。在 R 中，<code>dpois(X, lambda)</code> 給出同樣的值，<code>ppois(x, lambda)</code> 則給出 <span class="math inline">P(X \leq x)</span>。</p>
 </section>
 <section id="example-5-28" class="slide level2">
 <h2>範例 5-28</h2>
@@ -2331,7 +2328,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>布疋的瑕疵點</strong></p>
 </div>
 <div class="callout-content">
-<p>彰化某紡織廠發現，一卷 400 公尺長的布上隨機分布著 120 個瑕疵點。求任取 1 公尺的布恰有 2 個瑕疵點的機率（模擬資料）。</p>
+<p>彰化某紡織廠的一卷布長 400 公尺，布上隨機散布著 120 個瑕疵點。求其中某 1 公尺恰有 2 個瑕疵點的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2350,15 +2347,15 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>求解</strong>——先求每公尺的平均瑕疵點數 <span class="math inline">\lambda = \frac{120}{400} = 0.3</span>，再代入 <span class="math inline">X = 2</span>。</p>
 <p><span class="math display">P(X;\, \lambda) = \frac{(2.7183)^{-0.3}(0.3)^2}{2!} \approx 0.0333</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb158"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb158-1"><a href=""></a><span class="dv">120</span> <span class="sc">/</span> <span class="dv">400</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb160"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb160-1"><a href=""></a><span class="dv">120</span> <span class="sc">/</span> <span class="dv">400</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.3</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb160"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb160-1"><a href=""></a><span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.3</span>) <span class="sc">*</span> <span class="fl">0.3</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">factorial</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb162"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb162-1"><a href=""></a><span class="fu">exp</span>(<span class="sc">-</span><span class="fl">0.3</span>) <span class="sc">*</span> <span class="fl">0.3</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fu">factorial</span>(<span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.03333682</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb162"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb162-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">2</span>, <span class="fl">0.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb164"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb164-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">2</span>, <span class="fl">0.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.03333682</code></pre>
 </div>
@@ -2379,8 +2376,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>緊急補貨需求</strong></p>
 </div>
 <div class="callout-content">
-<p>高雄某物流倉庫平均每小時收到 2 件緊急補貨需求。就任一小時而言，求下列各機率（模擬資料）。</p>
-<pre><code>a. 至多 3 件    b. 至少 3 件    c. 5 件以上</code></pre>
+<p>高雄某物流倉庫平均每小時收到 4 件緊急補貨需求 <em>（模擬資料）</em>。求下列各機率：</p>
+<pre><code>a. 某一小時內沒有收到任何需求
+b. 某一小時內收到的需求少於 3 件
+c. 某 30 分鐘內收到至少 2 件需求</code></pre>
 </div>
 </div>
 </div>
@@ -2396,26 +2395,30 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——<span class="math inline">\lambda = 2</span>，「至多 3 件」指 0、1、2 或 3 件；其餘兩小題以餘事件計算較為方便。</p>
+<p><strong>求解</strong>——一小時的 <span class="math inline">\lambda = 4</span>；「少於 3 件」指 0、1 或 2 件。30 分鐘的平均數減半，<span class="math inline">\lambda = 2</span>；「至少 2 件」是「0 或 1 件」的餘事件。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb165"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb165-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">4</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb167"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">2</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.13533528 0.27067057 0.27067057 0.18044704 0.09022352</code></pre>
+<pre><code>[1] 0.01831564 0.07326256 0.14652511</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb167"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb167-1"><a href=""></a><span class="fu">ppois</span>(<span class="dv">3</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb169"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href=""></a><span class="fu">ppois</span>(<span class="dv">2</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.8571235</code></pre>
+<pre><code>[1] 0.2381033</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb169"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb169-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb171"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb171-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.1353353 0.2706706</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb173"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb173-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.5939942</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb171"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb171-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">4</span>, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.05265302</code></pre>
 </div>
-</div>
-<p><span class="math inline">P(X \leq 3) = 0.8571</span>、<span class="math inline">P(X \geq 3) = 0.5940</span>、<span class="math inline">P(X \geq 5) = 0.0527</span>；第 <strong>a</strong> 小題的事件最可能發生，第 <strong>c</strong> 小題的事件最不可能發生。</p>
+<ul>
+<li><strong>a.</strong> <span class="math inline">P(0) = 0.0183</span></li>
+<li><strong>b.</strong> <span class="math inline">P(X &lt; 3) = 0.0183 + 0.0733 + 0.1465 = 0.2381</span></li>
+<li><strong>c.</strong> 以 <span class="math inline">\lambda = 2</span> 計算，<span class="math inline">P(X \geq 2) = 1 - (0.1353 + 0.2707) = 0.5940</span></li>
+</ul>
 </div>
 </div>
 </div>
@@ -2431,7 +2434,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>卜瓦松近似二項分配的時機</strong></p>
 </div>
 <div class="callout-content">
-<p>當期望值 <span class="math inline">\lambda = n \cdot p</span> <strong>小於 5</strong> 時，也可以用卜瓦松分配近似二項分配（<span class="math inline">n \cdot q &lt; 5</span> 時亦然）。</p>
+<p><span class="math inline">n</span> 大而 <span class="math inline">p</span> 小時，可以用 <span class="math inline">\lambda = n \cdot p</span> 的卜瓦松機率近似二項機率。常用的原則是 <span class="math inline">n \cdot p</span> <strong>小於 5</strong> 時使用。（若是 <span class="math inline">q</span> 很小，則改數失敗次數，用 <span class="math inline">\lambda = n \cdot q &lt; 5</span>。）</p>
 </div>
 </div>
 </div>
@@ -2447,7 +2450,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>貨櫃查驗</strong></p>
 </div>
 <div class="callout-content">
-<p>海關對抵達台中港的貨櫃約抽驗 1.5% 進行實體查驗。若某艘船卸下 300 只貨櫃，求其中恰有 6 只被查驗的機率（模擬資料）。</p>
+<p>海關對抵達台中港的貨櫃約抽驗 1.5% 進行實體查驗。若某艘船卸下 300 只貨櫃，求其中恰有 6 只被查驗的機率<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2466,11 +2469,11 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>求解</strong>——因為 <span class="math inline">\lambda = n \cdot p = (300)(0.015) = 4.5</span>，</p>
 <p><span class="math display">P(X;\, \lambda) = \frac{(2.7183)^{-4.5}(4.5)^6}{6!} \approx 0.1281</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb173"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb173-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">6</span>, <span class="dv">300</span> <span class="sc">*</span> <span class="fl">0.015</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb175"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb175-1"><a href=""></a><span class="fu">dpois</span>(<span class="dv">6</span>, <span class="dv">300</span> <span class="sc">*</span> <span class="fl">0.015</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1281201</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb175"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb175-1"><a href=""></a><span class="fu">dbinom</span>(<span class="dv">6</span>, <span class="dv">300</span>, <span class="fl">0.015</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb177"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb177-1"><a href=""></a><span class="fu">dbinom</span>(<span class="dv">6</span>, <span class="dv">300</span>, <span class="fl">0.015</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.1289275</code></pre>
 </div>
@@ -2482,7 +2485,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 </section>
 <section id="超幾何分配" class="slide level2">
 <h2>超幾何分配</h2>
-<p>抽樣<strong>不放回</strong>時，各次試驗並不獨立，二項分配無法給出精確機率。假設要從 7 位女性與 5 位男性中選出 4 人組成委員會：選出 3 女 1 男的方法數為 <span class="math inline">{}_{7}C_{3} \cdot {}_{5}C_{1} = 35 \cdot 5 = 175</span>，而 <span class="math inline">{}_{12}C_{4} = 495</span>，因此 <span class="math inline">P(X) = \frac{175}{495} = \frac{35}{99}</span>。</p>
+<p>從小母體<strong>不放回</strong>抽樣時，各次試驗並不獨立，二項分配不再精確。例如：一批 10 台筆電中有 3 台是整新機，買家隨機挑 4 台。恰好挑到 1 台整新機的方法數為 <span class="math inline">{}_{3}C_{1} \cdot {}_{7}C_{3} = 3 \cdot 35 = 105</span>，所有等可能的樣本共有 <span class="math inline">{}_{10}C_{4} = 210</span> 種，所以 <span class="math inline">P(1) = \frac{105}{210} = 0.5</span>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2492,10 +2495,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>超幾何實驗</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>超幾何實驗</strong>是滿足下列要求的機率實驗：</p>
+<p>符合下列條件的實驗稱為<strong>超幾何實驗</strong>：</p>
 <ol type="1">
-<li>試驗次數固定。</li>
-<li>每次試驗有兩種結果，可分為成功與失敗。</li>
+<li>從有限母體中抽出固定大小 <span class="math inline">n</span> 的樣本；</li>
+<li>母體中每個物件不是成功就是失敗；</li>
 <li>抽樣時不放回。</li>
 </ol>
 </div>
@@ -2513,8 +2516,9 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>超幾何分配的公式</strong></p>
 </div>
 <div class="callout-content">
-<p>若母體中只有兩類物件，其中 <span class="math inline">a</span> 件屬於一類、<span class="math inline">b</span> 件屬於另一類，且 <span class="math inline">a + b</span> 為母體總數，則不放回抽出 <span class="math inline">n</span> 件樣本、其中有 <span class="math inline">X</span> 件屬 <span class="math inline">a</span> 類、<span class="math inline">n - X</span> 件屬 <span class="math inline">b</span> 類的機率 <span class="math inline">P(X)</span> 為</p>
+<p>設母體中有 <span class="math inline">a</span> 個成功、<span class="math inline">b</span> 個失敗。不放回抽出 <span class="math inline">n</span> 個時，恰有 <span class="math inline">X</span> 個成功（與 <span class="math inline">n - X</span> 個失敗）的機率為</p>
 <p><span class="math display">P(X) = \frac{{}_{a}C_{X} \cdot {}_{b}C_{n-X}}{{}_{a+b}C_{n}}</span></p>
+<p>分子是從 <span class="math inline">a</span> 個成功中選 <span class="math inline">X</span> 個、從 <span class="math inline">b</span> 個失敗中選 <span class="math inline">n - X</span> 個的方法數；分母是從全部 <span class="math inline">a + b</span> 個中選 <span class="math inline">n</span> 個的方法數。</p>
 </div>
 </div>
 </div>
@@ -2527,10 +2531,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>實習申請者</strong></p>
+<p><strong>公司旅遊的抽獎</strong></p>
 </div>
 <div class="callout-content">
-<p>有 12 位學生申請某國際貿易公司的暑期實習，其中 7 位有海外留學經驗、5 位沒有。若主管隨機選出 4 位申請者，求 4 位都有海外留學經驗的機率。</p>
+<p>公司旅遊時，從一輛遊覽車的 14 位乘客中抽出 3 人得獎。乘客中有 9 位業務人員、5 位工程師。求 3 位得獎者都是業務人員的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2546,17 +2550,17 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——<span class="math inline">a = 7</span> 位有海外留學經驗者、<span class="math inline">b = 5</span> 位沒有、<span class="math inline">n = 4</span>、<span class="math inline">X = 4</span>、<span class="math inline">n - X = 0</span>。</p>
-<p><span class="math display">P(X) = \frac{{}_{7}C_{4} \cdot {}_{5}C_{0}}{{}_{12}C_{4}} = \frac{35}{495} = \frac{7}{99} \approx 0.071</span></p>
+<p><strong>求解</strong>——<span class="math inline">a = 9</span> 位業務人員、<span class="math inline">b = 5</span> 位工程師、<span class="math inline">n = 3</span>、<span class="math inline">X = 3</span>、<span class="math inline">n - X = 0</span>。</p>
+<p><span class="math display">P(X) = \frac{{}_{9}C_{3} \cdot {}_{5}C_{0}}{{}_{14}C_{3}} = \frac{84}{364} = \frac{3}{13} \approx 0.231</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb177"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb177-1"><a href=""></a><span class="fu">choose</span>(<span class="dv">7</span>, <span class="dv">4</span>) <span class="sc">*</span> <span class="fu">choose</span>(<span class="dv">5</span>, <span class="dv">0</span>) <span class="sc">/</span> <span class="fu">choose</span>(<span class="dv">12</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb179-1"><a href=""></a><span class="fu">choose</span>(<span class="dv">9</span>, <span class="dv">3</span>) <span class="sc">*</span> <span class="fu">choose</span>(<span class="dv">5</span>, <span class="dv">0</span>) <span class="sc">/</span> <span class="fu">choose</span>(<span class="dv">14</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.07070707</code></pre>
+<pre><code>[1] 0.2307692</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb179-1"><a href=""></a><span class="co"># dhyper(X, a, b, n)</span></span>
-<span id="cb179-2"><a href=""></a><span class="fu">dhyper</span>(<span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb181"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb181-1"><a href=""></a><span class="co"># dhyper(X, a, b, n)</span></span>
+<span id="cb181-2"><a href=""></a><span class="fu">dhyper</span>(<span class="dv">3</span>, <span class="dv">9</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.07070707</code></pre>
+<pre><code>[1] 0.2307692</code></pre>
 </div>
 </div>
 </div>
@@ -2574,7 +2578,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>未校正的感測器</strong></p>
 </div>
 <div class="callout-content">
-<p>品管工程師已知某批進貨的 12 個感測器中，有 4 個未完成校正。若隨機選出 5 個進行測試，求其中恰有 2 個未校正的機率。</p>
+<p>品管工程師已知某批進貨的 12 個感測器中，有 4 個未完成校正。若隨機選出 5 個進行測試，求其中恰有 2 個未校正的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2593,11 +2597,11 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>求解</strong>——<span class="math inline">a = 4</span>、<span class="math inline">b = 8</span>、<span class="math inline">n = 5</span>、<span class="math inline">X = 2</span>。</p>
 <p><span class="math display">P(X) = \frac{{}_{4}C_{2} \cdot {}_{8}C_{3}}{{}_{12}C_{5}} = \frac{6 \cdot 56}{792} \approx 0.424</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb181"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb181-1"><a href=""></a><span class="fu">choose</span>(<span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">*</span> <span class="fu">choose</span>(<span class="dv">8</span>, <span class="dv">3</span>) <span class="sc">/</span> <span class="fu">choose</span>(<span class="dv">12</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb183-1"><a href=""></a><span class="fu">choose</span>(<span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">*</span> <span class="fu">choose</span>(<span class="dv">8</span>, <span class="dv">3</span>) <span class="sc">/</span> <span class="fu">choose</span>(<span class="dv">12</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.4242424</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb183"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb183-1"><a href=""></a><span class="fu">dhyper</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb185"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb185-1"><a href=""></a><span class="fu">dhyper</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.4242424</code></pre>
 </div>
@@ -2617,7 +2621,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>瑕疵行動電源</strong></p>
 </div>
 <div class="callout-content">
-<p>一批 20 個行動電源在出貨前進行檢驗，隨機測試其中 4 個；只要 4 個之中有 1 個以上是瑕疵品，整批即予退回。若該批中實際上有 5 個瑕疵品，求整批被退回的機率。</p>
+<p>某零售商驗收一箱 20 個行動電源時，隨機抽 4 個測試，4 個全部合格才收貨。若這箱實際上有 5 個瑕疵品，求零售商退貨的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2633,26 +2637,26 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——先求 4 個受測品全無瑕疵的機率，再以 1 減去。此處 <span class="math inline">a = 5</span>、<span class="math inline">b = 15</span>、<span class="math inline">n = 4</span>、<span class="math inline">X = 0</span>。</p>
+<p><strong>求解</strong>——4 個之中至少 1 個瑕疵就退貨，這是「全無瑕疵」的餘事件。此處 <span class="math inline">a = 5</span>、<span class="math inline">b = 15</span>、<span class="math inline">n = 4</span>、<span class="math inline">X = 0</span>。</p>
 <p><span class="math display">P(0) = \frac{{}_{5}C_{0} \cdot {}_{15}C_{4}}{{}_{20}C_{4}} = \frac{1365}{4845} \approx 0.282</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb185"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb185-1"><a href=""></a><span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb187"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb187-1"><a href=""></a><span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.2817337</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb187"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb187-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb189"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb189-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">dhyper</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">15</span>, <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.7182663</code></pre>
 </div>
 </div>
-<p>當 20 個行動電源中有 5 個瑕疵品時，整批被退回的機率為 0.718，即 71.8%。</p>
+<p>零售商退貨的機率為 0.718。換句話說，有 5 個瑕疵品的箱子仍有約 28% 的機會通過驗收。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="幾何分配" class="slide level2">
 <h2>幾何分配</h2>
-<p><strong>幾何分配</strong>用於「只有兩種結果的實驗一直重複<strong>直到出現一次成功</strong>為止」的情境——例如一直擲硬幣到出現正面，或一直擲骰子到出現 6 點。幾何機率分配告訴我們成功大約會在第幾次發生。</p>
+<p>有時我們會一直重複只有兩種結果的試驗，<strong>直到第一次成功</strong>為止，再看總共試了幾次：例如一直打電話直到有顧客接聽，或一直檢驗晶片直到找到第一個瑕疵品。第一次成功發生在第幾次試驗，服從<strong>幾何分配</strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2662,12 +2666,12 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>幾何實驗</strong></p>
 </div>
 <div class="callout-content">
-<p>滿足下列要求的機率實驗即為<strong>幾何實驗</strong>：</p>
+<p>符合下列條件的實驗稱為<strong>幾何實驗</strong>：</p>
 <ol type="1">
-<li>每次試驗有兩種結果，可分為成功與失敗。</li>
-<li>各次結果彼此獨立。</li>
-<li>每次試驗成功的機率相同。</li>
-<li>實驗持續進行直到出現一次成功為止。</li>
+<li>每次試驗的結果為成功或失敗；</li>
+<li>各次試驗彼此獨立；</li>
+<li>每次試驗的成功機率 <span class="math inline">p</span> 都相同；</li>
+<li>一直試驗到第一次成功為止。</li>
 </ol>
 </div>
 </div>
@@ -2684,7 +2688,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>幾何分配的公式</strong></p>
 </div>
 <div class="callout-content">
-<p>若每次試驗成功的機率為 <span class="math inline">p</span>，<span class="math inline">n</span> 為第一次成功所在的試驗序號，則第一次成功發生在第 <span class="math inline">n</span> 次試驗的機率為</p>
+<p>設每次試驗成功的機率為 <span class="math inline">p</span>。第一次成功發生在第 <span class="math inline">n</span> 次，表示前 <span class="math inline">n - 1</span> 次都失敗、第 <span class="math inline">n</span> 次成功，所以</p>
 <p><span class="math display">P(n) = p(1 - p)^{n-1} \qquad\text{其中 } n = 1, 2, 3, \ldots</span></p>
 </div>
 </div>
@@ -2698,10 +2702,10 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>擲骰子</strong></p>
+<p><strong>投籃直到失手</strong></p>
 </div>
 <div class="callout-content">
-<p>反覆擲一顆骰子，求第一次出現 1 點是在第三次擲出的機率。</p>
+<p>某籃球員的罰球命中率為 80%，各次罰球彼此獨立。練習時她一直投，直到第一次失手為止。求她第一次失手發生在第 5 球的機率 <em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2717,18 +2721,18 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>求解</strong>——要讓第一次的 1 點出現在第三擲，前兩擲必須都不是 1 點：</p>
-<p><span class="math display">P(\text{not }1,\ \text{not }1,\ 1) = \tfrac{5}{6} \cdot \tfrac{5}{6} \cdot \tfrac{1}{6} = \frac{25}{216} \approx 0.116</span></p>
-<p><span class="math display">P(n) = p(1-p)^{n-1} = \tfrac{1}{6}\left(1 - \tfrac{1}{6}\right)^{3-1} = \tfrac{1}{6}\left(\tfrac{5}{6}\right)^2 = \frac{25}{216}</span></p>
+<p><strong>求解</strong>——這裡把「失手」當作「成功」，所以 <span class="math inline">p = 0.2</span>。第一次失手發生在第 5 球，表示前 4 球都投進：</p>
+<p><span class="math display">P(\text{進、進、進、進、失手}) = (0.8)^4(0.2) \approx 0.0819</span></p>
+<p><span class="math display">P(n) = p(1-p)^{n-1} = 0.2(1 - 0.2)^{5-1} = 0.2(0.8)^4 \approx 0.0819</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb189"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb189-1"><a href=""></a><span class="dv">1</span><span class="sc">/</span><span class="dv">6</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>)<span class="sc">^</span>(<span class="dv">3</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb191"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb191-1"><a href=""></a><span class="fl">0.2</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.2</span>)<span class="sc">^</span>(<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.1157407</code></pre>
+<pre><code>[1] 0.08192</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb191"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb191-1"><a href=""></a><span class="co"># dgeom() 用的是第一次成功之前的失敗次數</span></span>
-<span id="cb191-2"><a href=""></a><span class="fu">dgeom</span>(<span class="dv">3</span> <span class="sc">-</span> <span class="dv">1</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb193"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb193-1"><a href=""></a><span class="co"># dgeom() 計算的是第一次成功之前的失敗次數</span></span>
+<span id="cb193-2"><a href=""></a><span class="fu">dgeom</span>(<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>, <span class="fl">0.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.1157407</code></pre>
+<pre><code>[1] 0.08192</code></pre>
 </div>
 </div>
 </div>
@@ -2746,7 +2750,7 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>透過線上旅行社訂購行程</strong></p>
 </div>
 <div class="callout-content">
-<p>台灣出國旅客中約有 35% 是透過線上旅行社訂購行程。若逐一聯繫旅客，求第五位被聯繫到的旅客是第一位透過線上旅行社訂購行程者的機率（模擬資料）。</p>
+<p>台灣出國旅客中約有 35% 是透過線上旅行社訂購行程。若逐一聯繫旅客，求第五位被聯繫到的旅客是第一位透過線上旅行社訂購行程者的機率<em>（模擬資料）</em>。</p>
 </div>
 </div>
 </div>
@@ -2765,11 +2769,11 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 <p><strong>求解</strong>——令 <span class="math inline">p = 0.35</span>、<span class="math inline">n = 5</span>。</p>
 <p><span class="math display">P(5) = (0.35)(1 - 0.35)^{5-1} = (0.35)(0.65)^4 \approx 0.0625</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb193"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb193-1"><a href=""></a><span class="fl">0.35</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.35</span>)<span class="sc">^</span>(<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb195"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb195-1"><a href=""></a><span class="fl">0.35</span> <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.35</span>)<span class="sc">^</span>(<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.06247719</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb195"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb195-1"><a href=""></a><span class="fu">dgeom</span>(<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>, <span class="fl">0.35</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb197"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb197-1"><a href=""></a><span class="fu">dgeom</span>(<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>, <span class="fl">0.35</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.06247719</code></pre>
 </div>
@@ -2781,44 +2785,40 @@ c. 樣本中至少有 3 支需要更換主機板。</code></pre>
 </section>
 <section id="表-5-1離散分配總覽" class="slide level2">
 <h2>表 5-1：離散分配總覽</h2>
-<div class="cell" data-layout-align="center">
-<div class="cell-output-display">
 <table class="caption-top">
 <colgroup>
-<col style="width: 17%">
-<col style="width: 82%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: left;">Distribution</th>
-<th style="text-align: left;">Used when</th>
+<th>分配</th>
+<th>使用時機</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Binomial</td>
-<td style="text-align: left;">Two outcomes, fixed number of independent trials, constant p</td>
+<td>二項</td>
+<td>每次試驗兩種結果；<span class="math inline">n</span> 固定；各次獨立；<span class="math inline">p</span> 不變</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Multinomial</td>
-<td style="text-align: left;">More than two outcomes, constant probabilities, independent, fixed n</td>
+<td>多項</td>
+<td>每次試驗兩種以上結果；<span class="math inline">n</span> 固定；各次獨立；各類機率不變</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Poisson</td>
-<td style="text-align: left;">n large and p small; occurrences over time, area or volume</td>
+<td>卜瓦松</td>
+<td>計數某段時間、長度、面積或體積內的事件次數；或 <span class="math inline">n</span> 大、<span class="math inline">p</span> 小的二項情境</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Hypergeometric</td>
-<td style="text-align: left;">Two outcomes and sampling is done without replacement</td>
+<td>超幾何</td>
+<td>兩種結果；從有限母體不放回抽樣</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Geometric</td>
-<td style="text-align: left;">Two outcomes; the first success occurs on the nth trial</td>
+<td>幾何</td>
+<td>兩種結果；一直試驗到第一次成功為止</td>
 </tr>
 </tbody>
 </table>
-</div>
-</div>
 </section>
 <section id="表-5-1離散分配總覽續" class="slide level2">
 <h2>表 5-1：離散分配總覽（續）</h2>
@@ -2912,7 +2912,7 @@ P(X) = \frac{{}_{a}C_{X} \cdot {}_{b}C_{n-X}}{{}_{a+b}C_{n}}</span></p>
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>離散機率分配</strong>由隨機變數可取的各個值與其對應機率組成，並且必須滿足 <span class="math inline">\Sigma P(X) = 1</span> 與 <span class="math inline">0 \leq P(X) \leq 1</span></li>
+<li><strong>離散機率分配</strong>列出隨機變數的每個值及其機率；機率必須滿足 <span class="math inline">0 \leq P(X) \leq 1</span> 與 <span class="math inline">\Sigma P(X) = 1</span></li>
 <li>機率分配的<strong>平均數</strong>、<strong>變異數</strong>與<strong>標準差</strong>：<span class="math inline">\mu = \Sigma X \cdot P(X)</span>、<span class="math inline">\sigma^2 = \Sigma[X^2 \cdot P(X)] - \mu^2</span>、<span class="math inline">\sigma = \sqrt{\sigma^2}</span></li>
 <li><strong>期望值</strong> <span class="math inline">E(X) = \mu</span> 就是理論平均數；當 <span class="math inline">E(X) = 0</span> 時遊戲是<em>公平的</em></li>
 <li><strong>二項實驗</strong>具有固定的試驗次數、兩種結果、各次獨立，且 <span class="math inline">p</span> 保持不變</li>

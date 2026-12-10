@@ -14,7 +14,7 @@ output:
 knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
 ```
 
-> **How to use this document.** Paste the whole file to the AI agent and say: *"Generate `chX.qmd` (and `chX-zh.qmd`) for Chapter X following this specification exactly."* The agent MUST read the document end-to-end before producing any slide content, and MUST run the validation checklist in Section 12 before returning a file. This specification is the single source of truth; it supersedes any conflicting habit or default.
+> **How to use this document.** Paste the whole file to the AI agent and say: *"Generate `chX.qmd` (and `chX-zh.qmd`) for Chapter X following this specification exactly."* The agent MUST read the document end-to-end before producing any slide content, and MUST run the validation checklist in Section 13 before returning a file. This specification is the single source of truth; it supersedes any conflicting habit or default.
 
 ---
 
@@ -24,7 +24,19 @@ These slides accompany a university-level introductory statistics course based o
 
 **Originality rule.** The deck follows the textbook's organization, definitions and terminology, but **every worked example, data set and R script is written for this course**. Never reproduce a textbook example's title, scenario, numbers or answer, and never attach a real organisation to invented data — mark it `*(hypothetical data)*` (`*（模擬資料）*` in the Chinese file). Example numbering still tracks the textbook so students can follow along, and each example keeps the teaching point, the tail direction and the reject / do-not-reject outcome of the textbook example that sits in that position. Because the data are our own, there is never a gap between "the printed answer" and what R computes: every number a slide states must equal what its chunk prints.
 
+**Own words throughout.** The same holds for everything that is not an example: definitions, property lists, procedure tables, cautions and illustrations are written in our own words, never copied or lightly edited from the textbook, and any scenario used only to illustrate a point (a survey question, a sampling list, a two-way design, a runs sequence) is our own. Do not cite textbook figure numbers for figures the slides do not show, and do not keep a textbook example's numbers with small shifts (for example the same differences plus a constant).
+
 **R style.** These are teaching slides for first-year students, so the R code must be as simple as possible; the only requirement is that it prints the right answer. When a slide teaches a formula, write the formula once with the problem's numbers plugged in, e.g. `(122.5 - 118) / (12 / sqrt(35))`. Create a variable only when its value is used again, with short obvious names (`z`, `t_stat`, `chi_sq`, `p_hat`, `x_bar`, `se`). Compute with base R (`table`, `cut`, `cumsum`, `mean`, `sd`, `quantile`, `pnorm`/`qnorm`, `dbinom`, `chisq.test`, `aov`, `lm`, ...) and print each result on its own line. Do not use `round()` (the slide prose gives the rounded answer), and write right-tail areas as `1 - pnorm(z)`, not `lower.tail = FALSE`. No user-defined functions, loops, apply-family calls, pipes, `mutate` chains, `knitr::kable`, `paste`/`sprintf`/`cat`, or named vectors bundled for display. Figures are minimal ggplot2 (`ggplot() + geom_xxx() + labs()`) with no colour, size, scale or theme arguments unless that element is the teaching point (a truncated axis, a reference line, a shaded area); base graphics only for `pie()`, `stem()`, `stripchart()` and `plot(TukeyHSD())`. A table that involves no computation is a Markdown table, not R code.
+
+**Hand-calculation alignment.** Students check every example by hand with the textbook tables, so R must reproduce the hand calculation, not a more precise one.
+
+1. Round every $z$ to two decimals before using Table A-4, and give R the rounded value: `pnorm(-1.06)`, `1 - pnorm(2.14)`, `2 * pnorm(-2.49)`. Never `pnorm(x, mean = , sd = )`; compute the $z$ value first.
+2. Print the exact critical value with `qnorm`, `qt`, `qchisq` or `qf`, then type the **table value** (1.96, 2.776, 45.722, 4.26, ...) into every formula that uses it, e.g. `margin <- 1.96 * 2.8 / sqrt(49)`.
+3. Report $t$ and $\chi^2$ to three decimals. When the prose rounds an intermediate value ($s = 4.373$, $\bar{X}_{GM} = 64.0833$, a table area 0.1446), the R code uses exactly that rounded value.
+4. A two-tailed P-value read from Table A-4 is twice the table tail; choose the data so that this equals the exact P-value rounded to four decimals.
+5. Use only degrees of freedom printed in Tables A-5 to A-7 (the $F$ table has d.f.N. columns 1–10, 12, 15, 20, 24, ...).
+6. Quartiles are found by the median-of-halves method, and the R code computes them the same way.
+7. The $F$ test for $R$ in multiple regression uses $\text{d.f.N.} = k$ and $\text{d.f.D.} = n - k - 1$ (the textbook prints $n - k$ for the numerator; the slide says so in a note).
 
 Design goals, in priority order:
 
@@ -245,7 +257,7 @@ Worked examples are the core of every chapter. They follow a strict question →
 - Raw data laid out in rows/columns goes inside a **fenced code block with no language tag** (triple backticks) so spacing is preserved.
 - If a later example reuses this one's data/results, add a back-link at the bottom of the box.
 
-```markdown
+````markdown
 ## Example X-Y {#example-X-Y}
 
 ::: {.callout-warning}
@@ -259,7 +271,7 @@ Worked examples are the core of every chapter. They follow a strict question →
 
 Back to [Example X-Z](#example-X-Z)   <- only if cited elsewhere
 :::
-```
+````
 
 ## Solution slide(s)
 
@@ -269,7 +281,7 @@ Back to [Example X-Z](#example-X-Z)   <- only if cited elsewhere
 - **Prefix each step with a bold descriptor** of what that slide does: `**Prepare data**`, `**Draw figure**`, `**Output figure**`, `**Check conditions**`, `**Step 1**`, etc.
 - If the solution spans multiple slides, add another `---`, repeat `## Example X-Y`, and open a fresh `callout-tip`. **Close every `callout-tip` before the next `---`.**
 
-```markdown
+````{verbatim, lang="markdown"}
 ---
 
 ## Example X-Y
@@ -297,7 +309,7 @@ Back to [Example X-Z](#example-X-Z)   <- only if cited elsewhere
 # R code
 ```
 :::
-```
+````
 
 ## R chunk label convention
 
@@ -319,14 +331,14 @@ Here $np = 5,\ nq = 5$ — exactly at the minimum threshold; the normal approxim
 
 Hypothesis-test examples use a numbered-step solution inside the `callout-tip`. State hypotheses with LaTeX, compute the test statistic in R, then decide:
 
-```markdown
+````{verbatim, lang="markdown"}
 ## Example 8-7 {#example-8-7}
 
 ::: {.callout-warning}
 ## z Test for a Mean
 
-A researcher claims the average wind speed in a city is 8 mph. A sample of 32 days
-gives $\bar{X} = 8.2$ mph, $\sigma = 0.6$. Use $\alpha = 0.05$.
+A café chain claims that the mean wait time for a drink is 4 minutes. A sample of 36 orders
+gives $\bar{X} = 4.19$ minutes, $\sigma = 0.6$ minute. Use $\alpha = 0.05$. *(hypothetical data)*
 :::
 
 ---
@@ -336,22 +348,22 @@ gives $\bar{X} = 8.2$ mph, $\sigma = 0.6$. Use $\alpha = 0.05$.
 ::: {.callout-tip}
 ## Solution
 
-**Step 1.** $H_0:\ \mu = 8$ *(claim)*; $H_1:\ \mu \neq 8$ *(two-tailed)*.
+**Step 1.** $H_0:\ \mu = 4$ *(claim)*; $H_1:\ \mu \neq 4$ *(two-tailed)*.
 
-**Step 2 — compute the test value**
+**Step 2 — compute the test statistic**
 
 ```{r e8-7-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-z <- (8.2 - 8) / (0.6 / sqrt(32))
+z <- (4.19 - 4) / (0.6 / sqrt(36))
 
 z
-2 * (1 - pnorm(abs(z)))
+2 * (1 - pnorm(1.90))
 ```
 
-**Step 3.** Since $P = 0.0593 > \alpha = 0.05$, **do not reject $H_0$**.
+**Step 3.** With $z = 1.90$, Table A-4 gives $P = 2(1 - 0.9713) = 0.0574 > \alpha = 0.05$, so **do not reject $H_0$**.
 
-**Step 4.** There is not enough evidence to reject the claim that the average wind speed is 8 mph.
+**Step 4.** There is not enough evidence to reject the claim that the mean wait time is 4 minutes.
 :::
-```
+````
 
 > **Reminder.** The `callout-warning` and `callout-tip` here are on different slides; each is closed by its own `:::` before the `---`. Never let a hypothesis-test example flow into the next `# Section` divider without closing its callout first.
 
@@ -431,6 +443,9 @@ Each chapter ships in two structurally identical files:
 Rules for the Chinese version:
 
 - Translate prose, slide titles, callout titles, Overview text, Key Takeaways, and example narrative into Traditional Chinese (Taiwan usage).
+- Use Taiwan statistical terms consistently: 分配 (not 分布, except for spatial spread), 範例 (not 例題), 平均數 (not 均值), 檢定, 資料 (not 數據), 變數, 觀察值, 主張, 第二型錯誤, 新臺幣. Step labels are **準備資料**, **繪製圖形**, **輸出圖形**, **求解**, **解讀**.
+- Example headings are `## 範例 X-Y`, cross-links read `[範例 X-Y](#example-X-Y)`, section dividers read `# 第X-Y節：…`, appendix tables are 表 A-x, and the marks are italic: `*（模擬資料）*`, `*（主張）*`.
+- Translate table headers, ANOVA source labels, data-block labels and figure labels too; align Chinese data blocks by display width (a CJK character is two columns wide).
 - **Do not translate**: R code, chunk labels, variable names, anchors (`{#example-X-Y}`), LaTeX, the Acknowledgement block, or any YAML field except the language-link target and `title` (the Chinese file uses `title: "統計學"`).
 - The Chinese Key Takeaways slide is titled `## 重點整理` and sits immediately before the (English) Acknowledgement slide.
 - Keep the **same slide count, same anchors, same example numbering, and same callout structure** so the two decks stay in lockstep.
@@ -514,6 +529,7 @@ Before delivering any `.qmd`, verify ALL of the following. The callout checks ar
 - [ ] All R chunk labels follow `e<ch>-<ex>-<seq>` and are globally unique.
 - [ ] R code is minimal (see **R style** in Section 1): no user-defined functions, loops, pipes, `kable`, `paste`/`cat` or `round()`; each value is printed on its own line and equals the number the prose states.
 - [ ] Cited examples have reciprocal back-links.
+- [ ] Every example's R output reproduces the hand calculation with table values (see **Hand-calculation alignment** in Section 1).
 
 **Math**
 
@@ -538,6 +554,7 @@ To measure: render the deck, point a headless browser at it, walk the slides wit
 **Bilingual (if producing both)**
 
 - [ ] `chX.qmd` and `chX-zh.qmd` have identical slide count, anchors, and callout structure; only prose/titles are translated; the language link target is correct in each.
+- [ ] The Chinese file uses the house terms of Section 11 and has no untranslated headings, links, table headers or data-block labels.
 
 **Reference balance algorithm.** This Python check passes on all current clean chapters (`ch2`–`ch14`) with zero issues; reproduce its logic when self-checking. Note the two subtleties: (a) skip everything inside fenced code blocks so R comments like `# build the figure` are not mistaken for section dividers; (b) the **first** `## ` line right after a callout opener is the callout's *title* and is allowed — only a **second** `## ` inside the same open callout signals a trapped slide heading.
 
@@ -585,7 +602,7 @@ If this reports anything, fix the file before returning it.
 
 # Minimal Complete Skeleton
 
-````````{r,eval= F}
+````````{verbatim, lang="markdown"}
 ---
 title: "Statistics"
 subtitle: "Chapter X: <Chapter Title>"
@@ -595,7 +612,6 @@ subtitle: "Chapter X: <Chapter Title>"
 ```{r setup, include=FALSE}
 library(tidyverse)
 ```
-````````
 
 ## Overview
 
@@ -666,7 +682,7 @@ $$\text{Formula}$$
 -   **Non-commercial use only.** These materials are strictly intended for educational purposes and must not be used for commercial gain or profit.
 
 -   **Proper attribution.** Any reproduction, distribution, or use of these materials must provide proper attribution to the original source.
-````
+````````
 
 ---
 
@@ -679,4 +695,4 @@ quarto render "ch8/ch8.qmd"
 quarto render "ch*/ch*.qmd"
 ```
 
-*End of specification. Generate the `.qmd` slide file(s) in strict accordance with every rule above, and run the Section 12 checklist before returning.*
+*End of specification. Generate the `.qmd` slide file(s) in strict accordance with every rule above, and run the Section 13 checklist before returning.*

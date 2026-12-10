@@ -69,20 +69,20 @@ Chapter 9 extends hypothesis testing from **one parameter** to the **comparison 
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Test the difference between two means, using the $z$ test.
-2. Test the difference between two means for independent samples, using the $t$ test.
-3. Test the difference between two means for dependent samples.
-4. Test the difference between two proportions.
-5. Test the difference between two variances or standard deviations.
+1. Compare two means with the $z$ test when both population standard deviations are known.
+2. Compare two means from independent samples with the $t$ test.
+3. Compare two means from paired (dependent) samples.
+4. Compare two proportions with the $z$ test.
+5. Compare two variances or standard deviations with the $F$ test.
 :::
 
 # Section 9-1: Testing the Difference Between Two Parameters {background-color="#2c4a6e"}
 
 ## Comparing Two Groups
 
-In Chapter 8 a single sample mean, variance, or proportion was compared with a *specific* population value. Researchers, however, often want to compare **two groups** — an experimental group and a control group, two brands of bus tires, two fertilizers, two brands of cough syrup.
+Chapter 8 compared one sample statistic with a *fixed* number. Many questions instead compare **two groups**: a treatment group and a control group, two delivery apps, two store layouts, two teaching methods.
 
-Suppose a researcher asks: *Does the mean age of nursing students who enroll at a community college differ from the mean age of nursing students who enroll at a university?* The researcher is not interested in the mean age of all beginning nursing students; the interest is in **comparing the means of the two groups**.
+For example: *Do customers of a coffee chain spend more per visit at its street-level stores than at its mall counters?* The question is not about the mean spending of all customers; it is about **the difference between the two group means**.
 
 :::{.callout-important}
 ## Two Equivalent Ways of Stating the Hypotheses
@@ -93,14 +93,14 @@ or, equivalently,
 
 $$H_0:\ \mu_1 - \mu_2 = 0 \qquad H_1:\ \mu_1 - \mu_2 \neq 0$$
 
-If there is no difference in the population means, subtracting them gives zero; if they differ, subtracting gives a number other than zero. Both statements are correct; **this text uses the first form** when the hypothesized difference is zero.
+Equal means have a difference of zero, so the two forms say the same thing. **These slides use the first form** when the hypothesized difference is zero.
 :::
 
 ---
 
 ## Hypotheses for Means and for Proportions
 
-The same reasoning applies to proportions. If a researcher believes the percentage of male workers who work more than 5 days a week differs from the percentage of female workers who do, the hypotheses are $H_0:\ p_1 = p_2$ and $H_1:\ p_1 \neq p_2$ (or $H_0:\ p_1 - p_2 = 0$ and $H_1:\ p_1 - p_2 \neq 0$).
+Proportions work the same way. To ask whether the share of app orders that use a coupon differs from the share of website orders that use one, write $H_0:\ p_1 = p_2$ and $H_1:\ p_1 \neq p_2$ (or $H_0:\ p_1 - p_2 = 0$ and $H_1:\ p_1 - p_2 \neq 0$).
 
 :::{.callout-important}
 ## Two-Tailed, Right-Tailed, and Left-Tailed Forms
@@ -119,26 +119,24 @@ The same reasoning applies to proportions. If a researcher believes the percenta
 :::{.callout-note}
 ## Independent Samples
 
-Two samples are **independent** when the subjects selected for the first sample in no way influence the way the subjects are selected for the second sample.
+Two samples are **independent** when choosing the members of one sample has no effect on which members end up in the other.
 
-*Example:* 50 people are randomly divided into two groups of 25 to test a new drug; one group receives the drug and the other a placebo.
+*Example:* 60 shoppers are randomly split into two groups of 30; one group sees a new checkout page and the other the old one.
 :::
 
 :::{.callout-note}
 ## Dependent Samples
 
-Two samples are **dependent** when the selection of subjects for the first group in some way influences the selection of subjects for the other group.
+Two samples are **dependent** when each member of one sample is linked to a particular member of the other.
 
-*Example:* to see whether a person's right foot is slightly larger than the left, once a person's right foot is selected for sample 1, that same person's left foot must be selected for sample 2.
+*Example:* the same 15 cashiers are timed before and after a training course; each "after" time belongs with the same cashier's "before" time.
 :::
 
 ---
 
 ## The Distribution of the Differences of Means
 
-The theory behind testing the difference between two means is based on selecting **pairs of samples** and comparing the means of the pairs. The population means need not be known.
-
-All possible pairs of samples are taken from the populations; the means of each pair are computed and subtracted, and the differences are plotted. If both populations have the same mean, most differences will be zero or close to zero, with a few large differences — some positive, some negative — due to chance alone. The resulting curve is shaped like a normal distribution with a mean of zero (Figure 9-1).
+Imagine drawing a sample from each population again and again and recording $\bar{X}_1 - \bar{X}_2$ each time. If the two populations have the same mean, these differences cluster around zero: most are small, and an occasional large one, positive or negative, is just chance. Their distribution is approximately normal with mean 0 (see the next slide).
 
 :::{.callout-important}
 ## General Formula for the Test Statistic
@@ -152,7 +150,7 @@ Every test in this chapter — for two means, two proportions, and (in a differe
 
 ## Distribution of Differences of Means in R
 
-**Draw figure** — a simulation of Figure 9-1: repeatedly draw two samples from populations with the *same* mean and plot $\bar{X}_1 - \bar{X}_2$.
+**Draw figure** — repeatedly draw two samples from populations with the *same* mean and plot $\bar{X}_1 - \bar{X}_2$.
 
 ```{r s9-1-1, echo=T, warning=FALSE, out.width="70%", fig.align='center'}
 set.seed(2023)
@@ -174,12 +172,12 @@ The differences centre on **zero**: when $\mu_1 = \mu_2$, a difference far from 
 :::{.callout-important}
 ## Assumptions for the z Test to Determine the Difference Between Two Means
 
-1. Both samples are **random samples**.
-2. The samples must be **independent** of each other — there can be no relationship between the subjects in each sample.
-3. The **standard deviations of both populations must be known**; and if the sample sizes are less than 30, the populations must be normally or approximately normally distributed.
+1. Each sample is a **random sample**.
+2. The two samples are **independent**: no subject in one sample is linked to a subject in the other.
+3. **Both population standard deviations are known**, and a population whose sample has fewer than 30 values is normal or approximately normal.
 :::
 
-In this book the assumptions are stated in the exercises; in other situations you must check that they have been met before proceeding.
+The examples state these conditions; with real data, check them before testing.
 
 ---
 
@@ -202,30 +200,18 @@ Here $\bar{X}_1 - \bar{X}_2$ is the observed value and $\mu_1 - \mu_2$ is the ex
 ## The Two Testing Procedures
 
 :::{.callout-important}
-## Traditional Method
+## Traditional and P-Value Methods
 
-| Step | Action |
-|------|--------|
-| 1 | State the hypotheses and identify the claim. |
-| 2 | Find the critical value(s). |
-| 3 | Compute the test statistic. |
-| 4 | Make the decision. |
-| 5 | Summarize the results. |
+| Step | Traditional method | P-value method |
+|------|--------------------|----------------|
+| 1 | State $H_0$ and $H_1$; mark the claim | State $H_0$ and $H_1$; mark the claim |
+| 2 | Find the critical value(s) | Compute the test statistic |
+| 3 | Compute the test statistic | Find the P-value |
+| 4 | Reject $H_0$ if the statistic is in the critical region | Reject $H_0$ if P-value $\leq \alpha$ |
+| 5 | State the conclusion in words | State the conclusion in words |
 :::
 
-:::{.callout-important}
-## P-Value Method
-
-| Step | Action |
-|------|--------|
-| 1 | State the hypotheses and identify the claim. |
-| 2 | Compute the test statistic. |
-| 3 | Find the P-value. |
-| 4 | Make the decision. |
-| 5 | Summarize the results. |
-:::
-
-The critical values are the same ones used in Section 8-2.
+The $z$ critical values are the same as in Section 8-2, and $z$ is rounded to two decimals for Table A-4.
 
 ---
 
@@ -278,10 +264,10 @@ z <- (1685 - 1512) / sqrt(320^2 / 40 + 285^2 / 40)
 
 z
 qnorm(c(0.025, 0.975))
-2 * (1 - pnorm(abs(z)))
+2 * (1 - pnorm(2.55))
 ```
 
-**Step 4.** Make the decision. Reject $H_0$, since $2.55 > 1.96$ (equivalently $P = 0.0107 < \alpha = 0.05$).
+**Step 4.** Make the decision. Reject $H_0$, since $2.55 > 1.96$. Equivalently, P-value $= 2(1 - 0.9946) = 0.0108 < 0.05$.
 
 **Step 5.** There is enough evidence to say that the mean order value differs between the app channel and the website channel at the 0.05 significance level.
 :::
@@ -293,7 +279,7 @@ qnorm(c(0.025, 0.975))
 :::{.callout-warning}
 ## Order Lines Picked per Order
 
-A logistics company hypothesizes that the average number of order lines picked per order is greater at its Taoyuan distribution centre than at its Taichung distribution centre. A random sample of 50 orders from each centre is shown. At $\alpha = 0.10$, is there enough evidence to support the claim? Assume $\sigma_1$ and $\sigma_2 = 4$. Use the P-value method. *(hypothetical data)*
+A logistics company suspects that orders at its Taoyuan distribution centre contain more order lines than orders at its Taichung centre. The number of lines in 50 randomly chosen orders from each centre is listed below. Past records give $\sigma_1 = \sigma_2 = 4$. Test the company's claim at $\alpha = 0.10$ with the P-value method. *(hypothetical data)*
 
 ```
             Taoyuan                     Taichung
@@ -369,14 +355,14 @@ z
 
 ## Testing a Specific Difference
 
-Sometimes the researcher tests a difference in means **other than zero**. For example, a researcher might hypothesize that nursing students at a community college are on average 3.2 years older than those at a university:
+Sometimes the hypothesized difference is **not zero**. A platform might claim that app orders average more than NT\$100 above website orders:
 
-$$H_0:\ \mu_1 - \mu_2 = 3.2 \qquad H_1:\ \mu_1 - \mu_2 > 3.2$$
+$$H_0:\ \mu_1 - \mu_2 = 100 \qquad H_1:\ \mu_1 - \mu_2 > 100$$
 
 :::{.callout-note}
 ## Hypothesized Difference
 
-The formula for the $z$ test is unchanged; the term $\mu_1 - \mu_2$ in the numerator is the **hypothesized difference**, or expected value. In this case $\mu_1 - \mu_2 = 3.2$ is substituted instead of 0.
+The $z$ formula is unchanged: $\mu_1 - \mu_2$ in the numerator is the **hypothesized difference** (the expected value), so here 100 is substituted instead of 0.
 :::
 
 ---
@@ -415,7 +401,7 @@ $$(1685 - 1512) \pm 1.96\sqrt{\dfrac{320^2}{40} + \dfrac{285^2}{40}} = 173 \pm 1
 $$40.20 < \mu_1 - \mu_2 < 305.80$$
 
 ```{r e9-3-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-margin <- qnorm(0.975) * sqrt(320^2 / 40 + 285^2 / 40)
+margin <- 1.96 * sqrt(320^2 / 40 + 285^2 / 40)
 
 margin
 (1685 - 1512) - margin
@@ -429,12 +415,12 @@ Since the confidence interval does not contain zero, the decision is to **reject
 
 ## When the Population Standard Deviations Are Unknown
 
-In Section 9-2 the $z$ test was used when the population standard deviations were known. In many situations that condition cannot be met. In those cases a **$t$ test** is used to test the difference between means when the two samples are independent and are taken from two normally or approximately normally distributed populations.
+Population standard deviations are rarely known. When they are not, two means from **independent** samples are compared with a **$t$ test**, provided each population is normal or approximately normal (or the samples are large).
 
 :::{.callout-note}
 ## Independent Samples
 
-Samples are **independent samples** when they are not related. Throughout this section it is also assumed that **the variances are not equal**.
+The two samples are unrelated, as defined in Section 9-1. This section also assumes that **the population variances are not equal**.
 :::
 
 ---
@@ -460,12 +446,12 @@ The denominator is the standard error of the difference between two means; $s_1$
 :::{.callout-important}
 ## Assumptions for the t Test for Two Independent Means When $\sigma_1$ and $\sigma_2$ Are Unknown
 
-1. The samples are **random samples**.
-2. The sample data are **independent** of one another.
-3. When the sample sizes are less than 30, the populations must be **normally or approximately normally distributed**.
+1. Each sample is a **random sample**.
+2. The two samples are **independent**.
+3. A population whose sample has fewer than 30 values is **normal or approximately normal**.
 :::
 
-The hypothesis test follows the same five steps as in Section 9-2; the formula uses $s_1$ and $s_2$, and the critical values come from the $t$ distribution.
+The five steps are the same as in Section 9-2; only the formula ($s$ instead of $\sigma$) and the table (Table A-5) change.
 
 ---
 
@@ -474,7 +460,7 @@ The hypothesis test follows the same five steps as in Section 9-2; the formula u
 :::{.callout-warning}
 ## Monthly Revenue by Store Format
 
-A coffee chain wants to know whether mean monthly revenue differs between its street-level stores and its shopping-mall counters. Random samples of 10 stores of each format were selected. The street-level stores averaged NT\$854 thousand per month and the mall counters averaged NT\$814 thousand. The standard deviations of the samples were NT\$52 thousand and NT\$61 thousand, respectively. At $\alpha = 0.05$, can it be concluded that there is a difference in the means of the two samples? Assume the variables are normally distributed. *(hypothetical data)*
+A coffee chain wants to know whether mean monthly revenue differs between its street-level stores and its shopping-mall counters. Random samples of 10 stores of each format were selected. The street-level stores averaged NT\$854 thousand per month and the mall counters averaged NT\$814 thousand. The standard deviations of the samples were NT\$52 thousand and NT\$61 thousand, respectively. At $\alpha = 0.05$, can it be concluded that mean monthly revenue differs between the two store formats? Assume revenue is normally distributed for both formats. *(hypothetical data)*
 
 ```
                     Street-level    Mall counter
@@ -523,7 +509,7 @@ qt(c(0.025, 0.975), 9)
 
 **Step 4.** Do not reject $H_0$, since $1.578 < 2.262$.
 
-**Step 5.** There is not enough evidence to support the claim that the means are different.
+**Step 5.** There is not enough evidence to support the claim that mean monthly revenue differs between the two formats.
 :::
 
 ---
@@ -564,7 +550,7 @@ $$(854 - 814) \pm 2.262\sqrt{\dfrac{52^2}{10} + \dfrac{61^2}{10}} = 40 \pm 57.34
 $$-17.34 < \mu_1 - \mu_2 < 97.34$$
 
 ```{r e9-5-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-margin <- qt(0.975, 9) * sqrt(52^2 / 10 + 61^2 / 10)
+margin <- 2.262 * sqrt(52^2 / 10 + 61^2 / 10)
 
 margin
 (854 - 814) - margin
@@ -585,7 +571,7 @@ Many statistical software packages compute the degrees of freedom for this $t$ t
 
 $$\text{d.f.} = \frac{\left(\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}\right)^2}{\dfrac{(s_1^2/n_1)^2}{n_1 - 1} + \dfrac{(s_2^2/n_2)^2}{n_2 - 1}}$$
 
-**This formula is not used in this textbook.** The textbook always uses the smaller of $n_1 - 1$ and $n_2 - 1$, which is the more conservative choice.
+**These slides do not use this formula.** They always use the smaller of $n_1 - 1$ and $n_2 - 1$, which is the more conservative choice.
 :::
 
 ---
@@ -601,7 +587,7 @@ $$t = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)}{\sqrt{\dfrac{(n_1-1)s_1^2
 :::{.callout-note}
 ## Pooled Estimate of the Variance
 
-A **pooled estimate of the variance** is a weighted average of the variance using the two sample variances and the degrees of freedom of each variance as the weights.
+A **pooled estimate of the variance** combines $s_1^2$ and $s_2^2$ into one estimate of the common variance, weighting each by its degrees of freedom, $n_1 - 1$ and $n_2 - 1$.
 :::
 
 ---
@@ -611,16 +597,16 @@ A **pooled estimate of the variance** is a weighted average of the variance usin
 :::{.callout-warning}
 ## Caution
 
-There are two options for the $t$ test: one for **unequal** population variances and one for **equal** variances. To decide whether two sample variances are equal, a researcher can use an $F$ test (Section 9-6).
+The $t$ test comes in two versions, for **unequal** and for **equal** population variances. One could run an $F$ test (Section 9-6) first to choose between them.
 
-However, **not all statisticians agree** on using the $F$ test before the $t$ test: conducting the $F$ and $t$ tests at the same level of significance changes the overall level of significance of the $t$ test. **Because of this, this text assumes $\sigma_1 \neq \sigma_2$ throughout.**
+Running an $F$ test and then a $t$ test on the same data, however, changes the overall chance of a type I error, and **statisticians disagree** about this two-step approach. **These slides therefore always assume $\sigma_1 \neq \sigma_2$.**
 :::
 
 ---
 
 ## The Two-Sample t Test in R
 
-**Compare the textbook's conservative d.f. with the Welch d.f.** used by `t.test()`, starting from the Example 9-4 summaries.
+**Compare the conservative d.f. used in these slides with the Welch d.f.** that `t.test()` uses, starting from the Example 9-4 summaries.
 
 ```{r s9-3-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 welch_df <- (52^2 / 10 + 61^2 / 10)^2 /
@@ -631,7 +617,7 @@ welch_df
 2 * (1 - pt(abs(t_stat), welch_df))
 ```
 
-The test statistic is the same either way; only the degrees of freedom, and therefore the P-value, differ. The textbook always uses $\text{d.f.} = 9$, the more conservative choice.
+The test statistic is the same either way; only the degrees of freedom, and therefore the P-value, differ. These slides use $\text{d.f.} = 9$, the more conservative choice.
 
 # Section 9-4: Testing the Difference Between Two Means: Dependent Samples {background-color="#2c4a6e"}
 
@@ -640,10 +626,10 @@ The test statistic is the same either way; only the degrees of freedom, and ther
 :::{.callout-note}
 ## Dependent Samples
 
-Samples are considered to be **dependent samples** when the subjects are **paired or matched** in some way. Dependent samples are sometimes called **matched-pair samples**.
+Samples are **dependent** (or **matched-pair**) samples when every observation in one sample is **paired** with a particular observation in the other.
 :::
 
-Examples: a pretest and a posttest on the same subjects before and after taking a drug; SAT scores before and after a preparation course; preweights and postweights in a counseling program. Students can also be **matched** on a pertinent variable — such as IQ — with one of each pair assigned to each group. Matching helps reduce **type II error** by eliminating extraneous variables.
+Typical pairs: the same store's sales before and after a renovation; the same employees' typing speed before and after training; the same product's price at two different retailers. Subjects can also be **matched** on a relevant variable, such as two stores of similar size, one assigned to each version of a promotion. Pairing removes differences between subjects from the comparison, which lowers the chance of a **type II error**.
 
 ---
 
@@ -652,8 +638,8 @@ Examples: a pretest and a posttest on the same subjects before and after taking 
 :::{.callout-warning}
 ## Caution
 
-1. When subjects are matched according to **one** variable, the matching process does **not** eliminate the influence of other variables. Matching students on IQ does not account for their mathematical ability or their familiarity with computers.
-2. When the same subjects are used in a pre-post study, the knowledge that they are participating in a study can itself influence the results — people placed in a special program may be more highly motivated simply because they were selected.
+1. Matching on **one** variable does **not** control the others. Two stores matched on floor area may still differ in location and foot traffic.
+2. In a before-and-after study, simply knowing that they are being studied can change people's behaviour: staff chosen for a new training course may work harder because they were chosen.
 :::
 
 ---
@@ -668,7 +654,7 @@ Examples: a pretest and a posttest on the same subjects before and after taking 
 | $H_0:\ \mu_D = 0$ | $H_0:\ \mu_D = 0$ | $H_0:\ \mu_D = 0$ |
 | $H_1:\ \mu_D \neq 0$ | $H_1:\ \mu_D < 0$ | $H_1:\ \mu_D > 0$ |
 
-Here $\mu_D$ is the expected mean of the difference of the matched pairs, and $D = X_1 - X_2$.
+Here $D = X_1 - X_2$ is the difference within a pair and $\mu_D$ is the population mean of these differences.
 :::
 
 ---
@@ -678,9 +664,9 @@ Here $\mu_D$ is the expected mean of the difference of the matched pairs, and $D
 :::{.callout-important}
 ## Assumptions for the t Test for Two Means When the Samples Are Dependent
 
-1. The sample or samples are **random**.
-2. The sample data are **dependent**.
-3. When the sample size or sample sizes are less than 30, the population or populations must be **normally or approximately normally distributed**.
+1. The pairs are a **random sample**.
+2. The two sets of observations are **dependent** (paired).
+3. If there are fewer than 30 pairs, the differences come from a **normal or approximately normal** population.
 :::
 
 :::{.callout-important}
@@ -700,13 +686,13 @@ $$\bar{D} = \frac{\sum D}{n} \qquad s_D = \sqrt{\frac{n\sum D^2 - \left(\sum D\r
 
 | Step | Action |
 |------|--------|
-| 1 | State the hypotheses and identify the claim. |
-| 2 | Find the critical value(s). |
-| 3 | Compute the test statistic (a–f below). |
-| 4 | Make the decision. |
-| 5 | Summarize the results. |
+| 1 | State $H_0$ and $H_1$, and mark the claim. |
+| 2 | Find the critical value(s) with $\text{d.f.} = n - 1$. |
+| 3 | Compute the test statistic (below). |
+| 4 | Decide whether to reject $H_0$. |
+| 5 | State the conclusion in words. |
 
-**Step 3 in detail.** (a) Make a table with columns $X_1$, $X_2$, A $= D = X_1 - X_2$, and B $= D^2 = (X_1 - X_2)^2$. (b) Find the differences and place them in column A. (c) Find the mean of the differences, $\bar{D} = \sum D / n$. (d) Square the differences and place them in column B. (e) Find $s_D$. (f) Find the test statistic $t = (\bar{D} - \mu_D)/(s_D/\sqrt{n})$ with $\text{d.f.} = n - 1$.
+**Step 3 in detail.** For each pair compute $D = X_1 - X_2$ and $D^2$; add them to get $\sum D$ and $\sum D^2$; then find $\bar{D}$, $s_D$, and $t = (\bar{D} - \mu_D)/(s_D/\sqrt{n})$.
 :::
 
 ---
@@ -716,7 +702,7 @@ $$\bar{D} = \frac{\sum D}{n} \qquad s_D = \sqrt{\frac{n\sum D^2 - \left(\sum D\r
 :::{.callout-warning}
 ## Outlet Revenue Three Years Apart
 
-A random sample of nine outlets of a bubble-tea chain shows their average monthly revenue (in NT\$ millions) 3 years ago and their average monthly revenue today. At $\alpha = 0.05$, can it be concluded that the average monthly revenue of the outlets is greater today than it was 3 years ago? Assume the variable is normally distributed. *(hypothetical data)*
+A bubble-tea chain compares the average monthly revenue (NT\$ millions) of nine randomly chosen outlets now with the same outlets' revenue three years ago. Has outlet revenue grown? Test at $\alpha = 0.05$, assuming the differences are normally distributed. *(hypothetical data)*
 
 ```
 Outlet          1      2     3     4     5     6     7     8     9
@@ -732,7 +718,7 @@ Today         5.20   3.80  6.40  2.90  7.10  4.50  8.20  3.30  6.80
 :::{.callout-tip}
 ## Solution
 
-**Step 1.** State the hypotheses and identify the claim. If revenue has increased, the revenue 3 years ago must be significantly **less** than the revenue today, so the mean of the differences must be less than zero.
+**Step 1.** State the hypotheses and identify the claim. With $D = (\text{3 years ago}) - (\text{today})$, growth makes the differences **negative**, so the claim is $\mu_D < 0$.
 
 $$H_0:\ \mu_D = 0 \qquad H_1:\ \mu_D < 0 \ \textit{(claim)}$$
 
@@ -785,7 +771,7 @@ pt(t_stat, 8)
 
 **Step 4.** Do not reject $H_0$, since the test statistic $-1.472$ is greater than the critical value $-1.860$ (equivalently $P = 0.0896 > 0.05$).
 
-**Step 5.** There is not enough evidence to show that the average monthly revenue of the outlets has increased over the last 3 years.
+**Step 5.** There is not enough evidence that the outlets' average monthly revenue has grown over the three years.
 :::
 
 ---
@@ -795,7 +781,7 @@ pt(t_stat, 8)
 :::{.callout-warning}
 ## Defect Rate After a Procedure Change
 
-A quality engineer wishes to see whether the batch defect rate of a production line changes after a revised standard operating procedure is introduced. Six randomly selected lines were measured before the revision, and then they ran under the new procedure for a 6-week period. The results are shown in the table (defects per 1000 units). Can it be concluded that the defect rate has changed at $\alpha = 0.10$? Assume the variable is approximately normally distributed. *(hypothetical data)*
+A factory revised its standard operating procedure. For six randomly chosen production lines, a quality engineer recorded the defect rate (defects per 1000 units) before the revision and again after six weeks under the new procedure. Did the defect rate change? Use $\alpha = 0.10$ and assume the differences are approximately normal. *(hypothetical data)*
 
 ```
 Line           1     2     3     4     5     6
@@ -813,7 +799,7 @@ Back to [Example 9-8](#example-9-8)
 :::{.callout-tip}
 ## Solution
 
-**Step 1.** State the hypotheses and identify the claim. If the revised procedure has an effect, the before rates should be different from the after rates.
+**Step 1.** State the hypotheses and identify the claim. A change in either direction counts, so the test is two-tailed.
 
 $$H_0:\ \mu_D = 0 \qquad H_1:\ \mu_D \neq 0 \ \textit{(claim)}$$
 
@@ -875,11 +861,11 @@ qt(c(0.05, 0.95), 5)
 
 ## A Specific Hypothesized Difference
 
-If a specific difference is hypothesized, the same formula is used with $\mu_D$ equal to that value. For example, if a dietitian claims that people on a specific diet will lose an average of 3 pounds in a week, the hypotheses are
+If a specific difference is hypothesized, the same formula is used with $\mu_D$ equal to that value. If a training firm claims its course cuts each cashier's checkout time by 4 seconds on average, with $D = \text{before} - \text{after}$:
 
-$$H_0:\ \mu_D = 3 \qquad H_1:\ \mu_D \neq 3$$
+$$H_0:\ \mu_D = 4 \qquad H_1:\ \mu_D \neq 4$$
 
-and the value 3 is substituted for $\mu_D$ in the test statistic.
+and 4 is substituted for $\mu_D$ in the test statistic.
 
 ---
 
@@ -915,7 +901,7 @@ $$2.500 \pm 2.015\cdot\frac{3.728}{\sqrt{6}} = 2.500 \pm 3.07$$
 $$-0.57 < \mu_D < 5.57$$
 
 ```{r e9-8-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-margin <- qt(0.95, 5) * sd(D) / sqrt(6)
+margin <- 2.015 * sd(D) / sqrt(6)
 
 margin
 mean(D) - margin
@@ -952,11 +938,11 @@ or equivalently $H_0:\ p_1 - p_2 = 0$ and $H_1:\ p_1 - p_2 \neq 0$. Similar stat
 :::{.callout-important}
 ## Weighted (Pooled) Estimate of $p$
 
-Since $p_1$ and $p_2$ are unknown, a **weighted estimate** is computed from
+Under $H_0$ the two proportions are equal, so both samples estimate the same $p$. Combining them gives the **weighted (pooled) estimate**
 
 $$\bar{p} = \frac{n_1\hat{p}_1 + n_2\hat{p}_2}{n_1 + n_2} = \frac{X_1 + X_2}{n_1 + n_2} \qquad \bar{q} = 1 - \bar{p}$$
 
-This estimate is based on the hypothesis that $p_1 = p_2$; $\bar{p}$ is a better estimate than either $\hat{p}_1$ or $\hat{p}_2$ alone because it is a combined average using both.
+Because it uses both samples, $\bar{p}$ estimates the common $p$ better than $\hat{p}_1$ or $\hat{p}_2$ alone.
 
 The standard error of the difference in terms of the weighted estimate is
 
@@ -978,9 +964,9 @@ where $\ \bar{p} = \dfrac{X_1 + X_2}{n_1+n_2}$, $\ \bar{q} = 1 - \bar{p}$, $\ \h
 :::{.callout-important}
 ## Assumptions for the z Test for Two Proportions
 
-1. The samples must be **random samples**.
-2. The sample data are **independent** of one another.
-3. For both samples $np \geq 5$ and $nq \geq 5$.
+1. Each sample is a **random sample**.
+2. The two samples are **independent**.
+3. In each sample, $np \geq 5$ and $nq \geq 5$.
 :::
 
 ---
@@ -990,11 +976,11 @@ where $\ \bar{p} = \dfrac{X_1 + X_2}{n_1+n_2}$, $\ \bar{q} = 1 - \bar{p}$, $\ \h
 :::{.callout-warning}
 ## Mobile-Wallet Payments at Two Store Formats
 
-A retail group compares how often customers pay with a mobile wallet at its hypermarkets and at its convenience stores. In a random sample of 45 hypermarket transactions, 18 were paid with a mobile wallet, while in a random sample of 35 convenience-store transactions, 25 were. At $\alpha = 0.05$, test the claim that there is **no difference** in the proportions of mobile-wallet payments at the two store formats. *(hypothetical data)*
+A retail group compares how often customers pay with a mobile wallet at its hypermarkets and at its convenience stores. In a random sample of 45 hypermarket transactions, 18 were paid with a mobile wallet, while in a random sample of 35 convenience-store transactions, 23 were. At $\alpha = 0.05$, test the claim that there is **no difference** in the proportions of mobile-wallet payments at the two store formats. *(hypothetical data)*
 
 ```
                           Hypermarket    Convenience
-Mobile-wallet payments             18             25
+Mobile-wallet payments             18             23
 Transactions sampled               45             35
 ```
 
@@ -1016,11 +1002,11 @@ $$H_0:\ p_1 = p_2 \ \textit{(claim)} \qquad H_1:\ p_1 \neq p_2$$
 
 **Step 3.** Compute the test statistic.
 
-$$\hat{p}_1 = \frac{18}{45} = 0.4000 \qquad \hat{p}_2 = \frac{25}{35} = 0.7143$$
+$$\hat{p}_1 = \frac{18}{45} = 0.4000 \qquad \hat{p}_2 = \frac{23}{35} = 0.6571$$
 
-$$\bar{p} = \frac{18+25}{45+35} = \frac{43}{80} = 0.5375 \qquad \bar{q} = 0.4625$$
+$$\bar{p} = \frac{18+23}{45+35} = \frac{41}{80} = 0.5125 \qquad \bar{q} = 0.4875$$
 
-$$z = \frac{(0.4000 - 0.7143) - 0}{\sqrt{(0.5375)(0.4625)\left(\dfrac{1}{45}+\dfrac{1}{35}\right)}} = \frac{-0.3143}{0.1124} = -2.80$$
+$$z = \frac{(0.4000 - 0.6571) - 0}{\sqrt{(0.5125)(0.4875)\left(\dfrac{1}{45}+\dfrac{1}{35}\right)}} = \frac{-0.2571}{0.1127} = -2.28$$
 :::
 
 ---
@@ -1034,8 +1020,8 @@ $$z = \frac{(0.4000 - 0.7143) - 0}{\sqrt{(0.5375)(0.4625)\left(\dfrac{1}{45}+\df
 
 ```{r e9-9-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 p_hat1 <- 18 / 45
-p_hat2 <- 25 / 35
-p_bar  <- (18 + 25) / (45 + 35)
+p_hat2 <- 23 / 35
+p_bar  <- (18 + 23) / (45 + 35)
 
 p_hat1
 p_hat2
@@ -1058,10 +1044,10 @@ z <- (p_hat1 - p_hat2) / sqrt(p_bar * (1 - p_bar) * (1 / 45 + 1 / 35))
 
 z
 qnorm(c(0.025, 0.975))
-2 * (1 - pnorm(abs(z)))
+2 * pnorm(-2.28)
 ```
 
-**Step 4.** Reject $H_0$, since $-2.80 < -1.96$ (equivalently $P = 0.0052 < \alpha = 0.05$).
+**Step 4.** Reject $H_0$, since $-2.28 < -1.96$. Equivalently, P-value $= 2(0.0113) = 0.0226 < 0.05$.
 
 **Step 5.** There is enough evidence to reject the claim that there is no difference in the proportions of mobile-wallet payments at the two store formats.
 :::
@@ -1139,7 +1125,7 @@ z <- (0.72 - 0.60) / sqrt(p_bar * (1 - p_bar) * (1 / 250 + 1 / 150))
 
 z
 qnorm(0.90)
-1 - pnorm(z)
+1 - pnorm(2.48)
 ```
 
 **Step 4.** Reject $H_0$, since $2.48 > 1.28$ (equivalently $P = 0.0066 < 0.10$).
@@ -1160,7 +1146,7 @@ $$(\hat{p}_1-\hat{p}_2) - z_{\alpha/2}\sqrt{\frac{\hat{p}_1\hat{q}_1}{n_1}+\frac
 :::{.callout-warning}
 ## Caution
 
-The confidence interval uses a standard deviation based on the **estimated** population proportions, but the hypothesis test uses a standard deviation based on the **assumption that the two population proportions are equal**. As a result, the two procedures can lead to different conclusions. When testing for a difference of two proportions, **use the $z$ test rather than the confidence interval**.
+The interval's standard error uses $\hat{p}_1$ and $\hat{p}_2$ separately, while the test's standard error uses the pooled $\bar{p}$, which assumes $p_1 = p_2$. Because the two standard errors differ, the interval and the test can occasionally disagree. To **test** a difference of proportions, rely on the $z$ test.
 :::
 
 ---
@@ -1180,14 +1166,14 @@ Find the 95% confidence interval for the difference of proportions for the data 
 :::{.callout-tip}
 ## Solution
 
-**Substitute in the formula**, using $\hat{p}_1 = 0.4000$, $\hat{q}_1 = 0.6000$, $\hat{p}_2 = 0.7143$, $\hat{q}_2 = 0.2857$ and $z_{\alpha/2} = 1.96$.
+**Substitute in the formula**, using $\hat{p}_1 = 0.4000$, $\hat{q}_1 = 0.6000$, $\hat{p}_2 = 0.6571$, $\hat{q}_2 = 0.3429$ and $z_{\alpha/2} = 1.96$.
 
-$$(0.4000 - 0.7143) \pm 1.96\sqrt{\dfrac{(0.4000)(0.6000)}{45} + \dfrac{(0.7143)(0.2857)}{35}} = -0.3143 \pm 0.207$$
+$$(0.4000 - 0.6571) \pm 1.96\sqrt{\dfrac{(0.4000)(0.6000)}{45} + \dfrac{(0.6571)(0.3429)}{35}} = -0.2571 \pm 0.213$$
 
-$$-0.521 < p_1 - p_2 < -0.107$$
+$$-0.470 < p_1 - p_2 < -0.044$$
 
 ```{r e9-11-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-margin <- qnorm(0.975) * sqrt(p_hat1 * (1 - p_hat1) / 45 + p_hat2 * (1 - p_hat2) / 35)
+margin <- 1.96 * sqrt(p_hat1 * (1 - p_hat1) / 45 + p_hat2 * (1 - p_hat2) / 35)
 
 margin
 (p_hat1 - p_hat2) - margin
@@ -1201,28 +1187,28 @@ The interval lies entirely below zero, which agrees with the decision to reject 
 
 ## The F Distribution
 
-Statisticians also compare two **variances or standard deviations** — for example, the variation in monthly temperatures of two cities. This comparison uses an **$F$ test**, which should not be confused with the chi-square test of Chapter 8, where a *single* sample variance is compared to a specific population variance.
+Sometimes the question is about spread: is delivery time **more variable** with one courier than with another? Two variances (or standard deviations) are compared with an **$F$ test**. Do not confuse it with the chi-square test of Chapter 8, which compares *one* sample variance with a fixed number.
 
 :::{.callout-note}
 ## The F Distribution
 
-If two independent samples are selected from two normally distributed populations in which the population variances are equal ($\sigma_1^2 = \sigma_2^2$), and the sample variances are compared as $s_1^2/s_2^2$, the sampling distribution of that ratio is called the **$F$ distribution**.
+Take independent samples from two normal populations with equal variances, $\sigma_1^2 = \sigma_2^2$. The ratio of the sample variances, $s_1^2/s_2^2$, then follows an **$F$ distribution**.
 :::
 
 :::{.callout-important}
 ## Characteristics of the F Distribution
 
-1. The values of $F$ **cannot be negative**, because variances are always positive or zero.
-2. The distribution is **positively skewed**.
-3. The **mean value of $F$ is equal to 1**.
-4. The $F$ distribution is a **family of curves** based on the degrees of freedom of the variance of the numerator and the degrees of freedom of the variance of the denominator.
+1. $F$ is **never negative**, since it is a ratio of variances.
+2. The curve is **skewed right**.
+3. Its **mean is close to 1** (exactly $\text{d.f.D.}/(\text{d.f.D.} - 2)$, a little above 1).
+4. Each pair of degrees of freedom, one for the numerator (d.f.N.) and one for the denominator (d.f.D.), gives a **different curve**.
 :::
 
 ---
 
 ## The F Family of Curves in R
 
-**Draw figure** — Figure 9-10: several $F$ curves with different degrees of freedom.
+**Draw figure** — several $F$ curves with different degrees of freedom.
 
 ```{r s9-6-1, echo=T, warning=FALSE, out.width="70%", fig.align='center', fig.height=3.5}
 x <- seq(0, 5, by = 0.01)
@@ -1249,9 +1235,9 @@ Every curve is positively skewed and begins at $F = 0$.
 
 $$F = \frac{s_1^2}{s_2^2}$$
 
-where the **larger** of the two variances is placed in the numerator regardless of the subscripts.
+Put the **larger** sample variance on top, whichever group it comes from.
 
-The $F$ test has two degrees of freedom: that of the numerator, $\text{d.f.N.} = n_1 - 1$, and that of the denominator, $\text{d.f.D.} = n_2 - 1$, where $n_1$ is the sample size **from which the larger variance was obtained** — not necessarily the larger of the two sample sizes.
+Then $\text{d.f.N.} = n_1 - 1$ and $\text{d.f.D.} = n_2 - 1$, where $n_1$ is the size of the sample **with the larger variance**, which is not necessarily the larger sample.
 :::
 
 :::{.callout-important}
@@ -1270,18 +1256,18 @@ The $F$ test has two degrees of freedom: that of the numerator, $\text{d.f.N.} =
 :::{.callout-important}
 ## Notes for the Use of the F Test
 
-1. The **larger variance** should always be placed in the numerator of the formula regardless of the subscripts.
-2. For a **two-tailed test**, the $\alpha$ value must be divided by 2 and the critical value placed on the right side of the $F$ curve.
-3. If **standard deviations** instead of variances are given in the problem, they must be **squared** for the $F$ test formula.
-4. When the degrees of freedom cannot be found in Table A-7, the **closest value on the smaller side** should be used.
+1. Put the **larger variance** in the numerator.
+2. For a **two-tailed test**, use the table for $\alpha/2$; the critical value is on the right.
+3. If **standard deviations** are given, **square** them first.
+4. If a d.f. is not in Table A-7, use the **closest smaller** value. The examples use degrees of freedom printed in the table.
 :::
 
 :::{.callout-important}
 ## Assumptions for Testing the Difference Between Two Variances
 
-1. The samples must be **random samples**.
-2. The populations from which the samples were obtained must be **normally distributed**.
-3. The samples must be **independent** of one another.
+1. Each sample is a **random sample**.
+2. Both populations are **normally distributed**.
+3. The two samples are **independent**.
 :::
 
 ---
@@ -1291,9 +1277,9 @@ The $F$ test has two degrees of freedom: that of the numerator, $\text{d.f.N.} =
 :::{.callout-warning}
 ## Caution
 
-- This procedure is **not robust**: minor departures from normality will affect the results, so the test should not be used when the distributions depart from normality. Standard deviations are not a good measure of spread in nonsymmetrical distributions because they are not resistant to outliers.
-- It is **not absolutely necessary** to place the larger variance in the numerator. Critical values for left-tailed tests can be found by interchanging the degrees of freedom and taking the reciprocal of the value from Table A-7.
-- Use caution: the data can run contrary to the hypotheses. If $H_1:\ \sigma_1^2 > \sigma_2^2$ but $s_1^2 < s_2^2$, the $F$ test should **not** be performed and $H_0$ would not be rejected.
+- The $F$ test is **not robust**: even mild non-normality distorts it, so do not use it for skewed data. (For skewed data, the standard deviation itself is a poor measure of spread, since outliers inflate it.)
+- Putting the larger variance on top is a convenience, not a rule: a left-tailed critical value equals 1 divided by the right-tailed value with the two d.f. swapped.
+- Check the direction first. If $H_1:\ \sigma_1^2 > \sigma_2^2$ but $s_1^2 < s_2^2$, the data point the other way, so $H_0$ cannot be rejected and no test is needed.
 :::
 
 ---
@@ -1303,7 +1289,7 @@ The $F$ test has two degrees of freedom: that of the numerator, $\text{d.f.N.} =
 :::{.callout-warning}
 ## Finding a Critical Value, Right-Tailed
 
-Find the critical value for a right-tailed $F$ test when $\alpha = 0.05$, the degrees of freedom for the numerator (abbreviated d.f.N.) are 12, and the degrees of freedom for the denominator (d.f.D.) are 18.
+Find the critical value of a right-tailed $F$ test at $\alpha = 0.05$ with $\text{d.f.N.} = 12$ and $\text{d.f.D.} = 18$.
 :::
 
 ---
@@ -1313,7 +1299,7 @@ Find the critical value for a right-tailed $F$ test when $\alpha = 0.05$, the de
 :::{.callout-tip}
 ## Solution
 
-Since this test is right-tailed with $\alpha = 0.05$, use the $\alpha = 0.05$ table of Table A-7. The d.f.N. is listed across the top and the d.f.D. in the left column; the critical value is found where row and column intersect. In this case it is **2.34**.
+Use the $\alpha = 0.05$ page of Table A-7: d.f.N. runs across the top and d.f.D. down the side. Column 12, row 18 gives **2.34**.
 
 ```{r e9-12-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 qf(0.95, 12, 18)
@@ -1327,7 +1313,7 @@ qf(0.95, 12, 18)
 :::{.callout-warning}
 ## Finding a Critical Value, Two-Tailed
 
-Find the critical value for a two-tailed $F$ test with $\alpha = 0.05$ when the sample size from which the variance for the numerator was obtained was 16 and the sample size from which the variance for the denominator was obtained was 25.
+In a two-tailed $F$ test at $\alpha = 0.05$, the numerator variance comes from a sample of 16 and the denominator variance from a sample of 25. Find the critical value.
 :::
 
 ---
@@ -1337,13 +1323,13 @@ Find the critical value for a two-tailed $F$ test with $\alpha = 0.05$ when the 
 :::{.callout-tip}
 ## Solution
 
-Since this is a two-tailed test with $\alpha = 0.05$, the $0.05/2 = 0.025$ table must be used. Here $\text{d.f.N.} = 16 - 1 = 15$ and $\text{d.f.D.} = 25 - 1 = 24$; the critical value is **2.44**.
+A two-tailed test at $\alpha = 0.05$ uses the $0.025$ page. With $\text{d.f.N.} = 16 - 1 = 15$ and $\text{d.f.D.} = 25 - 1 = 24$, the critical value is **2.44**.
 
 ```{r e9-13-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 qf(0.975, 15, 24)
 ```
 
-Only the **right** tail is used, because the $F$ test statistic is always greater than or equal to 1 when the larger variance is placed in the numerator.
+Only the **right** tail is needed: with the larger variance on top, $F$ is at least 1.
 :::
 
 ---
@@ -1353,7 +1339,7 @@ Only the **right** tail is used, because the $F$ test statistic is always greate
 :::{.callout-warning}
 ## Order-Picking Times at Two Warehouses
 
-A logistics manager wishes to see if the variance of the times it takes to pick an order at the Taoyuan warehouse is different from the variance of the times at the Taichung warehouse. The manager selects random samples of orders at each warehouse and compares the variances of each. At $\alpha = 0.05$, is there enough evidence to support the claim that the variances are not equal? Assume the variable is normally distributed. *(hypothetical data)*
+Is the time needed to pick an order more variable at one warehouse than at the other? A logistics manager timed random samples of orders at the Taoyuan and Taichung warehouses. Assuming picking times are normally distributed, test at $\alpha = 0.05$ the claim that the two variances differ. *(hypothetical data)*
 
 ```
               Taoyuan    Taichung
@@ -1409,11 +1395,11 @@ qf(0.975, 24, 18)
 :::{.callout-warning}
 ## Lead-Time Variability of Two Suppliers
 
-An import manager selected a random sample of 12 shipments from Supplier A and found the standard deviation of their lead times was 0.84 day. Then the manager selected a random sample of 16 shipments from Supplier B and found that the standard deviation of their lead times was 0.55 day. At $\alpha = 0.01$, can we conclude that the variance of the lead times of Supplier A is greater than the variance of the lead times of Supplier B? *(hypothetical data)*
+An import manager suspects that Supplier A's lead times vary more than Supplier B's. Lead times for 13 random shipments from A have a standard deviation of 0.84 day; for 16 random shipments from B the standard deviation is 0.55 day. Test the claim at $\alpha = 0.01$, assuming lead times are normally distributed. *(hypothetical data)*
 
 ```
                  Supplier A    Supplier B
-n                        12            16
+n                        13            16
 s                      0.84          0.55
 ```
 :::
@@ -1429,7 +1415,7 @@ s                      0.84          0.55
 
 $$H_0:\ \sigma_1^2 = \sigma_2^2 \qquad H_1:\ \sigma_1^2 > \sigma_2^2 \ \textit{(claim)}$$
 
-**Step 2.** Find the critical value. The larger variance comes from the Supplier A sample, so $\text{d.f.N.} = 12 - 1 = 11$ and $\text{d.f.D.} = 16 - 1 = 15$; from Table A-7 at $\alpha = 0.01$ the critical value is **3.73**.
+**Step 2.** Find the critical value. The larger variance comes from the Supplier A sample, so $\text{d.f.N.} = 13 - 1 = 12$ and $\text{d.f.D.} = 16 - 1 = 15$; from Table A-7 at $\alpha = 0.01$ the critical value is **3.67**.
 
 **Step 3.** Compute the test statistic. The standard deviations must be squared.
 
@@ -1449,11 +1435,11 @@ $$F = \frac{s_1^2}{s_2^2} = \frac{0.84^2}{0.55^2} = 2.33$$
 f_stat <- 0.84^2 / 0.55^2
 
 f_stat
-qf(0.99, 11, 15)
-1 - pf(f_stat, 11, 15)
+qf(0.99, 12, 15)
+1 - pf(f_stat, 12, 15)
 ```
 
-**Step 4.** Do not reject $H_0$, since $2.33 < 3.73$.
+**Step 4.** Do not reject $H_0$, since $2.33 < 3.67$.
 
 **Step 5.** There is not enough evidence to support the claim that the variance of the lead times of Supplier A is greater than the variance of the lead times of Supplier B.
 :::
@@ -1462,18 +1448,18 @@ qf(0.99, 11, 15)
 
 ## P-Values for the F Test
 
-Finding P-values for an $F$ test statistic from the tables requires looking through all five $\alpha$ tables of Table A-7 for the given d.f.N. and d.f.D.
+To bracket an $F$ P-value, look up the same d.f.N. and d.f.D. on each of the five $\alpha$ pages of Table A-7.
 
 :::{.callout-important}
 ## Reading a P-Value Interval from Table A-7
 
-For $F = 3.58$ with $\text{d.f.N.} = 5$ and $\text{d.f.D.} = 10$:
+For $F = 2.85$ with $\text{d.f.N.} = 6$ and $\text{d.f.D.} = 12$:
 
 | $\alpha$ | 0.10 | 0.05 | 0.025 | 0.01 | 0.005 |
 |----------|------|------|-------|------|-------|
-| $F$ | 2.52 | 3.33 | 4.24 | 5.64 | 6.87 |
+| $F$ | 2.33 | 3.00 | 3.73 | 4.82 | 5.76 |
 
-The test statistic 3.58 falls between 3.33 and 4.24, so for a **right-tailed** test $0.025 < P\text{-value} < 0.05$. For a **two-tailed** test the table $\alpha$ values must be **doubled**, giving $0.05 < P\text{-value} < 0.10$. A calculator gives $P = 0.0408$.
+2.85 lies between 2.33 and 3.00, so for a **right-tailed** test $0.05 < P\text{-value} < 0.10$. For a **two-tailed** test **double** the endpoints: $0.10 < P\text{-value} < 0.20$. R gives the exact right-tailed value 0.0579.
 
 As always, if the P-value is less than $\alpha$, reject $H_0$.
 :::
@@ -1487,7 +1473,7 @@ With R, `1 - pf(f_stat, dfN, dfD)` gives the exact right-tailed P-value directly
 :::{.callout-warning}
 ## Monthly Shipping Volume by Region
 
-The operations director of a freight forwarder hypothesizes that the variance in the monthly shipping volume of the company's northern branches is greater than the variance in the monthly shipping volume of its southern branches. At $\alpha = 0.10$, is there enough evidence to support the hypothesis? The data in thousands of cartons per month are shown for selected branches. Use the **P-value method**. Assume the variable is normally distributed and the samples are random and independent. *(hypothetical data)*
+A freight forwarder's operations director believes that monthly shipping volume varies more among its northern branches than among its southern branches. Volumes (thousands of cartons per month) for randomly chosen branches are below. Assuming normality and independent random samples, test the claim at $\alpha = 0.10$ with the **P-value method**. *(hypothetical data)*
 
 ```
 Northern branches        Southern branches
@@ -1543,7 +1529,7 @@ f_stat
 
 **Step 4.** Do not reject $H_0$, since P-value $> 0.10$. (The exact value from R is 0.235.)
 
-**Step 5.** There is not enough evidence to support the claim that the variance in the monthly shipping volume of the northern branches is greater than the variance in the monthly shipping volume of the southern branches.
+**Step 5.** There is not enough evidence that monthly shipping volume varies more among the northern branches than among the southern branches.
 :::
 
 ## Important Terms
@@ -1594,7 +1580,7 @@ $$F = \frac{s_1^2}{s_2^2}$$
 - Comparing two parameters uses the same five-step procedure as Chapter 8; every test statistic has the form $(\text{observed} - \text{expected})/\text{standard error}$, and $H_0$ can be written as $\mu_1 = \mu_2$ or as $\mu_1 - \mu_2 = 0$
 - Samples are **independent** when the selection of one sample does not influence the other, and **dependent** (matched-pair) when subjects are paired or matched
 - Use the **$z$ test** for two means when $\sigma_1$ and $\sigma_2$ are **known** (and, if $n < 30$, the populations are normal); the standard error is $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$
-- Use the **$t$ test** for two independent means when $\sigma_1$ and $\sigma_2$ are **unknown**; this text assumes unequal variances and uses $\text{d.f.} = $ the **smaller** of $n_1-1$ and $n_2-1$, which is conservative
+- Use the **$t$ test** for two independent means when $\sigma_1$ and $\sigma_2$ are **unknown**; these slides assume unequal variances and use $\text{d.f.} = $ the **smaller** of $n_1-1$ and $n_2-1$, which is conservative
 - For **dependent samples**, test the differences $D = X_1 - X_2$ with $t = \bar{D}/(s_D/\sqrt{n})$ and $\text{d.f.} = n-1$; matching reduces type II error but does not control other variables
 - For **two proportions**, pool the samples into $\bar{p} = (X_1+X_2)/(n_1+n_2)$ and $\bar{q} = 1 - \bar{p}$; the test requires $np \geq 5$ and $nq \geq 5$ in both samples
 - For **two variances**, $F = s_1^2/s_2^2$ with the **larger variance in the numerator**, $\text{d.f.N.} = n_1-1$, $\text{d.f.D.} = n_2-1$, and $\alpha$ **halved** for a two-tailed test; the $F$ test is **not robust** to departures from normality

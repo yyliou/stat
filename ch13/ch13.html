@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Yu-You Liou">
-  <meta name="dcterms.date" content="2026-10-08">
+  <meta name="dcterms.date" content="2026-12-10">
   <title>Statistics</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -227,7 +227,7 @@ Yu-You Liou
     </div>
 </div>
 
-  <p class="date">2026-10-08</p>
+  <p class="date">2026-12-10</p>
 </section>
 <section id="overview" class="slide level2">
 <h2>Overview</h2>
@@ -300,13 +300,13 @@ Yu-You Liou
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>State the advantages and disadvantages of nonparametric methods.</li>
-<li>Test hypotheses, using the sign test.</li>
-<li>Test hypotheses, using the Wilcoxon rank sum test.</li>
-<li>Test hypotheses, using the signed-rank test.</li>
-<li>Test hypotheses, using the Kruskal-Wallis test.</li>
-<li>Compute the Spearman rank correlation coefficient.</li>
-<li>Test hypotheses, using the runs test.</li>
+<li>Explain when nonparametric methods are useful and what they cost.</li>
+<li>Test a median, or paired data, with the sign test.</li>
+<li>Compare two independent samples with the Wilcoxon rank sum test.</li>
+<li>Compare two dependent samples with the Wilcoxon signed-rank test.</li>
+<li>Compare three or more samples with the Kruskal-Wallis test.</li>
+<li>Compute and test the Spearman rank correlation coefficient.</li>
+<li>Test a sequence for randomness with the runs test.</li>
 </ol>
 </div>
 </div>
@@ -314,8 +314,8 @@ Yu-You Liou
 </section>
 <section id="introduction" class="slide level2">
 <h2>Introduction</h2>
-<p>Statistical tests such as the <span class="math inline">z</span>, <span class="math inline">t</span> and <span class="math inline">F</span> tests are called <strong>parametric tests</strong>. They are tests for population parameters such as means, variances and proportions, and they involve assumptions about the populations from which the samples were selected — one assumption being that those populations are normally distributed.</p>
-<p>But what if the population in a particular hypothesis-testing situation is <em>not</em> normally distributed? Statisticians have developed a branch of statistics known as <strong>nonparametric statistics</strong>, or <strong>distribution-free statistics</strong>, for exactly that case. Nonparametric statistics can also be used to test hypotheses that do not involve specific population parameters such as <span class="math inline">\mu</span>, <span class="math inline">\sigma</span> or <span class="math inline">p</span>.</p>
+<p>The <span class="math inline">z</span>, <span class="math inline">t</span> and <span class="math inline">F</span> tests are <strong>parametric tests</strong>: they concern population parameters such as means, variances and proportions, and they assume something about the shape of the populations, usually normality.</p>
+<p>When normality is doubtful, or the data are only ranks or categories, <strong>nonparametric</strong> (also called <strong>distribution-free</strong>) methods are used instead. Some of them test hypotheses that involve no parameter at all, such as whether a sequence is random.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -325,14 +325,14 @@ Yu-You Liou
 <p><strong>Nonparametric Statistical Tests</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Nonparametric statistical tests</strong> are used to test hypotheses about population parameters when the assumption about normality cannot be met.</p>
+<p><strong>Nonparametric tests</strong> are tests that do not require the populations to be normally distributed.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="what-this-chapter-covers" class="slide level2">
 <h2>What This Chapter Covers</h2>
-<p>A sportswriter may wish to know whether there is a relationship between the rankings of two judges on the diving abilities of 10 Olympic swimmers. A sociologist may wish to determine whether men and women enroll at random for a specific drug rehabilitation program. The statistical tests used in these situations are nonparametric, or distribution-free, tests.</p>
+<p>Two judges rank ten entries in a baking contest: do their rankings agree? A café records, in order of arrival, whether each customer pays by card or in cash: is that order random? Questions like these call for nonparametric methods.</p>
 <p>The nonparametric tests explained in this chapter are the <strong>sign test</strong>, the <strong>Wilcoxon rank sum test</strong>, the <strong>Wilcoxon signed-rank test</strong>, the <strong>Kruskal-Wallis test</strong> and the <strong>runs test</strong>. In addition, the <strong>Spearman rank correlation coefficient</strong>, a statistic for determining the relationship between ranks, is explained.</p>
 </section>
 <section>
@@ -342,7 +342,7 @@ Yu-You Liou
 </section>
 <section id="advantages-of-nonparametric-methods" class="slide level2">
 <h2>Advantages of Nonparametric Methods</h2>
-<p>Nonparametric tests and statistics can be used in place of their parametric counterparts (<span class="math inline">z</span>, <span class="math inline">t</span> and <span class="math inline">F</span>) when the assumption of normality cannot be met. You should <strong>not</strong>, however, assume that these statistics are a better alternative than the parametric statistics — there are both advantages and disadvantages to their use.</p>
+<p>Nonparametric methods can replace <span class="math inline">z</span>, <span class="math inline">t</span> and <span class="math inline">F</span> when normality fails, but they are not automatically better: they have both advantages and disadvantages.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -353,12 +353,12 @@ Yu-You Liou
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>They can be used to test population parameters when the variable is <strong>not normally distributed</strong>.</li>
-<li>They can be used when the data are <strong>nominal or ordinal</strong>.</li>
-<li>They can be used to test hypotheses that <strong>do not involve population parameters</strong>.</li>
-<li>In some cases, the <strong>computations are easier</strong> than those for the parametric counterparts.</li>
+<li><strong>No normality needed</strong>: they work when the variable is not normally distributed.</li>
+<li>They handle <strong>nominal or ordinal</strong> data.</li>
+<li>They can test hypotheses that <strong>involve no population parameter</strong>.</li>
+<li>The <strong>computations</strong> are often <strong>simpler</strong>.</li>
 <li>They are <strong>easy to understand</strong>.</li>
-<li>There are <strong>fewer assumptions</strong> that have to be met, and the assumptions are <strong>easier to verify</strong>.</li>
+<li>They need <strong>fewer assumptions</strong>, and those assumptions are <strong>easier to check</strong>.</li>
 </ol>
 </div>
 </div>
@@ -376,9 +376,9 @@ Yu-You Liou
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>They are <strong>less sensitive</strong> than their parametric counterparts when the assumptions of the parametric methods are met. Therefore, larger differences are needed before the null hypothesis can be rejected.</li>
-<li>They tend to <strong>use less information</strong> than the parametric tests. For example, the sign test requires the researcher to determine only whether the data values are above or below the median, not <em>how much</em> above or below the median each value is.</li>
-<li>They are <strong>less efficient</strong> than their parametric counterparts when the assumptions of the parametric methods are met — larger sample sizes are needed to overcome the loss of information. The nonparametric sign test is about <strong>60% as efficient</strong> as its parametric counterpart, the <span class="math inline">z</span> test: a sample size of 100 is needed for the sign test, compared with a sample size of 60 for the <span class="math inline">z</span> test, to obtain the same results.</li>
+<li><strong>Less sensitive</strong>: when the parametric assumptions hold, a nonparametric test needs a larger difference to reject <span class="math inline">H_0</span>.</li>
+<li><strong>Less information used</strong>: the sign test, for instance, records only whether a value is above or below the median, not by how much.</li>
+<li><strong>Less efficient</strong>: when the parametric assumptions hold, more data are needed for the same power. For normal data the sign test is about <strong>64% as efficient</strong> as the <span class="math inline">z</span> test: it needs about 100 observations to do what the <span class="math inline">z</span> test does with about 64.</li>
 </ol>
 </div>
 </div>
@@ -395,7 +395,7 @@ Yu-You Liou
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>Since there are both advantages and disadvantages to the nonparametric methods, the researcher should use <strong>caution</strong> in selecting these methods. If the parametric assumptions <strong>can</strong> be met, the parametric methods are preferred. When the parametric assumptions <strong>cannot</strong> be met, the nonparametric methods are a valuable tool for analyzing the data.</p>
+<p>Use nonparametric methods with judgement. If the parametric assumptions <strong>can</strong> be met, the parametric test is preferred; if they <strong>cannot</strong>, a nonparametric test is a valuable alternative.</p>
 </div>
 </div>
 </div>
@@ -428,15 +428,15 @@ Yu-You Liou
 <p><strong>Ranking</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Ranking</strong> is the positioning of a data value in a data array according to some rating scale. Ranking is an <strong>ordinal</strong> variable.</p>
+<p><strong>Ranking</strong> puts the data values in order and gives each one its position (1st, 2nd, …). Ranks are an <strong>ordinal</strong> variable.</p>
 </div>
 </div>
 </div>
-<p>A judge rates five speakers on a scale of 1 to 10, with 1 best and 10 worst.</p>
+<p>A food critic rates five bakeries on a scale of 1 to 10, with 1 the best and 10 the worst.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Speaker</th>
+<th>Bakery</th>
 <th>A</th>
 <th>B</th>
 <th>C</th>
@@ -447,22 +447,22 @@ Yu-You Liou
 <tbody>
 <tr class="odd">
 <td>Rating</td>
-<td>8</td>
-<td>6</td>
-<td>10</td>
-<td>3</td>
-<td>1</td>
+<td>7</td>
+<td>4</td>
+<td>9</td>
+<td>2</td>
+<td>5</td>
 </tr>
 </tbody>
 </table>
-<p>Speaker E has the lowest score (1 point) and is ranked first; speaker D (3 points) is ranked second; and so on.</p>
+<p>Bakery D has the lowest score (2 points) and is ranked first; bakery B (4 points) is ranked second; and so on.</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Speaker</th>
-<th>E</th>
+<th>Bakery</th>
 <th>D</th>
 <th>B</th>
+<th>E</th>
 <th>A</th>
 <th>C</th>
 </tr>
@@ -470,11 +470,11 @@ Yu-You Liou
 <tbody>
 <tr class="odd">
 <td>Rating</td>
-<td>1</td>
-<td>3</td>
-<td>6</td>
-<td>8</td>
-<td>10</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+<td>9</td>
 </tr>
 <tr class="even">
 <td>Ranking</td>
@@ -489,11 +489,11 @@ Yu-You Liou
 </section>
 <section id="ranking-when-there-are-ties" class="slide level2">
 <h2>Ranking When There Are Ties</h2>
-<p>Suppose two or more speakers receive the same number of points:</p>
+<p>Suppose two or more bakeries receive the same number of points:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Speaker</th>
+<th>Bakery</th>
 <th>A</th>
 <th>B</th>
 <th>C</th>
@@ -504,11 +504,11 @@ Yu-You Liou
 <tbody>
 <tr class="odd">
 <td>Rating</td>
-<td>8</td>
-<td>6</td>
-<td>10</td>
-<td>6</td>
-<td>3</td>
+<td>7</td>
+<td>4</td>
+<td>9</td>
+<td>4</td>
+<td>2</td>
 </tr>
 </tbody>
 </table>
@@ -521,18 +521,17 @@ Yu-You Liou
 <p><strong>Rule for Tied Values</strong></p>
 </div>
 <div class="callout-content">
-<p>When places tie, the <strong>average of the ranks</strong> must be used. D and B tie for 2nd and 3rd, so each is ranked</p>
-<p><span class="math display">\frac{2 + 3}{2} = \frac{5}{2} = 2.5</span></p>
+<p>Tied values each receive the <strong>average of the ranks</strong> they would occupy. B and D tie for 2nd and 3rd, so each is ranked <span class="math inline">(2 + 3)/2 = 2.5</span>.</p>
 </div>
 </div>
 </div>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Speaker</th>
+<th>Bakery</th>
 <th>E</th>
-<th>D</th>
 <th>B</th>
+<th>D</th>
 <th>A</th>
 <th>C</th>
 </tr>
@@ -540,11 +539,11 @@ Yu-You Liou
 <tbody>
 <tr class="odd">
 <td>Rating</td>
-<td>3</td>
-<td>6</td>
-<td>6</td>
-<td>8</td>
-<td>10</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>7</td>
+<td>9</td>
 </tr>
 <tr class="even">
 <td>Ranking</td>
@@ -556,26 +555,26 @@ Yu-You Liou
 </tr>
 </tbody>
 </table>
-<p>Data are often already ranked. P-values apply only to normal or chi-square tests.</p>
+<p>Sometimes the data arrive already ranked. The critical-value tables of this chapter give no P-values; table-based P-values are used only for tests based on the normal or chi-square distribution.</p>
 </section>
 <section id="ranking-in-r" class="slide level2">
 <h2>Ranking in R</h2>
 <p><strong>Prepare data</strong> — <code>rank()</code> ranks from lowest to highest and, by default, assigns the <strong>average</strong> of the ranks to tied values, which is exactly the rule above.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>rating <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">6</span>, <span class="dv">3</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>rating <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">2</span>)</span>
 <span id="cb1-2"><a href=""></a></span>
 <span id="cb1-3"><a href=""></a><span class="fu">rank</span>(rating)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4.0 2.5 5.0 2.5 1.0</code></pre>
 </div>
 </div>
-<p>The two speakers rated 6 would have occupied ranks 2 and 3, so each receives rank 2.5.</p>
+<p>The two bakeries rated 4 would have occupied ranks 2 and 3, so each receives rank 2.5.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">sort</span>(rating)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  3  6  6  8 10</code></pre>
+<pre><code>[1] 2 4 4 7 9</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a><span class="fu">rank</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a><span class="fu">rank</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">9</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.0 2.5 2.5 4.0 5.0</code></pre>
 </div>
@@ -588,7 +587,7 @@ Yu-You Liou
 </section>
 <section id="the-single-sample-sign-test" class="slide level2">
 <h2>The Single-Sample Sign Test</h2>
-<p>The simplest nonparametric test, the <strong>sign test for single samples</strong>, is used to test the value of a median for a specific sample.</p>
+<p>The simplest nonparametric test, the <strong>single-sample sign test</strong>, checks a claimed value of the population median.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -598,17 +597,17 @@ Yu-You Liou
 <p><strong>Sign Test for a Single Sample</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>sign test for a single sample</strong> is a nonparametric test used to test the value of a <strong>population median</strong>.</p>
+<p>The <strong>single-sample sign test</strong> tests a claimed value of a <strong>population median</strong> using only the signs of the differences from it.</p>
 </div>
 </div>
 </div>
-<p>The researcher hypothesizes a specific value for the median of a population, then selects a random sample and compares each value with the conjectured median.</p>
+<p>Compare each sample value with the claimed median:</p>
 <ul>
 <li>If the data value is <strong>above</strong> the conjectured median, it is assigned a <strong>plus</strong> sign.</li>
 <li>If the data value is <strong>below</strong> the conjectured median, it is assigned a <strong>minus</strong> sign.</li>
 <li>If the data value is <strong>exactly the same</strong> as the conjectured median, it is assigned a <strong>0</strong>.</li>
 </ul>
-<p>If <span class="math inline">H_0</span> is true, the number of plus signs should be approximately equal to the number of minus signs. If <span class="math inline">H_0</span> is not true, there will be a disproportionate number of plus or minus signs.</p>
+<p>If <span class="math inline">H_0</span> is true, a value is as likely to fall above the median as below it, so plus and minus signs should be roughly balanced. Far more of one sign than the other is evidence against <span class="math inline">H_0</span>.</p>
 </section>
 <section id="test-statistic-for-the-sign-test" class="slide level2">
 <h2>Test Statistic for the Sign Test</h2>
@@ -819,7 +818,7 @@ Yu-You Liou
 </section>
 <section id="which-count-is-x" class="slide level2">
 <h2>Which Count Is <span class="math inline">X</span>?</h2>
-<p>Suppose a researcher hypothesized that the median age of houses in a municipality was 40 years, and in a random sample of 100 houses 68 were older than 40 years. There would be 68 positive signs and 32 negative signs, so <span class="math inline">X = 32</span> — the smaller of the two values.</p>
+<p>Suppose the claimed median delivery time is 30 minutes and, in a random sample of 80 deliveries, 51 took longer than 30 minutes and 29 took less. There are 51 plus signs and 29 minus signs, so <span class="math inline">X = 29</span>, the smaller count.</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -829,9 +828,9 @@ Yu-You Liou
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>Because the sign test uses the <strong>smaller</strong> number of plus or minus signs, the test is either a <strong>two-tailed</strong> test or a <strong>left-tailed</strong> test. When the test is two-tailed, the critical value is found on the left side of the standard normal distribution. When the sign test is a <strong>right-tailed</strong> test, the formula becomes</p>
+<p>Using the <strong>smaller</strong> count makes <span class="math inline">z</span> negative, so a two-tailed test compares <span class="math inline">z</span> with the <strong>left</strong> critical value, and a left-tailed test works the same way. For a <strong>right-tailed</strong> test use</p>
 <p><span class="math display">z = \frac{(X - 0.5) - 0.5n}{\sqrt{n}/2}</span></p>
-<p>and the <strong>larger</strong> number of plus or minus signs is used for <span class="math inline">X</span>. The hypotheses are then <span class="math inline">H_0</span>: Median <span class="math inline">= k</span> and <span class="math inline">H_1</span>: Median <span class="math inline">&gt; k</span>, and the right side of the <span class="math inline">z</span> distribution supplies the critical value.</p>
+<p>with <span class="math inline">X</span> the <strong>larger</strong> count; the hypotheses are <span class="math inline">H_0</span>: Median <span class="math inline">= k</span> and <span class="math inline">H_1</span>: Median <span class="math inline">&gt; k</span>, and the critical value is in the right tail.</p>
 </div>
 </div>
 </div>
@@ -848,7 +847,7 @@ Yu-You Liou
 <p><strong>Paired-Sample Sign Test</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>paired-sample sign test</strong> is a nonparametric test that is used to test the difference between two <strong>population medians</strong> when the samples are <strong>dependent</strong>.</p>
+<p>The <strong>paired-sample sign test</strong> compares two <strong>dependent</strong> samples by looking only at the sign of each paired difference.</p>
 </div>
 </div>
 </div>
@@ -881,7 +880,7 @@ Yu-You Liou
 <p><strong>Mis-picked Items Before and After a New Picking System</strong></p>
 </div>
 <div class="callout-content">
-<p>A warehouse manager believed that the number of mis-picked items per shift can be reduced if a pick-to-light system replaces paper pick lists. Ten pickers were selected, and the number of mis-picked items was recorded for one shift before the system was installed and for one shift after it was installed <em>(hypothetical data)</em>. At <span class="math inline">\alpha = 0.05</span>, can the manager conclude that the new system reduced the number of mis-picked items?</p>
+<p>A warehouse replaced paper pick lists with a pick-to-light system. For ten pickers, the number of mis-picked items on one shift before the change (<span class="math inline">X_B</span>) and on one shift after it (<span class="math inline">X_A</span>) is shown below <em>(hypothetical data)</em>. At <span class="math inline">\alpha = 0.05</span>, is there enough evidence that the system reduced mis-picks?</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1054,8 +1053,8 @@ Yu-You Liou
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>When conducting a <strong>one-tailed</strong> sign test, the researcher must scrutinize the data to determine whether they <strong>support the null hypothesis</strong>. If they do, there is no need to conduct the test.</p>
-<p>In Example 13-3, <span class="math inline">H_0</span> states that the number of mis-picked items will not be reduced. The data would support <span class="math inline">H_0</span> if there were more negative signs than positive signs, because then the before values <span class="math inline">X_B</span> would mostly be smaller than the after values <span class="math inline">X_A</span>. The researcher would stop there. Since the positive signs dominate in Example 13-3, the procedure was continued.</p>
+<p>Before a <strong>one-tailed</strong> sign test, look at the signs. If they point the <strong>opposite</strong> way from <span class="math inline">H_1</span>, the data cannot support <span class="math inline">H_1</span> and no test is needed.</p>
+<p>In Example 13-3, <span class="math inline">H_1</span> says that mis-picks went down, which means mostly <strong>positive</strong> differences <span class="math inline">X_B - X_A</span>. Had the minus signs been in the majority, we could stop at once. Here plus signs dominate (7 to 2), so the test is worth carrying out.</p>
 <p>When the sample size is <strong>26 or more</strong>, the normal approximation is used in the same manner as in <a href="#/example-13-2">Example 13-2</a>.</p>
 </div>
 </div>
@@ -1068,7 +1067,7 @@ Yu-You Liou
 </section>
 <section id="why-ranks" class="slide level2">
 <h2>Why Ranks?</h2>
-<p>The sign test does not consider the <strong>magnitude</strong> of the data: whether a value is 1 point or 100 points below the median, it receives a negative sign. The <strong>Wilcoxon tests</strong> consider differences in magnitudes by using ranks.</p>
+<p>The sign test ignores <strong>how far</strong> a value is from the median: 1 unit below and 100 units below both get a minus sign. The <strong>Wilcoxon tests</strong> keep some of that information by using ranks.</p>
 <p>The two tests are the <strong>Wilcoxon rank sum test</strong>, used for <em>independent</em> samples (this section), and the <strong>Wilcoxon signed-rank test</strong>, used for <em>dependent</em> samples (Section 13-4). Both are used to compare distributions. The parametric equivalents are the <span class="math inline">z</span> and <span class="math inline">t</span> tests for independent samples and the <span class="math inline">t</span> test for dependent samples.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -1079,11 +1078,11 @@ Yu-You Liou
 <p><strong>Wilcoxon Rank Sum Test</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>Wilcoxon rank sum test</strong>, sometimes called the <strong>Mann-Whitney test</strong>, is a nonparametric test that uses ranks to determine if two <strong>independent</strong> samples were selected from populations that have the <strong>same distributions</strong>.</p>
+<p>The <strong>Wilcoxon rank sum test</strong> (also called the <strong>Mann-Whitney test</strong>) uses ranks to test whether two <strong>independent</strong> samples come from populations with the <strong>same distribution</strong>.</p>
 </div>
 </div>
 </div>
-<p>In this test the values of the data for both samples are <strong>combined and then ranked</strong>. If <span class="math inline">H_0</span> is true, the values in each sample should be ranked approximately the same, so the rank sums should be approximately equal. A large difference in the sums of the ranks means the distributions are not identical and <span class="math inline">H_0</span> is rejected.</p>
+<p>The two samples are <strong>pooled and ranked together</strong>. If <span class="math inline">H_0</span> is true, high and low ranks should be spread evenly between the samples, so each sample’s rank sum should be close to what its size predicts. A rank sum far from that value is evidence against <span class="math inline">H_0</span>.</p>
 </section>
 <section id="assumptions-and-formulas" class="slide level2">
 <h2>Assumptions and Formulas</h2>
@@ -1298,7 +1297,7 @@ Taoyuan      69   79   84   88   93   99  106  112  120  131  140  152</code></p
 <p><span class="math display">R = 1 + 2 + 3 + 5 + 6 + 7 + 8 + 11.5 + 13 + 15 + 20 = 91.5</span></p>
 <p><strong>Step 3c.</strong> Substitute in the formulas, with <span class="math inline">n_1 = 11</span> and <span class="math inline">n_2 = 12</span>.</p>
 <p><span class="math display">\mu_R = \frac{11(11 + 12 + 1)}{2} = 132 \qquad \sigma_R = \sqrt{\frac{(11)(12)(11 + 12 + 1)}{12}} = \sqrt{264} = 16.248</span></p>
-<p><span class="math display">z = \frac{R - \mu_R}{\sigma_R} = \frac{91.5 - 132}{16.248} = -2.493</span></p>
+<p><span class="math display">z = \frac{R - \mu_R}{\sigma_R} = \frac{91.5 - 132}{16.248} = -2.49</span></p>
 </div>
 </div>
 </div>
@@ -1350,16 +1349,16 @@ Taoyuan      69   79   84   88   93   99  106  112  120  131  140  152</code></p
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 4.</strong> Make the decision. The decision is to <strong>reject</strong> the null hypothesis, since <span class="math inline">-2.493 &lt; -1.96</span>.</p>
+<p><strong>Step 4.</strong> Make the decision. The decision is to <strong>reject</strong> the null hypothesis, since <span class="math inline">-2.49 &lt; -1.96</span>.</p>
 <p><strong>Step 5.</strong> Summarize the results. There is enough evidence to support the claim that there is a difference in the picking times at the two distribution centres.</p>
-<p><strong>P-value.</strong> The test is two-tailed, so the P-value is twice the area to the left of <span class="math inline">z = -2.493</span>.</p>
+<p><strong>P-value.</strong> The test is two-tailed, so the P-value is twice the area to the left of <span class="math inline">z = -2.49</span>. Table A-4 gives 0.0064, so <span class="math inline">P = 2(0.0064) = 0.0128</span>.</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href=""></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href=""></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">2.49</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.01268107</code></pre>
+<pre><code>[1] 0.01277431</code></pre>
 </div>
 </div>
-<p>Since <span class="math inline">P = 0.0127 &lt; 0.05</span>, <span class="math inline">H_0</span> is rejected, which agrees with the traditional decision.</p>
+<p>Since <span class="math inline">P = 0.0128 &lt; 0.05</span>, <span class="math inline">H_0</span> is rejected, which agrees with the traditional decision.</p>
 </div>
 </div>
 </div>
@@ -1387,7 +1386,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>The hand computation taught here uses the plain normal approximation, with neither a tie correction nor a continuity correction, and gives <span class="math inline">P = 0.0127</span>. <code>wilcox.test()</code> applies a continuity correction by default and reports <span class="math inline">P = 0.0138</span>. Both P-values are far below <span class="math inline">\alpha = 0.05</span>, so the decision is unchanged.</p>
+<p>The hand computation taught here uses the plain normal approximation, with neither a tie correction nor a continuity correction, and gives <span class="math inline">P = 0.0128</span>. <code>wilcox.test()</code> applies a continuity correction by default and reports <span class="math inline">P = 0.0138</span>. Both P-values are far below <span class="math inline">\alpha = 0.05</span>, so the decision is unchanged.</p>
 </div>
 </div>
 </div>
@@ -1399,7 +1398,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="the-wilcoxon-signed-rank-test" class="slide level2">
 <h2>The Wilcoxon Signed-Rank Test</h2>
-<p>When the samples are <strong>dependent</strong>, as they would be in a before-and-after test using the same subjects, the Wilcoxon signed-rank test can be used in place of the <span class="math inline">t</span> test for dependent samples. Again, this test does not require the condition of normality.</p>
+<p>For <strong>dependent</strong> samples, such as before-and-after measurements on the same subjects, the Wilcoxon signed-rank test replaces the paired <span class="math inline">t</span> test. It does not require normality.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1409,7 +1408,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Wilcoxon Signed-Rank Test</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>Wilcoxon signed-rank test</strong> is a nonparametric test used to test whether two <strong>dependent</strong> samples have been selected from two populations having the <strong>same distributions</strong>.</p>
+<p>The <strong>Wilcoxon signed-rank test</strong> uses the ranks of the paired differences to test whether two <strong>dependent</strong> samples come from populations with the <strong>same distribution</strong>.</p>
 </div>
 </div>
 </div>
@@ -1490,7 +1489,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Complaints Before and After a New Self-Service Menu</strong></p>
 </div>
 <div class="callout-content">
-<p>The manager of a customer service centre wishes to see whether the number of escalated complaints per day will change after a new self-service menu is added to the hotline. The number of escalated complaints is recorded for 7 days before the menu is added and for the matching 7 days of the following week <em>(hypothetical data)</em>. Is there enough evidence to support the claim, at <span class="math inline">\alpha = 0.05</span>, that there is a difference in the number of escalated complaints before and after the change?</p>
+<p>A customer-service centre added a self-service menu to its hotline. The number of escalated complaints was recorded on each day of the week before the change and on the same weekday one week after it <em>(hypothetical data)</em>. At <span class="math inline">\alpha = 0.05</span>, is there enough evidence that the number of escalated complaints changed?</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1502,37 +1501,37 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <tbody>
 <tr class="odd">
 <td>Monday</td>
+<td>12</td>
 <td>9</td>
-<td>7</td>
 </tr>
 <tr class="even">
 <td>Tuesday</td>
-<td>4</td>
-<td>5</td>
+<td>6</td>
+<td>8</td>
 </tr>
 <tr class="odd">
 <td>Wednesday</td>
-<td>5</td>
+<td>11</td>
 <td>6</td>
 </tr>
 <tr class="even">
 <td>Thursday</td>
 <td>8</td>
-<td>5</td>
+<td>6</td>
 </tr>
 <tr class="odd">
 <td>Friday</td>
 <td>7</td>
-<td>3</td>
+<td>8</td>
 </tr>
 <tr class="even">
 <td>Saturday</td>
-<td>10</td>
-<td>8</td>
+<td>15</td>
+<td>9</td>
 </tr>
 <tr class="odd">
 <td>Sunday</td>
-<td>14</td>
+<td>10</td>
 <td>6</td>
 </tr>
 </tbody>
@@ -1581,66 +1580,66 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <tbody>
 <tr class="odd">
 <td>Mon.</td>
+<td>12</td>
 <td>9</td>
-<td>7</td>
-<td>2</td>
-<td>2</td>
-<td>3.5</td>
-<td><span class="math inline">+3.5</span></td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td><span class="math inline">+4</span></td>
 </tr>
 <tr class="even">
 <td>Tues.</td>
-<td>4</td>
-<td>5</td>
-<td><span class="math inline">-1</span></td>
-<td>1</td>
-<td>1.5</td>
-<td><span class="math inline">-1.5</span></td>
+<td>6</td>
+<td>8</td>
+<td><span class="math inline">-2</span></td>
+<td>2</td>
+<td>2.5</td>
+<td><span class="math inline">-2.5</span></td>
 </tr>
 <tr class="odd">
 <td>Wed.</td>
-<td>5</td>
+<td>11</td>
 <td>6</td>
-<td><span class="math inline">-1</span></td>
-<td>1</td>
-<td>1.5</td>
-<td><span class="math inline">-1.5</span></td>
-</tr>
-<tr class="even">
-<td>Thurs.</td>
-<td>8</td>
 <td>5</td>
-<td>3</td>
-<td>3</td>
 <td>5</td>
-<td><span class="math inline">+5</span></td>
-</tr>
-<tr class="odd">
-<td>Fri.</td>
-<td>7</td>
-<td>3</td>
-<td>4</td>
-<td>4</td>
 <td>6</td>
 <td><span class="math inline">+6</span></td>
 </tr>
 <tr class="even">
-<td>Sat.</td>
-<td>10</td>
+<td>Thurs.</td>
 <td>8</td>
+<td>6</td>
 <td>2</td>
 <td>2</td>
-<td>3.5</td>
-<td><span class="math inline">+3.5</span></td>
+<td>2.5</td>
+<td><span class="math inline">+2.5</span></td>
+</tr>
+<tr class="odd">
+<td>Fri.</td>
+<td>7</td>
+<td>8</td>
+<td><span class="math inline">-1</span></td>
+<td>1</td>
+<td>1</td>
+<td><span class="math inline">-1</span></td>
+</tr>
+<tr class="even">
+<td>Sat.</td>
+<td>15</td>
+<td>9</td>
+<td>6</td>
+<td>6</td>
+<td>7</td>
+<td><span class="math inline">+7</span></td>
 </tr>
 <tr class="odd">
 <td>Sun.</td>
-<td>14</td>
+<td>10</td>
 <td>6</td>
-<td>8</td>
-<td>8</td>
-<td>7</td>
-<td><span class="math inline">+7</span></td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td><span class="math inline">+5</span></td>
 </tr>
 </tbody>
 </table>
@@ -1660,25 +1659,25 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>Step 3 (f) and (g).</strong> Sum the positive and negative ranks separately and take the smaller absolute value.</p>
-<p><span class="math display">\text{Positive rank sum} = (+3.5) + (+5) + (+6) + (+3.5) + (+7) = +25</span></p>
-<p><span class="math display">\text{Negative rank sum} = (-1.5) + (-1.5) = -3 \qquad \Rightarrow \qquad w_s = \lvert -3 \rvert = 3</span></p>
+<p><span class="math display">\text{Positive rank sum} = (+4) + (+6) + (+2.5) + (+7) + (+5) = +24.5</span></p>
+<p><span class="math display">\text{Negative rank sum} = (-2.5) + (-1) = -3.5 \qquad \Rightarrow \qquad w_s = \lvert -3.5 \rvert = 3.5</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href=""></a>complaints_before <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">14</span>)</span>
-<span id="cb34-2"><a href=""></a>complaints_after  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>,  <span class="dv">8</span>,  <span class="dv">6</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href=""></a>complaints_before <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">15</span>, <span class="dv">10</span>)</span>
+<span id="cb34-2"><a href=""></a>complaints_after  <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">9</span>, <span class="dv">8</span>,  <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>,  <span class="dv">9</span>,  <span class="dv">6</span>)</span>
 <span id="cb34-3"><a href=""></a>differences  <span class="ot">&lt;-</span> complaints_before <span class="sc">-</span> complaints_after</span>
 <span id="cb34-4"><a href=""></a>signed_ranks <span class="ot">&lt;-</span> <span class="fu">sign</span>(differences) <span class="sc">*</span> <span class="fu">rank</span>(<span class="fu">abs</span>(differences))</span>
 <span id="cb34-5"><a href=""></a></span>
 <span id="cb34-6"><a href=""></a>signed_ranks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  3.5 -1.5 -1.5  5.0  6.0  3.5  7.0</code></pre>
+<pre><code>[1]  4.0 -2.5  6.0  2.5 -1.0  7.0  5.0</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href=""></a><span class="fu">sum</span>(signed_ranks[signed_ranks <span class="sc">&gt;</span> <span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 25</code></pre>
+<pre><code>[1] 24.5</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href=""></a><span class="fu">sum</span>(signed_ranks[signed_ranks <span class="sc">&lt;</span> <span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -3</code></pre>
+<pre><code>[1] -3.5</code></pre>
 </div>
 </div>
 </div>
@@ -1696,8 +1695,8 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 4.</strong> Make the decision. Reject <span class="math inline">H_0</span> if the test statistic is less than or equal to the critical value. In this case <span class="math inline">3 &gt; 2</span>, so the decision is to <strong>not reject</strong> the null hypothesis.</p>
-<p><strong>Step 5.</strong> Summarize the results. There is not enough evidence at <span class="math inline">\alpha = 0.05</span> to support the claim that there is a difference in the number of escalated complaints before and after the change. Hence, the new self-service menu probably made no difference to the number of escalated complaints.</p>
+<p><strong>Step 4.</strong> Make the decision. Reject <span class="math inline">H_0</span> if the test statistic is less than or equal to the critical value. In this case <span class="math inline">3.5 &gt; 2</span>, so the decision is to <strong>not reject</strong> the null hypothesis.</p>
+<p><strong>Step 5.</strong> Summarize the results. There is not enough evidence at <span class="math inline">\alpha = 0.05</span> to support the claim that there is a difference in the number of escalated complaints before and after the change.</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href=""></a><span class="fu">wilcox.test</span>(complaints_before, complaints_after, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1705,19 +1704,19 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
     Wilcoxon signed rank test with continuity correction
 
 data:  complaints_before and complaints_after
-V = 25, p-value = 0.07488
+V = 24.5, p-value = 0.09039
 alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 </div>
-<p>R reports <span class="math inline">V = 25</span>, the sum of the <strong>positive</strong> ranks, whereas <span class="math inline">w_s = 3</span> is the smaller of the two sums. The P-value, <span class="math inline">0.0749 &gt; 0.05</span>, leads to the same decision.</p>
+<p>R reports <span class="math inline">V = 24.5</span>, the sum of the <strong>positive</strong> ranks, whereas <span class="math inline">w_s = 3.5</span> is the smaller of the two sums. The P-value, <span class="math inline">0.0904 &gt; 0.05</span>, leads to the same decision.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="rationale-for-the-signed-rank-test" class="slide level2">
 <h2>Rationale for the Signed-Rank Test</h2>
-<p>Think of a diet study. If the diet is working, most of the postweights will be smaller than the preweights. When the postweights are subtracted from the preweights, most of the signs will be <strong>positive</strong>, and the absolute value of the sum of the <strong>negative</strong> ranks will be <strong>small</strong> — probably smaller than the critical value from Table A-11 — and <span class="math inline">H_0</span> will be rejected.</p>
-<p>If the diet does <strong>not</strong> work, some people will gain weight, others will lose weight, and still others will stay about the same. The sum of the positive ranks and the absolute value of the sum of the negative ranks will then be approximately equal, each about one-half of the sum of all the ranks. The smaller of the two absolute values will still be <strong>larger</strong> than the critical value, and <span class="math inline">H_0</span> will not be rejected.</p>
+<p>Suppose a training course is meant to cut the number of packing errors. If it works, most workers make fewer errors afterwards, so most differences <span class="math inline">X_B - X_A</span> are <strong>positive</strong>. The few negative differences carry small ranks, so the <strong>negative</strong> rank sum is <strong>small</strong>, likely at or below the Table A-11 critical value, and <span class="math inline">H_0</span> is rejected.</p>
+<p>If the course does <strong>not</strong> work, differences go both ways, so the positive and negative rank sums are each about half of the total. The smaller one is then <strong>too large</strong> to reach the critical value, and <span class="math inline">H_0</span> is not rejected.</p>
 </section></section>
 <section>
 <section id="section-13-5-the-kruskal-wallis-test" class="title-slide slide level1 center" data-background-color="#2c4a6e">
@@ -1726,7 +1725,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="the-kruskal-wallis-test" class="slide level2">
 <h2>The Kruskal-Wallis Test</h2>
-<p>The analysis of variance uses the <span class="math inline">F</span> test to compare the means of three or more populations. The assumptions for the ANOVA test are that the populations are <strong>normally distributed</strong> and that the <strong>population variances are equal</strong>. When these assumptions cannot be met, the nonparametric Kruskal-Wallis test, sometimes called the <strong><span class="math inline">H</span> test</strong>, can be used to compare three or more means.</p>
+<p>ANOVA compares three or more means but assumes <strong>normal populations</strong> with <strong>equal variances</strong>. When those assumptions fail, the <strong>Kruskal-Wallis test</strong> (the <strong><span class="math inline">H</span> test</strong>) is the rank-based alternative.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1736,7 +1735,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Kruskal-Wallis Test</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>Kruskal-Wallis test</strong> is a nonparametric test that is used to determine whether <strong>three or more</strong> samples came from populations with the <strong>same distributions</strong>.</p>
+<p>The <strong>Kruskal-Wallis test</strong> uses ranks to test whether <strong>three or more</strong> independent samples come from populations with the <strong>same distribution</strong>.</p>
 </div>
 </div>
 </div>
@@ -1760,7 +1759,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="the-h-statistic" class="slide level2">
 <h2>The <span class="math inline">H</span> Statistic</h2>
-<p>In the Kruskal-Wallis test, all the data values are considered as one group and ranked. The ranks are then separated and the <span class="math inline">H</span> formula, which approximates the variance of the ranks, is computed. If the samples come from different populations, the sums of the ranks will differ and <span class="math inline">H</span> will be <strong>large</strong>, so <span class="math inline">H_0</span> is rejected. If they come from the same population, the rank sums will be about the same and <span class="math inline">H</span> will be <strong>small</strong>. This test is always a <strong>right-tailed</strong> test, and <strong>Table A-6</strong> (chi-square) with <span class="math inline">\text{d.f.} = k - 1</span> supplies the critical value.</p>
+<p>Pool all the values and rank them, then add up the ranks within each sample. <span class="math inline">H</span> measures how far the samples’ rank sums are from what identical distributions would give: similar rank sums make <span class="math inline">H</span> small, very different ones make it large. The test is therefore <strong>right-tailed</strong>, with the critical value from <strong>Table A-6</strong> (chi-square) at <span class="math inline">\text{d.f.} = k - 1</span>.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2012,7 +2011,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 </section>
 <section id="the-spearman-rank-correlation-coefficient" class="slide level2">
 <h2>The Spearman Rank Correlation Coefficient</h2>
-<p>Chapter 10’s Pearson correlation coefficient (<span class="math inline">-1</span> to <span class="math inline">+1</span>) tests whether two variables are <strong>linearly related</strong>, assuming <strong>normally distributed</strong> populations. When they are not, use the nonparametric equivalent for ranked data.</p>
+<p>Chapter 10’s Pearson coefficient measures <strong>linear</strong> association, and its test assumes normal populations. When that is doubtful, or the data are ranks, use the rank-based version.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2022,11 +2021,11 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <p><strong>Spearman Rank Correlation Coefficient</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>Spearman rank correlation coefficient</strong>, denoted by <span class="math inline">r_s</span>, is a nonparametric statistic that uses <strong>ranks</strong> to determine if there is a relationship between two variables.</p>
+<p>The <strong>Spearman rank correlation coefficient</strong> <span class="math inline">r_s</span> is the correlation between the <strong>ranks</strong> of two variables; it measures how consistently one variable increases (or decreases) with the other.</p>
 </div>
 </div>
 </div>
-<p>Instead, rank each data set and compute <span class="math inline">r_s</span> from the rank differences.</p>
+<p>To compute it, rank each variable separately and use the differences between paired ranks.</p>
 <ul>
 <li>If both sets of data have the <strong>same</strong> ranks, <span class="math inline">r_s = +1</span>.</li>
 <li>If the sets are ranked in exactly the <strong>opposite</strong> way, <span class="math inline">r_s = -1</span>.</li>
@@ -2100,7 +2099,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <p><strong>Order Volume and Quality-Audit Score of Suppliers</strong></p>
 </div>
 <div class="callout-content">
-<p>A sourcing manager wishes to see whether the annual order volume a supplier receives is related to the supplier’s quality-audit score. Eight suppliers are selected, and the annual order volume (in thousands of units) and the audit score (out of 100) are recorded <em>(hypothetical data)</em>. At <span class="math inline">\alpha = 0.05</span>, is there a significant linear relationship between the order volume and the audit score?</p>
+<p>A sourcing manager wishes to see whether the annual order volume a supplier receives is related to the supplier’s quality-audit score. Eight suppliers are selected, and the annual order volume (in thousands of units) and the audit score (out of 100) are recorded <em>(hypothetical data)</em>. At <span class="math inline">\alpha = 0.05</span>, is there a significant relationship between the order volume and the audit score?</p>
 <pre><code>Supplier   Order volume   Audit score
    A             24            81
    B             52            72
@@ -2276,7 +2275,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>Step 4.</strong> Make the decision. <strong>Do not reject</strong> the null hypothesis, since <span class="math inline">-0.286 &gt; -0.738</span>.</p>
-<p><strong>Step 5.</strong> Summarize the results. There is not enough evidence to say there is a linear relationship between a supplier’s order volume and its quality-audit score.</p>
+<p><strong>Step 5.</strong> Summarize the results. There is not enough evidence to say there is a relationship between a supplier’s order volume and its quality-audit score.</p>
 </div>
 </div>
 </div>
@@ -2314,7 +2313,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <img data-src="ch13_files/figure-revealjs/s13-6-2-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"></section>
 <section id="the-runs-test" class="slide level2">
 <h2>The Runs Test</h2>
-<p>When samples are selected, you assume that they are selected <strong>at random</strong>. How do you know if the data obtained from a sample are truly random? One way to answer this question is to use the <strong>runs test</strong>. Before you can use it, you must be able to determine the number of <strong>runs</strong> in a sequence of events.</p>
+<p>Most methods assume the data were collected at random. The <strong>runs test</strong> checks this from the <strong>order</strong> in which the observations occurred. It is built on counting <strong>runs</strong>.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2324,18 +2323,18 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <p><strong>Run</strong></p>
 </div>
 <div class="callout-content">
-<p>A <strong>run</strong> is a succession of identical letters preceded or followed by a different letter or no letter at all, such as the beginning or end of the succession.</p>
+<p>A <strong>run</strong> is a block of identical letters that cannot be extended: it is bounded on each side by a different letter or by the start or end of the sequence.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="counting-the-runs-in-a-sequence" class="slide level2">
 <h2>Counting the Runs in a Sequence</h2>
-<p>Consider a researcher interviewing 20 people for a survey, with gender denoted M and F.</p>
-<pre><code>Situation 1    M M M M M M M M M M F F F F F F F F F F
-Situation 2    F M F M F M F M F M F M F M F M F M F M
-Situation 3    F F F M M F M F M M F F M M F F M M M F</code></pre>
-<p>Situation 1 does not look random — 10 males were selected first, then 10 females; it has only <strong>2 runs</strong>. Situation 2 does not look random either — the researcher seems to alternate; it has <strong>20 runs</strong>, each letter forming its own run. Situation 3 looks as if it may be random; it has <strong>11 runs</strong>. Here <span class="math inline">n_1 = 10</span> and <span class="math inline">n_2 = 10</span> in all three situations, and <span class="math inline">G</span> denotes the number of runs.</p>
+<p>A cashier records the payment method of 16 customers in order, C for cash and M for mobile payment.</p>
+<pre><code>Situation 1    C C C C C C C C M M M M M M M M
+Situation 2    C M C M C M C M C M C M C M C M
+Situation 3    C M M C C C M C M M C C M M M C</code></pre>
+<p>Situation 1 has only <strong>2 runs</strong>: all the cash payments came first, which hardly looks random. Situation 2 has <strong>16 runs</strong>, a perfect alternation, which is just as suspicious. Situation 3, with <strong>9 runs</strong>, looks random. In all three, <span class="math inline">n_1 = 8</span> and <span class="math inline">n_2 = 8</span>; <span class="math inline">G</span> denotes the number of runs.</p>
 </section>
 <section id="example-13-8" class="slide level2">
 <h2>Example 13-8</h2>
@@ -2405,12 +2404,12 @@ c.   C C P P C P P P C C P    (C = cash, P = card)</code></pre>
 <p><strong>Runs Test for Randomness</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>runs test for randomness</strong> is a nonparametric test that is used to determine if a sequence of data values occurs at random.</p>
+<p>The <strong>runs test for randomness</strong> uses the number of runs to decide whether a sequence occurred at random.</p>
 </div>
 </div>
 </div>
-<p>The test considers the <strong>number of runs</strong> rather than the frequency of the letters: for data to be selected at random, there should be neither <strong>too few</strong> nor <strong>too many</strong> runs. The runs test does not consider how many of each category were selected or how many of each are in a specific run.</p>
-<p>When the data are <strong>numerical</strong>, use the <strong>median</strong> to determine the number of runs: find the median, then assign the letter <strong>A</strong> to each value above the median and <strong>B</strong> to each value below the median. <strong>Ignore any data values that are equal to the median.</strong></p>
+<p>Only the <strong>number of runs</strong> matters, not how many letters of each kind there are or how long each run is. A random sequence has neither <strong>too few</strong> runs (clustering) nor <strong>too many</strong> (alternation).</p>
+<p>For <strong>numerical</strong> data, first find the median; write <strong>A</strong> for each value above it and <strong>B</strong> for each value below it, and drop values equal to the median.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2444,7 +2443,7 @@ c.   C C P P C P P P C C P    (C = cash, P = card)</code></pre>
 </div>
 </div>
 </div>
-<p><strong>Table A-13</strong> gives the critical values when <span class="math inline">n_1 \leq 20</span> and <span class="math inline">n_2 \leq 20</span>; its values are for a <strong>two-tailed test with <span class="math inline">\alpha = 0.05</span></strong>. For a sample of 12 males and 8 females, for example, any number of runs from <strong>7 to 15</strong> would be considered random; 6 or fewer, or 16 or more, means the sample is probably not random and <span class="math inline">H_0</span> should be rejected. The critical values are 6 and 16.</p>
+<p><strong>Table A-13</strong> gives the critical values when <span class="math inline">n_1 \leq 20</span> and <span class="math inline">n_2 \leq 20</span>, for a <strong>two-tailed test with <span class="math inline">\alpha = 0.05</span></strong>. For example, with <span class="math inline">n_1 = 10</span> and <span class="math inline">n_2 = 12</span> the critical values are 7 and 17: from <strong>8 to 16</strong> runs the sequence is consistent with randomness, while 7 or fewer, or 17 or more, lead to rejecting <span class="math inline">H_0</span>.</p>
 </section>
 <section id="procedure-table-the-runs-test" class="slide level2">
 <h2>Procedure Table: The Runs Test</h2>
@@ -2734,7 +2733,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <p><strong>Step 3.</strong> Find the test statistic. Counting the runs gives <span class="math inline">G = 18</span>.</p>
 <p><span class="math display">\mu_G = \frac{2 n_1 n_2}{n_1 + n_2} + 1 = \frac{2(20)(25)}{20 + 25} + 1 = 23.222</span></p>
 <p><span class="math display">\sigma_G = \sqrt{\frac{2(20)(25)\left[2(20)(25) - 20 - 25\right]}{(20+25)^2(20+25-1)}} = \sqrt{\frac{955{,}000}{89{,}100}} = \sqrt{10.718} = 3.274</span></p>
-<p><span class="math display">z = \frac{G - \mu_G}{\sigma_G} = \frac{18 - 23.222}{3.274} = -1.595</span></p>
+<p><span class="math display">z = \frac{G - \mu_G}{\sigma_G} = \frac{18 - 23.222}{3.274} = -1.60</span></p>
 </div>
 </div>
 </div>
@@ -2797,7 +2796,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 4.</strong> Make the decision. Since <span class="math inline">-1.96 &lt; -1.595</span>, the decision is to <strong>not reject</strong> the null hypothesis.</p>
+<p><strong>Step 4.</strong> Make the decision. Since <span class="math inline">-1.96 &lt; -1.60</span>, the decision is to <strong>not reject</strong> the null hypothesis.</p>
 <p><strong>Step 5.</strong> Summarize the results. There is not enough evidence to reject the claim that the sequence of destinations occurs at random.</p>
 </div>
 </div>
@@ -2901,7 +2900,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <p><span class="math display">z = \frac{(X + 0.5) - 0.5n}{\sqrt{n}/2}</span></p>
 <p>Formula for the <strong>Wilcoxon rank sum test</strong>, where <span class="math inline">R</span> is the sum of the ranks for the smaller sample size <span class="math inline">n_1</span>, and <span class="math inline">n_1 \geq 10</span>, <span class="math inline">n_2 \geq 10</span>:</p>
 <p><span class="math display">z = \frac{R - \mu_R}{\sigma_R}, \qquad \mu_R = \frac{n_1(n_1 + n_2 + 1)}{2}, \qquad \sigma_R = \sqrt{\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}</span></p>
-<p>Formula for the <strong>Wilcoxon signed-rank test</strong>, where <span class="math inline">n</span> is the number of pairs whose difference is not 0 (<span class="math inline">n \geq 30</span>) and <span class="math inline">w_s</span> is the smaller sum in absolute value of the signed ranks:</p>
+<p>Formula for the <strong>Wilcoxon signed-rank test</strong>, where <span class="math inline">n</span> is the number of pairs whose difference is not 0 (<span class="math inline">n &gt; 30</span>) and <span class="math inline">w_s</span> is the smaller sum in absolute value of the signed ranks:</p>
 <p><span class="math display">z = \frac{w_s - \dfrac{n(n+1)}{4}}{\sqrt{\dfrac{n(n+1)(2n+1)}{24}}}</span></p>
 </div>
 </div>
@@ -2941,7 +2940,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <div class="callout-content">
 <ul>
 <li><strong>Parametric tests</strong> (<span class="math inline">z</span>, <span class="math inline">t</span>, <span class="math inline">F</span>) are tests for population parameters that assume the populations are normally distributed; <strong>nonparametric</strong> or <strong>distribution-free</strong> methods are used when that assumption cannot be met</li>
-<li>Nonparametric methods have <strong>six advantages</strong> — no normality needed, nominal or ordinal data, hypotheses without parameters, easier computation, easy to understand, fewer and simpler assumptions — and <strong>three disadvantages</strong>: less sensitive, less information used, less efficient (the sign test is about 60% as efficient as the <span class="math inline">z</span> test)</li>
+<li>Nonparametric methods have <strong>six advantages</strong> — no normality needed, nominal or ordinal data, hypotheses without parameters, easier computation, easy to understand, fewer and simpler assumptions — and <strong>three disadvantages</strong>: less sensitive, less information used, less efficient (for normal data the sign test is about 64% as efficient as the <span class="math inline">z</span> test)</li>
 <li><strong>Ties are ranked by the average of the ranks</strong> the tied values would have occupied</li>
 <li>The <strong>sign test</strong> tests a <strong>median</strong>: the test statistic is the smaller number of plus or minus signs when <span class="math inline">n \leq 25</span> (Table A-10), and <span class="math inline">z = \dfrac{(X+0.5) - 0.5n}{\sqrt{n}/2}</span> when <span class="math inline">n &gt; 25</span> (Table A-4); zeros are discarded</li>
 <li>The <strong>paired-sample sign test</strong> uses the signs of <span class="math inline">X_B - X_A</span> to compare two <strong>dependent</strong> samples</li>

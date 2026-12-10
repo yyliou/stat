@@ -60,37 +60,37 @@ Chapter 5 explains **probability distributions** for discrete random variables �
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Construct a probability distribution for a random variable.
-2. Find the mean, variance, standard deviation, and expected value for a discrete random variable.
-3. Find the exact probability for $X$ successes in $n$ trials of a binomial experiment.
-4. Find the mean, variance, and standard deviation for the variable of a binomial distribution.
-5. Find probabilities for outcomes of variables, using the Poisson, hypergeometric, geometric, and multinomial distributions.
+1. Build the probability distribution of a discrete random variable and check that it is valid.
+2. Compute the mean, variance, standard deviation, and expected value of a discrete random variable.
+3. Recognize a binomial experiment and compute the probability of exactly $X$ successes in $n$ trials.
+4. Compute the mean, variance, and standard deviation of a binomial random variable.
+5. Choose among the multinomial, Poisson, hypergeometric, and geometric distributions and use them to compute probabilities.
 :::
 
 # Section 5-1: Probability Distributions {background-color="#2c4a6e"}
 
 ## Random Variables
 
-A variable was defined in Chapter 1 as a characteristic or attribute that can assume different values. Because the variables in this chapter are associated with probability, they are called **random variables**.
+In Chapter 1 a variable was any characteristic that changes from one unit to another. When the value of a variable comes from a chance process, such as the number of heads in three tosses, we call it a **random variable**.
 
 :::{.callout-note}
 ## Random Variable
 
-A **random variable** is a variable whose values are determined by chance.
+A **random variable** takes a numerical value that depends on the outcome of a chance experiment.
 :::
 
 :::{.callout-note}
 ## Discrete and Continuous Random Variables
 
-- **Discrete variables** have a finite number of possible values or an infinite number of values that can be *counted* — enumerated using the numbers $1, 2, 3, \ldots$
-- **Continuous variables** can assume all values in the interval between any two given values; they are obtained from data that are *measured* rather than counted.
+- A **discrete** random variable takes values we can list and *count*, such as $0, 1, 2, \ldots$ (the number of late parcels, the number of heads).
+- A **continuous** random variable can take any value in an interval, because it is *measured* (waiting time, weight, height).
 :::
 
 Only discrete random variables are used in this chapter; Chapter 6 explains continuous random variables.
 
 ## Constructing a Probability Distribution
 
-Toss three coins. The sample space is TTT, TTH, THT, HTT, HHT, HTH, THH, HHH, and if $X$ is the number of heads, then $X$ assumes the value $0$, $1$, $2$ or $3$.
+Toss three coins and let $X$ be the number of heads. The 8 equally likely outcomes are TTT, TTH, THT, HTT, HHT, HTH, THH, HHH, so $X$ can be $0$, $1$, $2$ or $3$, with these probabilities:
 
 | Number of heads $X$ | 0 | 1 | 2 | 3 |
 |---|---|---|---|---|
@@ -99,7 +99,7 @@ Toss three coins. The sample space is TTT, TTH, THT, HTT, HHT, HTH, THH, HHH, an
 :::{.callout-note}
 ## Discrete Probability Distribution
 
-A **discrete probability distribution** consists of the values a random variable can assume and the corresponding probabilities of the values. The probabilities are determined theoretically or by observation.
+A **discrete probability distribution** lists every possible value of a discrete random variable together with its probability. The probabilities come either from theory (as with fair coins) or from observed relative frequencies.
 :::
 
 ## Procedure Table
@@ -107,14 +107,14 @@ A **discrete probability distribution** consists of the values a random variable
 :::{.callout-important}
 ## Constructing a Probability Distribution
 
-**Step 1** Make a frequency distribution for the outcomes of the variable.
+**Step 1** Count how often each value of the variable occurs (a frequency table).
 
-**Step 2** Find the probability for each outcome by dividing the frequency of the outcome by the sum of the frequencies.
+**Step 2** Divide each frequency by the total count to get $P(X)$.
 
-**Step 3** If a graph is required, place the outcomes on the $x$ axis and the probabilities on the $y$ axis, and draw vertical bars for each outcome and its corresponding probability.
+**Step 3** To graph the distribution, draw one vertical bar per value: the value goes on the horizontal axis and its probability is the bar height.
 :::
 
-Discrete probability distributions can be shown by using a graph, a table, or a formula.
+A distribution can be presented as a table, a graph, or a formula.
 
 ## Example 5-1 {#example-5-1}
 
@@ -145,7 +145,7 @@ data.frame(X = 1:8, P = rep(1/8, 8))
 :::{.callout-warning}
 ## Tossing Four Coins
 
-Represent graphically the probability distribution of the number of heads obtained when four coins are tossed.
+Four coins are tossed. Draw a graph of the probability distribution of the number of heads.
 
 ```
 Number of heads X      0      1      2      3      4
@@ -164,7 +164,7 @@ Back to [Example 5-7](#example-5-7)
 
 **Prepare data**
 
-The values that $X$ assumes are located on the $x$ axis, and the values for $P(X)$ are located on the $y$ axis. The 16 equally likely outcomes give $1, 4, 6, 4, 1$ ways of obtaining $0, 1, 2, 3, 4$ heads.
+Of the 16 equally likely outcomes, $1, 4, 6, 4, 1$ give $0, 1, 2, 3, 4$ heads, so each $P(X)$ is the count divided by 16.
 
 ```{r e5-2-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 coin_dist <- data.frame(X = 0:4, P = c(1, 4, 6, 4, 1) / 16)
@@ -179,7 +179,7 @@ coin_dist
 :::{.callout-tip}
 ## Solution
 
-**Draw figure** (Figure 5-1: Probability Distribution for Example 5-2)
+**Draw figure** — values of $X$ on the horizontal axis, $P(X)$ as the bar heights
 
 ```{r e5-2-2, echo=T, warning=FALSE, out.width="65%", fig.align='center', fig.height=3.5}
 ggplot(coin_dist, aes(X, P)) +
@@ -225,7 +225,7 @@ courier_dist
 :::{.callout-tip}
 ## Solution
 
-**Step 3 — draw the graph** (Figure 5-2: Probability Distribution for Example 5-3)
+**Step 3 — draw the graph**
 
 ```{r e5-3-2, echo=T, warning=FALSE, out.width="65%", fig.align='center', fig.height=3.5}
 ggplot(courier_dist, aes(X, P)) +
@@ -239,18 +239,18 @@ ggplot(courier_dist, aes(X, P)) +
 :::{.callout-important}
 ## Two Requirements for a Probability Distribution
 
-1. The sum of the probabilities of all the events in the sample space must equal 1; that is, $\Sigma P(X) = 1$.
-2. The probability of each event in the sample space must be between or equal to 0 and 1. That is, $0 \leq P(X) \leq 1$.
+1. The probabilities of all possible values add up to 1: $\Sigma P(X) = 1$.
+2. Each probability is between 0 and 1, inclusive: $0 \leq P(X) \leq 1$.
 :::
 
-The sum cannot be less than 1 or greater than 1, since the sample space includes all possible outcomes of the probability experiment. A probability cannot be a negative number or greater than 1.
+The values of $X$ cover every possible outcome, so their probabilities must total exactly 1, no more and no less. A negative probability, or one above 1, is impossible.
 
 ## Example 5-4 {#example-5-4}
 
 :::{.callout-warning}
-## Probability Distributions
+## Is It a Probability Distribution?
 
-Determine whether each distribution is a probability distribution.
+Decide whether each table is a valid probability distribution, and explain why.
 
 ```
 a.  X      2     4     6     8
@@ -316,16 +316,16 @@ all(prob_d >= 0 & prob_d <= 1)
 
 ## The Mean of a Probability Distribution
 
-The sample mean $\bar{X} = \frac{\Sigma X}{n}$ and the population mean $\mu = \frac{\Sigma X}{N}$ cannot be used for a random variable of a probability distribution, because the die would have to be rolled an infinite number of times. A new formula gives the **exact theoretical** value.
+In Chapter 3 the mean of a data set was $\frac{\Sigma X}{n}$. A random variable comes with probabilities instead of a list of data, so each value is weighted by how likely it is. The result is the **theoretical** (long-run) mean $\mu$, the average we would approach over infinitely many repetitions.
 
 :::{.callout-important}
 ## Formula for the Mean of a Probability Distribution
 
-The mean of a random variable with a discrete probability distribution is
+Multiply each value by its probability and add the products:
 
 $$\mu = X_1 \cdot P(X_1) + X_2 \cdot P(X_2) + \cdots + X_n \cdot P(X_n) = \Sigma X \cdot P(X)$$
 
-where $X_1, X_2, \ldots, X_n$ are the outcomes and $P(X_1), P(X_2), \ldots, P(X_n)$ are the corresponding probabilities.
+Here $X_1, \ldots, X_n$ are the possible values and $P(X_1), \ldots, P(X_n)$ their probabilities.
 :::
 
 ## Rounding Rule
@@ -333,7 +333,7 @@ where $X_1, X_2, \ldots, X_n$ are the outcomes and $P(X_1), P(X_2), \ldots, P(X_
 :::{.callout-important}
 ## Rounding Rule for the Mean, Variance, and Standard Deviation
 
-The mean, variance, and standard deviation of a probability distribution should be rounded to **one more decimal place** than the outcome $X$. When fractions are used, they should be reduced to lowest terms.
+Round the final mean, variance, and standard deviation to **one more decimal place** than the values of $X$ (whole-number values: one decimal place). Keep full precision in the intermediate steps, and reduce fractions to lowest terms.
 :::
 
 ## Example 5-5 {#example-5-5}
@@ -341,7 +341,7 @@ The mean, variance, and standard deviation of a probability distribution should 
 :::{.callout-warning}
 ## Rolling a Four-Sided Die
 
-Find the mean of the number that shows when a four-sided die, with the numbers 1 through 4 on its faces, is rolled.
+A four-sided die has the numbers 1 to 4 on its faces. Find the mean of the number rolled.
 
 Back to [Example 5-9](#example-5-9)
 :::
@@ -365,7 +365,7 @@ X * P
 sum(X * P)
 ```
 
-When the die is rolled many times, the theoretical mean is 2.5, even though the die cannot show 2.5.
+2.5 is the long-run average over many rolls, even though no single roll can show 2.5.
 :::
 
 ## Example 5-6 {#example-5-6}
@@ -373,7 +373,7 @@ When the die is rolled many times, the theoretical mean is 2.5, even though the 
 :::{.callout-warning}
 ## Barcode Scanners
 
-An ageing sorting line in a distribution centre has 3 independent barcode scanners, each with a 50% chance of still being in working order (W) rather than broken (B) at the end of a year. Find the mean number of working scanners on the line.
+An ageing sorting line in a distribution centre has 3 independent barcode scanners, each with a 50% chance of still being in working order (W) rather than broken (B) at the end of a year. Find the mean number of working scanners on the line *(hypothetical data)*.
 
 ```
 BBB   WBB
@@ -409,7 +409,7 @@ Hence, the mean number of working scanners is 1.5.
 :::{.callout-warning}
 ## Tossing Four Coins
 
-If four coins are tossed, find the mean of the number of heads that occur. (See the distribution in [Example 5-2](#example-5-2).)
+Use the distribution in [Example 5-2](#example-5-2) to find the mean number of heads when four coins are tossed.
 :::
 
 ---
@@ -431,7 +431,7 @@ X * P
 sum(X * P)
 ```
 
-The mean of 2 heads is the long-run or theoretical average of many sets of four tosses.
+Over many sets of four tosses, the average number of heads approaches 2.
 :::
 
 ## Example 5-8 {#example-5-8}
@@ -482,7 +482,7 @@ The standard deviation of a probability distribution is
 
 $$\sigma = \sqrt{\sigma^2} \qquad\text{or}\qquad \sigma = \sqrt{\Sigma[X^2 \cdot P(X)] - \mu^2}$$
 
-Remember that the variance and standard deviation cannot be negative.
+A negative variance signals an arithmetic mistake: variances and standard deviations are never negative.
 :::
 
 ## Example 5-9 {#example-5-9}
@@ -490,7 +490,7 @@ Remember that the variance and standard deviation cannot be negative.
 :::{.callout-warning}
 ## Rolling a Four-Sided Die
 
-Compute the variance and standard deviation for the probability distribution in [Example 5-5](#example-5-5).
+Find the variance and standard deviation of the number rolled with the four-sided die of [Example 5-5](#example-5-5).
 :::
 
 ---
@@ -513,15 +513,15 @@ variance
 sqrt(variance)
 ```
 
-Hence, the standard deviation for rolling a four-sided die is about 1.118.
+By the rounding rule, $\sigma^2 = 1.25 \approx 1.3$ and $\sigma = \sqrt{1.25} \approx 1.1$.
 :::
 
 ## Example 5-10 {#example-5-10}
 
 :::{.callout-warning}
-## Selecting Numbered Tokens
+## Cup Sizes at a Café
 
-A bag holds 8 tokens. Three are numbered 2, two are numbered 4, and three are numbered 6. The tokens are mixed and one is drawn at random. Its number is recorded and the token is replaced. If the experiment is repeated many times, find the variance and standard deviation of the numbers on the tokens.
+A café sells drinks in three cup sizes. Of all cups sold, 30% are 240 ml, 50% are 360 ml, and 20% are 480 ml. Let $X$ be the size of a randomly chosen cup. Find the variance and standard deviation of $X$ *(hypothetical data)*.
 :::
 
 ---
@@ -533,12 +533,13 @@ A bag holds 8 tokens. Three are numbered 2, two are numbered 4, and three are nu
 
 **Prepare data and solve**
 
-$$\mu = 2 \cdot \tfrac{3}{8} + 4 \cdot \tfrac{2}{8} + 6 \cdot \tfrac{3}{8} = 4 \qquad
-\sigma^2 = 19 - 16 = 3$$
+$$\mu = 240(0.3) + 360(0.5) + 480(0.2) = 348$$
+
+$$\sigma^2 = 240^2(0.3) + 360^2(0.5) + 480^2(0.2) - 348^2 = 128160 - 121104 = 7056 \qquad \sigma = \sqrt{7056} = 84$$
 
 ```{r e5-10-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-X <- c(2, 4, 6)
-P <- c(3, 2, 3) / 8
+X <- c(240, 360, 480)
+P <- c(0.3, 0.5, 0.2)
 mu       <- sum(X * P)
 variance <- sum(X^2 * P) - mu^2
 
@@ -591,7 +592,7 @@ variance
 sqrt(variance)
 ```
 
-The mean is 1.25, the variance is 1.2875, and the standard deviation is about 1.135 escalated calls.
+Rounded to one decimal place, the mean is 1.3 calls, the variance is 1.3, and the standard deviation is 1.1 calls.
 :::
 
 ## Expectation
@@ -599,21 +600,19 @@ The mean is 1.25, the variance is 1.2875, and the standard deviation is about 1.
 :::{.callout-note}
 ## Expected Value
 
-The **expected value** of a discrete random variable of a probability distribution is the theoretical average of the variable. The formula is
+The **expected value** $E(X)$ of a discrete random variable is its long-run average over many repetitions of the experiment:
 
 $$\mu = E(X) = \Sigma X \cdot P(X)$$
-
-The symbol $E(X)$ is used for the expected value.
 :::
 
-The formula for the expected value is the same as the formula for the theoretical mean, so $E(X) = \mu$. When expected value problems involve money, round the answer to the nearest cent.
+Expected value and the mean of a probability distribution are the same number, computed the same way; "expected value" is the usual name in decisions about money, games, and insurance. Round money answers to the nearest dollar.
 
 ## Example 5-12 {#example-5-12}
 
 :::{.callout-warning}
 ## Raffle Tickets
 
-A student association sells 500 raffle tickets at NT\$100 each for a tablet valued at NT\$12,000. What is the expected value of the gain if you buy one ticket?
+A student association sells 500 raffle tickets at NT\$100 each. The single prize is a tablet worth NT\$12,000. Find the expected gain for a person who buys one ticket *(hypothetical data)*.
 
 ```
                     Win          Lose
@@ -641,7 +640,7 @@ sum(X * P)
 12000 * (1 / 500) - 100
 ```
 
-A buyer loses, on average, NT\$76 on each ticket purchased.
+The second line is a shortcut: the expected prize, $12000 \cdot \tfrac{1}{500} = 24$, minus the NT\$100 ticket price. On average a buyer loses NT\$76 per ticket.
 :::
 
 ## Example 5-13 {#example-5-13}
@@ -649,7 +648,7 @@ A buyer loses, on average, NT\$76 on each ticket purchased.
 :::{.callout-warning}
 ## Prize Coupons
 
-A night-market game booth draws prize coupons from a drum holding 20 coupons: 10 are worth NT\$50, 5 are worth NT\$100, 3 are worth NT\$200, 1 is worth NT\$500, and 1 is worth NT\$1,000. If one coupon is drawn at random, find the expected value of the coupon.
+A night-market game booth draws prize coupons from a drum holding 20 coupons: 10 are worth NT\$50, 5 are worth NT\$100, 3 are worth NT\$200, 1 is worth NT\$500, and 1 is worth NT\$1,000. If one coupon is drawn at random, find the expected value of the coupon *(hypothetical data)*.
 :::
 
 ---
@@ -677,9 +676,9 @@ The expected value of a coupon is NT\$155.
 ## Example 5-14 {#example-5-14}
 
 :::{.callout-warning}
-## Choosing a Bond
+## Choosing a Weekend Event
 
-An investment adviser asks a client to put NT\$400,000 into one of two corporate bonds. Bond A pays a return of 5% and has a default rate of 1%. Bond B pays a return of 8% and has a default rate of 4%. Find the expected rate of return and decide which bond is the better investment. When a bond defaults, the investor loses the whole investment *(hypothetical data)*.
+A food-truck owner must choose one of two weekend events. At an outdoor concert the truck makes a profit of NT\$30,000 if the weather is fine but loses NT\$6,000 (the booth fee) if it rains, and the forecast gives a 30% chance of rain. At an indoor expo the truck makes NT\$18,000 if the crowd is large and NT\$9,000 otherwise, and the organizer expects a large crowd with probability 0.6. Find the expected profit of each event and decide which event to choose *(hypothetical data)*.
 :::
 
 ---
@@ -691,14 +690,14 @@ An investment adviser asks a client to put NT\$400,000 into one of two corporate
 
 **Solve**
 
-$$E(A) = 20000(0.99) - 400000(0.01) = 15800 \qquad E(B) = 32000(0.96) - 400000(0.04) = 14720$$
+$$E(\text{concert}) = 30000(0.7) + (-6000)(0.3) = 19200 \qquad E(\text{expo}) = 18000(0.6) + 9000(0.4) = 14400$$
 
 ```{r e5-14-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-20000 * 0.99 - 400000 * 0.01
-32000 * 0.96 - 400000 * 0.04
+30000 * 0.7 + (-6000) * 0.3
+18000 * 0.6 + 9000 * 0.4
 ```
 
-Bond A is the better investment, since its expected gain of NT\$15,800 exceeds the NT\$14,720 expected from Bond B.
+The concert has the higher expected profit, NT\$19,200 against NT\$14,400, although it is the only choice that can lose money.
 :::
 
 ## Expectation and Games of Chance
@@ -706,44 +705,44 @@ Bond A is the better investment, since its expected gain of NT\$15,800 exceeds t
 :::{.callout-warning}
 ## Caution
 
-In gambling games, if the expected value of the game is **zero**, the game is said to be *fair*. If the expected value is **positive**, the game is in favor of the player; if it is **negative**, the game is in favor of the house — in the long run the players will lose money.
+For a player in a game of chance, $E(X) = 0$ means the game is *fair*, $E(X) > 0$ favours the player, and $E(X) < 0$ favours the house: a player who keeps playing loses money in the long run. Casino games and lotteries all have $E(X) < 0$ for the player.
 :::
 
 # Section 5-3: The Binomial Distribution {background-color="#2c4a6e"}
 
 ## Binomial Experiments
 
-Many probability problems have only two outcomes, or can be reduced to two outcomes: a coin lands heads or tails, a team wins or loses, a treatment is effective or ineffective, an answer is correct or incorrect. Each repetition of the experiment is called a **trial**.
+Many questions have two possible answers: a parcel arrives on time or late, a customer buys or does not, a part passes or fails inspection. A die roll can also be reduced to two outcomes, such as "6" and "not 6". Each repetition is called a **trial**.
 
 :::{.callout-note}
 ## Binomial Experiment
 
-A **binomial experiment** is a probability experiment that satisfies the following four requirements:
+An experiment is **binomial** when all four conditions hold:
 
-1. There must be a **fixed number of trials**.
-2. Each trial can have only **two outcomes**, or outcomes that can be reduced to two outcomes. These outcomes can be considered as either *success* or *failure*.
-3. The outcomes of each trial must be **independent** of one another.
-4. The **probability of a success must remain the same** for each trial.
+1. The number of trials, $n$, is **fixed in advance**.
+2. Each trial ends in **one of two outcomes**, called *success* and *failure*.
+3. The trials are **independent**.
+4. The probability of success, $p$, is **the same on every trial**.
 :::
 
-The word *success* does not imply that something good or positive has occurred.
+*Success* is just the outcome we count. It need not be good news: a late parcel can be the "success".
 
 ## Example 5-15 {#example-5-15}
 
 :::{.callout-warning}
 ## Binomial Experiments
 
-Decide whether each experiment is a binomial experiment. If not, state the reason why.
+Is each experiment binomial? If not, name the condition that fails.
 
 ```
-a. Selecting 30 ETP students and recording their year of study
-b. Selecting 30 shoppers at a department store and recording whether each
-   one paid with a mobile wallet
-c. Drawing four cards from a deck without replacement and recording whether
-   each card is a face card
-d. Selecting eight employees from a large trading firm and asking each one
-   whether they hold a TOEIC certificate
-e. Recording the number of items in each of 60 randomly selected online orders
+a. Rolling a die until a 6 appears and recording the number of rolls
+b. Asking 12 randomly chosen customers of a large bank whether they use
+   the bank's mobile app
+c. Recording the blood type (A, B, AB or O) of 25 blood donors
+d. Choosing 3 of the 10 staff at a small shop, without replacement, and
+   recording whether each one works part-time
+e. Checking 50 bottles from a filling line that under-fills 2% of bottles
+   and recording whether each bottle is under-filled
 ```
 :::
 
@@ -756,11 +755,11 @@ e. Recording the number of items in each of 60 randomly selected online orders
 
 **Check the four requirements for each experiment**
 
-- **a.** No. There are four possible outcomes: first year, second year, third year, and fourth year.
-- **b.** Yes. All four requirements are met.
-- **c.** No. Since the cards are not replaced, the events are not independent.
-- **d.** Yes. All four requirements are met.
-- **e.** No. An order can contain any number of items, so there are more than two outcomes.
+- **a.** No. The number of trials is not fixed; the rolls go on until a 6 appears.
+- **b.** Yes. All four conditions hold.
+- **c.** No. Each donor has one of four outcomes, not two.
+- **d.** No. With only 10 staff and no replacement, $p$ changes after each choice, so the trials are not independent.
+- **e.** Yes. All four conditions hold.
 :::
 
 ## The Binomial Distribution
@@ -768,7 +767,7 @@ e. Recording the number of items in each of 60 randomly selected online orders
 :::{.callout-note}
 ## Binomial Distribution
 
-The outcomes of a binomial experiment and the corresponding probabilities of these outcomes are called a **binomial distribution**.
+The probability distribution of $X$, the number of successes in a binomial experiment, is called a **binomial distribution**.
 :::
 
 :::{.callout-important}
@@ -776,14 +775,10 @@ The outcomes of a binomial experiment and the corresponding probabilities of the
 
 | Symbol | Meaning |
 |---|---|
-| $P(S)$ | The symbol for the probability of success |
-| $P(F)$ | The symbol for the probability of failure |
-| $p$ | The numerical probability of a success |
-| $q$ | The numerical probability of a failure |
-| $n$ | The number of trials |
-| $X$ | The number of successes in $n$ trials |
-
-$P(S) = p$ and $P(F) = 1 - p = q$. Note that $0 \leq X \leq n$ and $X = 0, 1, 2, 3, \ldots, n$.
+| $n$ | number of trials |
+| $X$ | number of successes in the $n$ trials, $X = 0, 1, \ldots, n$ |
+| $p$ | probability of success on one trial |
+| $q$ | probability of failure on one trial, $q = 1 - p$ |
 :::
 
 ## Binomial Probability Formula
@@ -798,11 +793,9 @@ $$P(X) = \frac{n!}{(n - X)!\,X!} \cdot p^X \cdot q^{n-X}
 P(X) = {}_{n}C_{X} \cdot p^X \cdot q^{n-X}$$
 :::
 
-The two forms are the same formula: the number of ways to get $X$ successes from $n$ trials **without regard to order** is the combination
+Why it works: one particular sequence with $X$ successes and $n - X$ failures has probability $p^X q^{n-X}$, because the trials are independent. There are ${}_{n}C_{X}$ such sequences, one for each choice of which $X$ trials are the successes, so we multiply. The two forms are identical, since
 
-$$_{n}C_{X} = \frac{n!}{(n-X)!\,X!}$$
-
-Each success has probability $p$ and can occur $X$ times; each failure has probability $q$ and can occur $n - X$ times.
+$${}_{n}C_{X} = \frac{n!}{(n-X)!\,X!}$$
 
 ## Example 5-16 {#example-5-16}
 
@@ -858,7 +851,7 @@ choose(4, 3) * 0.5^3 * 0.5^1
 :::{.callout-warning}
 ## Caution
 
-When sampling is done without replacement, such as in surveys, the events are **dependent**. However, the events can be considered independent if the size of the sample is no more than 5% of the size of the population, that is, $n \leq 0.05N$.
+Surveys sample people without replacement, so strictly the trials are **dependent**. When the sample is a small part of the population, at most 5% ($n \leq 0.05N$), removing a few people barely changes $p$, and the binomial distribution can still be used.
 :::
 
 ## Example 5-17 {#example-5-17}
@@ -958,7 +951,7 @@ $P(\text{at least four exporters use a freight forwarder}) = 0.138 + 0.037 + 0.0
 
 ## Using the Binomial Table
 
-Computing probabilities with the binomial formula can be tedious, so **Table A-2** in Appendix A gives the probabilities for individual events for selected values of $n$ and $p$. In R the same values come from `dbinom(X, n, p)` and cumulative probabilities from `pbinom(X, n, p)`.
+For larger $n$ the formula gets tedious. **Table A-2** in Appendix A lists $P(X)$ for selected $n$ and $p$, rounded to three decimal places. In R, `dbinom(X, n, p)` gives the same $P(X)$ and `pbinom(x, n, p)` gives the cumulative probability $P(X \leq x)$.
 
 ## Example 5-19 {#example-5-19}
 
@@ -975,7 +968,7 @@ Solve the problem in [Example 5-16](#example-5-16) by using Table A-2.
 :::{.callout-tip}
 ## Solution
 
-**Look up the value** — since $n = 4$, $X = 3$, and $p = 0.5$, the value 0.25 is found in Table A-2 (Figure 5-3).
+**Look up the value** — in Table A-2, go to the block for $n = 4$, the row $X = 3$, and the column $p = 0.5$: the entry is 0.250.
 
 ```{r e5-19-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 dbinom(3, 4, 0.5)
@@ -988,12 +981,12 @@ dbinom(0:4, 4, 0.5)
 :::{.callout-warning}
 ## Repairs on Returned Handsets
 
-A repair centre in Hsinchu finds that 10% of the handsets returned under warranty need a new mainboard. If a random sample of 15 returned handsets is selected, find these probabilities by using the binomial table in Appendix A *(hypothetical data)*.
+A repair centre in Hsinchu finds that 10% of the handsets returned under warranty need a new mainboard. For a random sample of 15 returned handsets, use Table A-2 to find the probability that *(hypothetical data)*
 
 ```
-a. Exactly 4 of the handsets in the sample need a new mainboard.
-b. At most 3 of the handsets in the sample need a new mainboard.
-c. At least 3 of the handsets in the sample need a new mainboard.
+a. none of them needs a new mainboard
+b. exactly 2 of them need a new mainboard
+c. more than 3 of them need a new mainboard
 ```
 :::
 
@@ -1004,15 +997,17 @@ c. At least 3 of the handsets in the sample need a new mainboard.
 :::{.callout-tip}
 ## Solution
 
-**Solve** — $n = 15$, $p = 0.10$. "At most 3" means 0, 1, 2 or 3; "at least 3" is best found as $1 - P(X \leq 2)$.
+**Solve** — $n = 15$, $p = 0.10$. Table A-2 gives $P(0) = 0.206$, $P(1) = 0.343$, $P(2) = 0.267$, $P(3) = 0.129$. "More than 3" is the complement of "3 or fewer".
 
 ```{r e5-20-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-dbinom(4, 15, 0.10)
-pbinom(3, 15, 0.10)
-1 - pbinom(2, 15, 0.10)
+dbinom(0:3, 15, 0.10)
+1 - (0.206 + 0.343 + 0.267 + 0.129)
+1 - pbinom(3, 15, 0.10)
 ```
 
-$P(X = 4) = 0.043$, $P(X \leq 3) = 0.944$, and $P(X \geq 3) = 0.184$.
+- **a.** $P(0) = 0.206$
+- **b.** $P(2) = 0.267$
+- **c.** $P(X > 3) = 1 - 0.945 = 0.055$. The exact value from `pbinom()` is 0.0556; the small gap comes from rounding the table entries.
 :::
 
 ## Example 5-21 {#example-5-21}
@@ -1042,7 +1037,9 @@ $P(18 \leq X \leq 22) = 0.111 + 0.163 + 0.196 + 0.187 + 0.136 = 0.793$
 
 ## Binomial Distributions in R
 
-Changing $n$ and $p$ changes the centre and the shape of a binomial distribution. **Prepare data**
+Changing $n$ and $p$ moves the centre of a binomial distribution and changes its shape. With $p = 0.5$ the bars are symmetric; with $p = 0.3$ they are skewed right, and the skew fades as $n$ grows.
+
+**Prepare data**
 
 ```{r s5-3-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 binomials <- data.frame(
@@ -1080,7 +1077,7 @@ These shorter formulas are mathematically equivalent to the general formulas $\m
 :::{.callout-warning}
 ## Tossing a Coin
 
-A coin is tossed 16 times. Find the mean, variance, and standard deviation of the number of heads that will be obtained.
+A fair coin is tossed 16 times. Let $X$ be the number of heads. Find the mean, variance, and standard deviation of $X$.
 :::
 
 ---
@@ -1125,9 +1122,9 @@ The simplified binomial formulas give the same results.
 ## Example 5-23 {#example-5-23}
 
 :::{.callout-warning}
-## Rolling a Die
+## Free-Shipping Draw
 
-A 10-sided die (with the numbers 1 through 10 on its faces) is rolled 500 times. Find the mean, variance, and standard deviation of the number of 7s that will be rolled.
+During a promotion an online shop gives free shipping to each order with probability 1/10, drawn at random. If 500 orders are placed, find the mean, variance, and standard deviation of the number of orders that ship free *(hypothetical data)*.
 :::
 
 ---
@@ -1139,7 +1136,7 @@ A 10-sided die (with the numbers 1 through 10 on its faces) is rolled 500 times.
 
 **Solve** — this is a binomial experiment with $n = 500$, $p = \frac{1}{10}$, and $q = \frac{9}{10}$.
 
-$$\mu = 500 \cdot \tfrac{1}{10} = 50 \qquad \sigma^2 = 500 \cdot \tfrac{1}{10} \cdot \tfrac{9}{10} = 45 \qquad \sigma = \sqrt{45} \approx 6.708$$
+$$\mu = 500 \cdot \tfrac{1}{10} = 50 \qquad \sigma^2 = 500 \cdot \tfrac{1}{10} \cdot \tfrac{9}{10} = 45 \qquad \sigma = \sqrt{45} \approx 6.7$$
 
 ```{r e5-23-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 500 * 1/10
@@ -1178,7 +1175,7 @@ sqrt(1200 * 0.75 * 0.25)
 
 ## Four More Discrete Distributions
 
-In addition to the binomial distribution, four of the most commonly used distributions are the **multinomial**, the **Poisson**, the **hypergeometric** and the **geometric** distribution.
+The binomial distribution needs two outcomes, independent trials, and a fixed $n$. When one of these fails, one of four other distributions usually fits:
 
 | Distribution | When to use it |
 |---|---|
@@ -1189,17 +1186,17 @@ In addition to the binomial distribution, four of the most commonly used distrib
 
 ## The Multinomial Distribution
 
-If each trial in an experiment has more than two outcomes — "approve", "disapprove", "no opinion" — the binomial distribution cannot be used.
+When each trial has more than two possible outcomes, such as a customer paying by cash, card, or mobile wallet, the binomial distribution no longer applies and the multinomial distribution is used.
 
 :::{.callout-note}
 ## Multinomial Experiment
 
-A **multinomial experiment** is a probability experiment that satisfies the following four requirements:
+An experiment is **multinomial** when
 
-1. There must be a fixed number of trials.
-2. Each trial has a specific — but not necessarily the same — number of outcomes.
-3. The trials are independent.
-4. The probability of a particular outcome remains the same.
+1. the number of trials, $n$, is fixed;
+2. each trial ends in exactly one of $k$ categories ($k \geq 2$);
+3. the trials are independent;
+4. the probability of each category stays the same from trial to trial.
 :::
 
 ## Formula for the Multinomial Distribution
@@ -1207,14 +1204,14 @@ A **multinomial experiment** is a probability experiment that satisfies the foll
 :::{.callout-important}
 ## Formula for the Multinomial Distribution
 
-If $X$ consists of events $E_1, E_2, \ldots, E_k$ with corresponding probabilities $p_1, p_2, \ldots, p_k$, and $X_i$ is the number of times $E_i$ occurs, then
+Let category $i$ have probability $p_i$. The probability that, in $n$ trials, category 1 occurs $X_1$ times, category 2 occurs $X_2$ times, and so on up to category $k$ occurring $X_k$ times, is
 
 $$P(X) = \frac{n!}{X_1! \cdot X_2! \cdot X_3! \cdots X_k!} \cdot p_1^{X_1} \cdot p_2^{X_2} \cdots p_k^{X_k}$$
 
 where $X_1 + X_2 + \cdots + X_k = n$ and $p_1 + p_2 + \cdots + p_k = 1$.
 :::
 
-The multinomial distribution is a **general** distribution, and the binomial distribution is a special case of it with $k = 2$.
+With $k = 2$ categories this is exactly the binomial formula, so the binomial distribution is a special case of the multinomial.
 
 ## Example 5-25 {#example-5-25}
 
@@ -1247,9 +1244,9 @@ There is about a 0.0279 probability that the ten customers split in exactly this
 ## Example 5-26 {#example-5-26}
 
 :::{.callout-warning}
-## Bubble-Tea Orders
+## Payment Methods
 
-A bubble-tea chain finds that the probabilities a customer entering a store buys 0, 1, 2, or 3 drinks are 0.20, 0.50, 0.20, and 0.10, respectively. If 9 customers enter the store, find the probability that 2 buy nothing, 4 buy 1 drink, 2 buy 2 drinks, and 1 buys 3 drinks *(hypothetical data)*.
+At a convenience store, 40% of purchases are paid in cash, 35% with a mobile wallet, and 25% by credit card. For the next 8 purchases, find the probability that 3 are paid in cash, 3 with a mobile wallet, and 2 by credit card *(hypothetical data)*.
 :::
 
 ---
@@ -1259,24 +1256,25 @@ A bubble-tea chain finds that the probabilities a customer entering a store buys
 :::{.callout-tip}
 ## Solution
 
-**Solve** — $n = 9$; $X_1 = 2$, $X_2 = 4$, $X_3 = 2$, $X_4 = 1$; $p_1 = 0.20$, $p_2 = 0.50$, $p_3 = 0.20$, $p_4 = 0.10$.
+**Solve** — $n = 8$; $X_1 = 3$, $X_2 = 3$, $X_3 = 2$; $p_1 = 0.40$, $p_2 = 0.35$, $p_3 = 0.25$.
 
-$$P(X) = \frac{9!}{2!\,4!\,2!\,1!}(0.20)^2(0.50)^4(0.20)^2(0.10)^1 = 0.0378$$
+$$P(X) = \frac{8!}{3!\,3!\,2!}(0.40)^3(0.35)^3(0.25)^2 = 560(0.064)(0.042875)(0.0625) \approx 0.0960$$
 
 ```{r e5-26-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-factorial(9) / (factorial(2) * factorial(4) * factorial(2) * factorial(1))
-dmultinom(c(2, 4, 2, 1), prob = c(0.20, 0.50, 0.20, 0.10))
+factorial(8) / (factorial(3) * factorial(3) * factorial(2))
+560 * 0.40^3 * 0.35^3 * 0.25^2
+dmultinom(c(3, 3, 2), prob = c(0.40, 0.35, 0.25))
 ```
 
-There is a 0.0378 probability that the results will occur as described.
+The chance of exactly this mix of payments is about 0.0960.
 :::
 
 ## Example 5-27 {#example-5-27}
 
 :::{.callout-warning}
-## Selecting Colored Marbles
+## Capsule Toys
 
-A box contains 5 red marbles, 3 white marbles, and 2 black marbles. A marble is selected at random, its color is written down, and it is replaced each time. Find the probability that if 6 marbles are selected, 3 are red, 2 are white, and 1 is black.
+A capsule-toy machine at a train station holds a large stock of three figures: half are cats, 30% are dogs, and 20% are rabbits. A traveller buys 6 capsules. Find the probability that she gets 3 cats, 2 dogs, and 1 rabbit *(hypothetical data)*.
 :::
 
 ---
@@ -1286,13 +1284,13 @@ A box contains 5 red marbles, 3 white marbles, and 2 black marbles. A marble is 
 :::{.callout-tip}
 ## Solution
 
-**Solve** — $n = 6$; $X_1 = 3$, $X_2 = 2$, $X_3 = 1$; $p_1 = \frac{5}{10}$, $p_2 = \frac{3}{10}$, $p_3 = \frac{2}{10}$.
+**Solve** — $n = 6$; $X_1 = 3$, $X_2 = 2$, $X_3 = 1$; $p_1 = 0.5$, $p_2 = 0.3$, $p_3 = 0.2$. The stock is large, so the shares stay the same from capsule to capsule.
 
-$$P(X) = \frac{6!}{3!\,2!\,1!}\left(\tfrac{5}{10}\right)^3\left(\tfrac{3}{10}\right)^2\left(\tfrac{2}{10}\right)^1 = 60(0.00225) = 0.135$$
+$$P(X) = \frac{6!}{3!\,2!\,1!}(0.5)^3(0.3)^2(0.2)^1 = 60(0.00225) = 0.135$$
 
 ```{r e5-27-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 factorial(6) / (factorial(3) * factorial(2) * factorial(1))
-dmultinom(c(3, 2, 1), prob = c(5, 3, 2) / 10)
+dmultinom(c(3, 2, 1), prob = c(0.5, 0.3, 0.2))
 ```
 :::
 
@@ -1301,36 +1299,35 @@ dmultinom(c(3, 2, 1), prob = c(5, 3, 2) / 10)
 :::{.callout-note}
 ## Poisson Experiment
 
-A **Poisson experiment** is a probability experiment that satisfies the following requirements:
+A count $X$ follows a **Poisson** model when
 
-1. The random variable $X$ is the number of occurrences of an event over some interval (length, area, volume, period of time, etc.).
-2. The occurrences occur randomly.
-3. The occurrences are independent of one another.
-4. The average number of occurrences over an interval is known.
+1. $X$ counts how many times an event happens in a fixed interval of time, length, area, or volume;
+2. the events happen at random and independently of one another;
+3. the average number of events per interval, $\lambda$, is known and stays the same.
 :::
 
-The **Poisson distribution** is useful when $n$ is large and $p$ is small and the independent variables occur over a period of time, or when a density of items is distributed over a given area or volume.
+Typical examples are calls to a help line per hour, flaws per metre of fabric, and potholes per kilometre of road. The **Poisson distribution** is also a good approximation to the binomial when $n$ is large and $p$ is small.
 
 ## Formula for the Poisson Distribution
 
 :::{.callout-important}
 ## Formula for the Poisson Distribution
 
-The probability of $X$ occurrences in an interval of time, volume, area, etc., for a variable where $\lambda$ is the mean number of occurrences per unit is
+If events occur on average $\lambda$ times per interval, the probability of exactly $X$ events in one interval is
 
 $$P(X;\, \lambda) = \frac{e^{-\lambda}\lambda^X}{X!} \qquad\text{where } X = 0, 1, 2, \ldots$$
 
-The letter $e$ is a constant approximately equal to 2.7183. Round the answers to four decimal places.
+Here $e \approx 2.7183$ is the base of natural logarithms. Round Poisson probabilities to four decimal places, as in Table A-3.
 :::
 
-**Table A-3** in Appendix A gives $P$ for various values of $\lambda$ and $X$; in R the same values come from `dpois(X, lambda)`.
+**Table A-3** in Appendix A gives these probabilities for many values of $\lambda$ and $X$. In R, `dpois(X, lambda)` gives the same values and `ppois(x, lambda)` gives $P(X \leq x)$.
 
 ## Example 5-28 {#example-5-28}
 
 :::{.callout-warning}
 ## Fabric Flaws
 
-A textile mill in Changhua finds 120 flaws randomly distributed along a 400-metre roll of fabric. Find the probability that a given metre of the roll contains exactly 2 flaws *(hypothetical data)*.
+A 400-metre roll of fabric from a textile mill in Changhua has 120 flaws scattered at random along its length. Find the probability that one particular metre has exactly 2 flaws *(hypothetical data)*.
 :::
 
 ---
@@ -1358,10 +1355,12 @@ About 3.3% of the metres along the roll contain exactly 2 flaws.
 :::{.callout-warning}
 ## Urgent Restock Requests
 
-A logistics warehouse in Kaohsiung receives, on average, 2 urgent restock requests per hour. For any given hour, find the probability that it will receive the following *(hypothetical data)*.
+A logistics warehouse in Kaohsiung receives urgent restock requests at an average rate of 4 per hour *(hypothetical data)*. Find the probability that
 
 ```
-a. At most 3 requests    b. At least 3 requests    c. 5 or more requests
+a. no request arrives in a given hour
+b. fewer than 3 requests arrive in a given hour
+c. at least 2 requests arrive in a given 30-minute period
 ```
 :::
 
@@ -1372,16 +1371,18 @@ a. At most 3 requests    b. At least 3 requests    c. 5 or more requests
 :::{.callout-tip}
 ## Solution
 
-**Solve** — with $\lambda = 2$, "at most 3" means 0, 1, 2 or 3 requests; the other two parts are easier to obtain from the complement.
+**Solve** — for one hour $\lambda = 4$, and "fewer than 3" means 0, 1, or 2. For 30 minutes the mean is halved, $\lambda = 2$, and "at least 2" is the complement of "0 or 1".
 
 ```{r e5-29-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-dpois(0:4, 2)
-ppois(3, 2)
+dpois(0:2, 4)
+ppois(2, 4)
+dpois(0:1, 2)
 1 - ppois(1, 2)
-1 - ppois(4, 2)
 ```
 
-$P(X \leq 3) = 0.8571$, $P(X \geq 3) = 0.5940$ and $P(X \geq 5) = 0.0527$; the part **a** event is most likely to occur, and the part **c** event is least likely to occur.
+- **a.** $P(0) = 0.0183$
+- **b.** $P(X < 3) = 0.0183 + 0.0733 + 0.1465 = 0.2381$
+- **c.** $P(X \geq 2) = 1 - (0.1353 + 0.2707) = 0.5940$, using $\lambda = 2$
 :::
 
 ## Poisson Approximation to the Binomial
@@ -1389,7 +1390,7 @@ $P(X \leq 3) = 0.8571$, $P(X \geq 3) = 0.5940$ and $P(X \geq 5) = 0.0527$; the p
 :::{.callout-important}
 ## When the Poisson Approximates the Binomial
 
-The Poisson distribution can also be used to approximate the binomial distribution when the expected value $\lambda = n \cdot p$ is **less than 5**. (The same is true when $n \cdot q < 5$.)
+When $n$ is large and $p$ is small, a binomial probability can be approximated by a Poisson probability with $\lambda = n \cdot p$. The usual rule is to use it when $n \cdot p$ is **less than 5**. (If instead $q$ is small, count failures and use $\lambda = n \cdot q < 5$.)
 :::
 
 ## Example 5-30 {#example-5-30}
@@ -1421,16 +1422,16 @@ The exact binomial value ${}_{300}C_{6}(0.015)^6(0.985)^{294} \approx 0.1289$; t
 
 ## The Hypergeometric Distribution
 
-When sampling is done **without replacement**, the binomial distribution does not give exact probabilities, since the trials are not independent. Suppose a committee of 4 people is to be selected from 7 women and 5 men: the number of ways to get 3 women and 1 man is ${}_{7}C_{3} \cdot {}_{5}C_{1} = 35 \cdot 5 = 175$, and ${}_{12}C_{4} = 495$, so $P(X) = \frac{175}{495} = \frac{35}{99}$.
+When a sample is drawn **without replacement** from a small population, the trials are not independent, so the binomial distribution is not exact. Example: a shipment of 10 laptops contains 3 refurbished ones, and a buyer picks 4 at random. Exactly 1 refurbished laptop can be picked in ${}_{3}C_{1} \cdot {}_{7}C_{3} = 3 \cdot 35 = 105$ ways out of ${}_{10}C_{4} = 210$ equally likely samples, so $P(1) = \frac{105}{210} = 0.5$.
 
 :::{.callout-note}
 ## Hypergeometric Experiment
 
-A **hypergeometric experiment** is a probability experiment that satisfies the following requirements:
+An experiment is **hypergeometric** when
 
-1. There are a fixed number of trials.
-2. There are two outcomes, and they can be classified as success or failure.
-3. The sample is selected without replacement.
+1. a sample of fixed size $n$ is drawn from a finite population;
+2. each item in the population is either a success or a failure;
+3. the sample is drawn without replacement.
 :::
 
 ## Formula for the Hypergeometric Distribution
@@ -1438,17 +1439,19 @@ A **hypergeometric experiment** is a probability experiment that satisfies the f
 :::{.callout-important}
 ## Formula for the Hypergeometric Distribution
 
-Given a population with only two types of objects such that there are $a$ items of one kind and $b$ items of another kind and $a + b$ equals the total population, the probability $P(X)$ of selecting without replacement a sample of size $n$ with $X$ items of type $a$ and $n - X$ items of type $b$ is
+Suppose the population has $a$ successes and $b$ failures. If $n$ items are drawn without replacement, the probability of exactly $X$ successes (and $n - X$ failures) is
 
 $$P(X) = \frac{{}_{a}C_{X} \cdot {}_{b}C_{n-X}}{{}_{a+b}C_{n}}$$
+
+The numerator counts the ways to choose $X$ of the $a$ successes and $n - X$ of the $b$ failures; the denominator counts all ways to choose $n$ of the $a + b$ items.
 :::
 
 ## Example 5-31 {#example-5-31}
 
 :::{.callout-warning}
-## Internship Applicants
+## Lucky Draw on a Company Trip
 
-Twelve students apply for a summer internship at an international trading company. Seven of them have studied abroad and five have not. If the manager selects 4 applicants at random, find the probability that all 4 have studied abroad.
+On a company trip, a lucky draw picks 3 of the 14 passengers on one bus to win prizes. Nine of the passengers work in sales and five are engineers. Find the probability that all 3 winners work in sales *(hypothetical data)*.
 :::
 
 ---
@@ -1458,14 +1461,14 @@ Twelve students apply for a summer internship at an international trading compan
 :::{.callout-tip}
 ## Solution
 
-**Solve** — $a = 7$ applicants who studied abroad, $b = 5$ who did not, $n = 4$, $X = 4$, and $n - X = 0$.
+**Solve** — $a = 9$ salespeople, $b = 5$ engineers, $n = 3$, $X = 3$, and $n - X = 0$.
 
-$$P(X) = \frac{{}_{7}C_{4} \cdot {}_{5}C_{0}}{{}_{12}C_{4}} = \frac{35}{495} = \frac{7}{99} \approx 0.071$$
+$$P(X) = \frac{{}_{9}C_{3} \cdot {}_{5}C_{0}}{{}_{14}C_{3}} = \frac{84}{364} = \frac{3}{13} \approx 0.231$$
 
 ```{r e5-31-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-choose(7, 4) * choose(5, 0) / choose(12, 4)
+choose(9, 3) * choose(5, 0) / choose(14, 3)
 # dhyper(X, a, b, n)
-dhyper(4, 7, 5, 4)
+dhyper(3, 9, 5, 3)
 ```
 :::
 
@@ -1474,7 +1477,7 @@ dhyper(4, 7, 5, 4)
 :::{.callout-warning}
 ## Sensors Out of Calibration
 
-A quality engineer knows that 4 of the 12 sensors in an incoming shipment are out of calibration. If 5 sensors are selected at random for testing, find the probability that exactly 2 of them are out of calibration.
+A quality engineer knows that 4 of the 12 sensors in an incoming shipment are out of calibration. If 5 sensors are selected at random for testing, find the probability that exactly 2 of them are out of calibration *(hypothetical data)*.
 :::
 
 ---
@@ -1499,7 +1502,7 @@ dhyper(2, 4, 8, 5)
 :::{.callout-warning}
 ## Defective Power Banks
 
-A batch of 20 power banks is checked before shipment. Four of them are tested; if 1 or more of the 4 is defective, the whole batch is rejected. Find the probability that the batch will be rejected if there are actually 5 defective power banks in the batch.
+A retailer accepts a carton of 20 power banks only if 4 power banks chosen at random from it all pass a test. A carton actually contains 5 defective power banks. Find the probability that the retailer rejects it *(hypothetical data)*.
 :::
 
 ---
@@ -1509,7 +1512,7 @@ A batch of 20 power banks is checked before shipment. Four of them are tested; i
 :::{.callout-tip}
 ## Solution
 
-**Solve** — find the probability that none of the 4 tested is defective and subtract it from 1. Here $a = 5$, $b = 15$, $n = 4$, and $X = 0$.
+**Solve** — the carton is rejected when at least 1 of the 4 is defective, the complement of "none defective". Here $a = 5$, $b = 15$, $n = 4$, and $X = 0$.
 
 $$P(0) = \frac{{}_{5}C_{0} \cdot {}_{15}C_{4}}{{}_{20}C_{4}} = \frac{1365}{4845} \approx 0.282$$
 
@@ -1518,22 +1521,22 @@ dhyper(0, 5, 15, 4)
 1 - dhyper(0, 5, 15, 4)
 ```
 
-There is a 0.718, or 71.8%, probability that the batch will be rejected when 5 of the 20 power banks are defective.
+The retailer rejects such a carton with probability 0.718. In other words, a carton with 5 defectives still passes about 28% of the time.
 :::
 
 ## The Geometric Distribution
 
-The **geometric distribution** is used when an experiment that has two outcomes is repeated **until a successful outcome is obtained** — flipping a coin until a head appears, or rolling a die until a 6 appears. The geometric probability distribution tells us when the success is likely to occur.
+Sometimes a two-outcome trial is repeated **until the first success**, and we ask how many trials it takes: calling customers until one answers, or testing chips until the first defective one turns up. The number of the trial on which the first success occurs has a **geometric distribution**.
 
 :::{.callout-note}
 ## Geometric Experiment
 
-A **geometric experiment** is a probability experiment if it satisfies the following requirements:
+An experiment is **geometric** when
 
-1. Each trial has two outcomes that can be either success or failure.
-2. The outcomes are independent of each other.
-3. The probability of a success is the same for each trial.
-4. The experiment continues until a success is obtained.
+1. each trial ends in success or failure;
+2. the trials are independent;
+3. the probability of success, $p$, is the same on every trial;
+4. the trials continue until the first success.
 :::
 
 ## Formula for the Geometric Distribution
@@ -1541,7 +1544,7 @@ A **geometric experiment** is a probability experiment if it satisfies the follo
 :::{.callout-important}
 ## Formula for the Geometric Distribution
 
-If $p$ is the probability of a success on each trial and $n$ is the number of the trial at which the first success occurs, then the probability of getting the first success on the $n$th trial is
+Let $p$ be the probability of success on each trial. The first success occurs on trial $n$ when the first $n - 1$ trials are failures and trial $n$ is a success, so
 
 $$P(n) = p(1 - p)^{n-1} \qquad\text{where } n = 1, 2, 3, \ldots$$
 :::
@@ -1549,9 +1552,9 @@ $$P(n) = p(1 - p)^{n-1} \qquad\text{where } n = 1, 2, 3, \ldots$$
 ## Example 5-34 {#example-5-34}
 
 :::{.callout-warning}
-## Rolling a Die
+## Shooting Until a Miss
 
-A die is rolled repeatedly. Find the probability that the first 1 appears on the third roll.
+A basketball player makes 80% of her free throws, and the shots are independent. In practice she keeps shooting until she misses. Find the probability that her first miss comes on her fifth shot *(hypothetical data)*.
 :::
 
 ---
@@ -1561,16 +1564,16 @@ A die is rolled repeatedly. Find the probability that the first 1 appears on the
 :::{.callout-tip}
 ## Solution
 
-**Solve** — to get the first 1 on the third roll, the first two rolls must show something other than a 1:
+**Solve** — here a *miss* is the "success", so $p = 0.2$. The first miss comes on shot 5 when shots 1 to 4 are all made:
 
-$$P(\text{not }1,\ \text{not }1,\ 1) = \tfrac{5}{6} \cdot \tfrac{5}{6} \cdot \tfrac{1}{6} = \frac{25}{216} \approx 0.116$$
+$$P(\text{make, make, make, make, miss}) = (0.8)^4(0.2) \approx 0.0819$$
 
-$$P(n) = p(1-p)^{n-1} = \tfrac{1}{6}\left(1 - \tfrac{1}{6}\right)^{3-1} = \tfrac{1}{6}\left(\tfrac{5}{6}\right)^2 = \frac{25}{216}$$
+$$P(n) = p(1-p)^{n-1} = 0.2(1 - 0.2)^{5-1} = 0.2(0.8)^4 \approx 0.0819$$
 
 ```{r e5-34-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-1/6 * (1 - 1/6)^(3 - 1)
-# dgeom() uses the number of failures before the first success
-dgeom(3 - 1, 1/6)
+0.2 * (1 - 0.2)^(5 - 1)
+# dgeom() counts the failures before the first success
+dgeom(5 - 1, 0.2)
 ```
 :::
 
@@ -1603,19 +1606,13 @@ There is a 0.0625 probability that the fifth traveller contacted is the first on
 
 ## Table 5-1: Summary of Discrete Distributions
 
-```{r s5-4-1, echo=F, warning=FALSE, out.width="80%", fig.align='center'}
-summary_df <- data.frame(
-  Distribution = c("Binomial", "Multinomial", "Poisson",
-                   "Hypergeometric", "Geometric"),
-  `Used when` = c(
-    "Two outcomes, fixed number of independent trials, constant p",
-    "More than two outcomes, constant probabilities, independent, fixed n",
-    "n large and p small; occurrences over time, area or volume",
-    "Two outcomes and sampling is done without replacement",
-    "Two outcomes; the first success occurs on the nth trial"),
-  check.names = FALSE)
-knitr::kable(summary_df, align = "l")
-```
+| Distribution | Use it when |
+|------|------|
+| Binomial | Two outcomes; fixed $n$; independent trials; constant $p$ |
+| Multinomial | Like binomial, but more than two outcomes per trial |
+| Poisson | Counts in a fixed interval; or binomial with large $n$, small $p$ |
+| Hypergeometric | Two outcomes; sampling a finite population without replacement |
+| Geometric | Two outcomes; trials repeated until the first success |
 
 ## Table 5-1: Summary of Discrete Distributions (cont.)
 
@@ -1682,7 +1679,7 @@ $$P(X) = \frac{{}_{a}C_{X} \cdot {}_{b}C_{n-X}}{{}_{a+b}C_{n}} \qquad P(n) = p(1
 ## Key Takeaways
 
 :::{.callout-important}
-- A **discrete probability distribution** consists of the values a random variable can assume and the corresponding probabilities; it requires $\Sigma P(X) = 1$ and $0 \leq P(X) \leq 1$
+- A **discrete probability distribution** lists each value of a random variable with its probability; the probabilities must satisfy $0 \leq P(X) \leq 1$ and $\Sigma P(X) = 1$
 - **Mean**, **variance** and **standard deviation** of a probability distribution: $\mu = \Sigma X \cdot P(X)$, $\sigma^2 = \Sigma[X^2 \cdot P(X)] - \mu^2$, $\sigma = \sqrt{\sigma^2}$
 - The **expected value** $E(X) = \mu$ is the theoretical average; a game is *fair* when $E(X) = 0$
 - A **binomial experiment** has a fixed number of trials, two outcomes, independent trials and a constant $p$

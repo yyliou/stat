@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="劉昱佑">
-  <meta name="dcterms.date" content="2026-10-08">
+  <meta name="dcterms.date" content="2026-12-10">
   <title>統計學</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -227,7 +227,7 @@
     </div>
 </div>
 
-  <p class="date">2026-10-08</p>
+  <p class="date">2026-12-10</p>
 </section>
 <section id="本章概覽" class="slide level2">
 <h2>本章概覽</h2>
@@ -239,8 +239,8 @@
 </colgroup>
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Topics</th>
+<th>節次</th>
+<th>主題</th>
 </tr>
 </thead>
 <tbody>
@@ -260,8 +260,8 @@
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>Section</th>
-<th>Topics</th>
+<th>節次</th>
+<th>主題</th>
 </tr>
 </thead>
 <tbody>
@@ -288,14 +288,14 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>為一組有序配對繪製散布圖。</li>
-<li>計算相關係數。</li>
-<li>檢定假設 <span class="math inline">H_0: \rho = 0</span>。</li>
-<li>計算迴歸線的方程式。</li>
-<li>計算判定係數。</li>
+<li>繪製並判讀成對資料的散布圖。</li>
+<li>計算並解讀相關係數 <span class="math inline">r</span>。</li>
+<li>檢定相關是否顯著（<span class="math inline">H_0: \rho = 0</span>）。</li>
+<li>求最小平方迴歸線的方程式，並用它做預測。</li>
+<li>計算並解讀判定係數 <span class="math inline">r^2</span>。</li>
 <li>計算估計標準誤。</li>
-<li>求出預測區間。</li>
-<li>熟悉複迴歸的概念。</li>
+<li>建立 <span class="math inline">y</span> 的預測區間。</li>
+<li>看懂含兩個自變數的複迴歸輸出。</li>
 </ol>
 </div>
 </div>
@@ -303,7 +303,7 @@
 </section>
 <section id="本章要回答的四個問題" class="slide level2">
 <h2>本章要回答的四個問題</h2>
-<p>相關與迴歸分析屬於<strong>推論統計</strong>：它判斷兩個以上的數值變數之間是否存在關係，並描述這個關係。</p>
+<p>廣告費花得愈多，訂單就愈多嗎？貨物送達愈晚，評分就愈低嗎？相關與迴歸利用樣本資料，研究兩個（或更多）數值變數之間的這類問題。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -314,18 +314,18 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>兩個（以上）變數之間是否為線性相關？</li>
-<li>若是，關係的強度如何？</li>
-<li>存在哪一種類型的關係？</li>
-<li>可以由這個關係做出什麼樣的預測？</li>
+<li>變數之間是否存在線性關係？</li>
+<li>關係有多強？</li>
+<li>是正向還是負向？</li>
+<li>能以一個變數把另一個變數預測得多準？</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
 <section>
-<section id="section-10-1-scatter-plots-and-correlation" class="title-slide slide level1 center" data-background-color="#2c4a6e">
-<h1>Section 10-1: Scatter Plots and Correlation</h1>
+<section id="第10-1節散布圖與相關" class="title-slide slide level1 center" data-background-color="#2c4a6e">
+<h1>第10-1節：散布圖與相關</h1>
 
 </section>
 <section id="自變數與依變數" class="slide level2">
@@ -340,12 +340,12 @@
 <p><strong>自變數與依變數</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>自變數</strong>是迴歸中可以被控制或操弄的變數，以 <span class="math inline">x</span> 表示，也稱為<strong>解釋變數</strong>。</p>
-<p><strong>依變數</strong>是迴歸中無法被控制或操弄的變數，以 <span class="math inline">y</span> 表示，也稱為<strong>反應變數</strong>。</p>
+<p><strong>自變數（解釋變數）</strong> <span class="math inline">x</span> 是用來解釋或預測的變數，通常可以設定或控制，例如廣告預算。</p>
+<p><strong>依變數（反應變數）</strong> <span class="math inline">y</span> 是被解釋或被預測的結果，例如訂單數。</p>
 </div>
 </div>
 </div>
-<p><span class="math inline">x</span> 與 <span class="math inline">y</span> 的指定並非永遠明確。年齡可以合理地被視為影響血壓；但若研究夫與妻對同一議題的態度，研究者可以任意指定何者為自變數。</p>
+<p>角色不一定一目了然。貨物延遲合理地會影響客戶評分，所以延遲天數是 <span class="math inline">x</span>；但同一批學生的兩次考試成績，哪一個當 <span class="math inline">x</span> 都可以。</p>
 </section>
 <section id="散布圖" class="slide level2">
 <h2>散布圖</h2>
@@ -358,15 +358,15 @@
 <p><strong>散布圖</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>散布圖</strong>是由自變數 <span class="math inline">x</span> 與依變數 <span class="math inline">y</span> 所構成的有序配對 <span class="math inline">(x, y)</span> 所繪成的圖形。</p>
+<p><strong>散布圖</strong>把每一組成對的值 <span class="math inline">(x, y)</span> 畫成一個點。</p>
 </div>
 </div>
 </div>
-<p>自變數 <span class="math inline">x</span> 畫在橫軸，依變數 <span class="math inline">y</span> 畫在縱軸。兩個變數的尺度可以不同；座標軸的範圍由資料的最小值與最大值決定。</p>
+<p><span class="math inline">x</span> 畫在橫軸、<span class="math inline">y</span> 畫在縱軸。兩軸各有自己的尺度，範圍只要涵蓋各自的資料即可。</p>
 </section>
 <section id="關係的類型" class="slide level2">
 <h2>關係的類型</h2>
-<p>研究者在散布圖中尋找各種形態（圖 10-1）。</p>
+<p>散布圖通常呈現下列四種形態之一。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -377,10 +377,10 @@
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>正線性關係</strong>：<span class="math inline">x</span> 增加時 <span class="math inline">y</span> 也增加；各點大致排成一條由左下往右上的直線。</li>
-<li><strong>負線性關係</strong>：<span class="math inline">x</span> 增加時 <span class="math inline">y</span> 減少；各點大致排成一條由左上往右下的直線。</li>
-<li><strong>曲線（非線性）關係</strong>：各點沿著一條曲線分布。</li>
-<li><strong>無關係</strong>：各點看不出任何直線或曲線的形態。</li>
+<li><strong>正線性</strong>：各點大致沿一條直線由左往右上升，<span class="math inline">x</span> 愈大、<span class="math inline">y</span> 愈大。</li>
+<li><strong>負線性</strong>：各點大致沿一條直線由左往右下降，<span class="math inline">x</span> 愈大、<span class="math inline">y</span> 愈小。</li>
+<li><strong>曲線（非線性）</strong>：各點沿著一條曲線彎曲。</li>
+<li><strong>無關係</strong>：各點看不出直線，也看不出曲線。</li>
 </ul>
 </div>
 </div>
@@ -397,15 +397,15 @@
 <p><strong>繪製散布圖</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1</strong> 畫出並標示 <span class="math inline">x</span> 軸與 <span class="math inline">y</span> 軸。</p>
-<p><strong>步驟 2</strong> 將每一個點標在圖上。</p>
-<p><strong>步驟 3</strong> 判斷兩個變數之間存在哪一種關係（若有的話）。</p>
+<p><strong>步驟 1</strong> 畫出兩軸，並標上變數名稱。</p>
+<p><strong>步驟 2</strong> 每一組 <span class="math inline">(x, y)</span> 標一個點。</p>
+<p><strong>步驟 3</strong> 描述形態：正向、負向、曲線，或沒有關係。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-1" class="slide level2">
-<h2>Example 10-1</h2>
+<h2>範例 10-1</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -415,17 +415,17 @@
 <p><strong>廣告費與訂單數</strong></p>
 </div>
 <div class="callout-content">
-<p>某跨境電商團隊記錄旗下六條產品線上個月的線上廣告費（千元新台幣）與收到的訂單數。請為這組資料繪製散布圖。</p>
-<pre><code>Ad spend, x     20     30     40     50     60     70
-Orders, y      200    180    235    265    270    350</code></pre>
+<p>某跨境電商團隊記錄旗下六條產品線上個月的線上廣告費（千元新臺幣）與收到的訂單數。請為這組資料繪製散布圖。</p>
+<pre><code>廣告費 x（千元）     20     30     40     50     60     70
+訂單數 y            200    180    235    265    270    350</code></pre>
 <p><em>（模擬資料）</em></p>
-<p>回到 <a href="#/example-10-4">Example 10-4</a></p>
+<p>回到 <a href="#/example-10-4">範例 10-4</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-1-1" class="slide level2">
-<h2>Example 10-1</h2>
+<section id="範例-10-1" class="slide level2">
+<h2>範例 10-1</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -435,7 +435,7 @@ Orders, y      200    180    235    265    270    350</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1 — 畫出並標示座標軸；步驟 2 — 標出每一個點（圖 10-2）</strong></p>
+<p><strong>步驟 1 — 畫出並標示座標軸；步驟 2 — 標出每一個點</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>ad_spend <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">60</span>, <span class="dv">70</span>)</span>
 <span id="cb2-2"><a href=""></a>orders   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">180</span>, <span class="dv">235</span>, <span class="dv">265</span>, <span class="dv">270</span>, <span class="dv">350</span>)</span>
@@ -458,7 +458,7 @@ Orders, y      200    180    235    265    270    350</code></pre>
 </div>
 </section>
 <section id="example-10-2" class="slide level2">
-<h2>Example 10-2</h2>
+<h2>範例 10-2</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -469,17 +469,17 @@ Orders, y      200    180    235    265    270    350</code></pre>
 </div>
 <div class="callout-content">
 <p>台中某貨運承攬業者檢視七筆晚於承諾日期才送達的出口訂單，記錄每筆貨物延遲的天數，以及客戶事後給的滿意度評分（滿分 100）。請為這組資料繪製散布圖。</p>
-<pre><code>Order                     A      B      C      D      E      F      G
-Days late, x              1      2      3      4      5      6      7
-Customer rating, y       94     84     86     80     78     68     70</code></pre>
+<pre><code>訂單              A      B      C      D      E      F      G
+延遲天數 x        1      2      3      4      5      6      7
+客戶評分 y       94     84     86     80     78     68     70</code></pre>
 <p><em>（模擬資料）</em></p>
-<p>回到 <a href="#/example-10-5">Example 10-5</a></p>
+<p>回到 <a href="#/example-10-5">範例 10-5</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-2-1" class="slide level2">
-<h2>Example 10-2</h2>
+<section id="範例-10-2" class="slide level2">
+<h2>範例 10-2</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -489,7 +489,7 @@ Customer rating, y       94     84     86     80     78     68     70</code></pr
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1 — 畫出並標示座標軸；步驟 2 — 標出每一個點（圖 10-3）</strong></p>
+<p><strong>步驟 1 — 畫出並標示座標軸；步驟 2 — 標出每一個點</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>days_late <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>)</span>
 <span id="cb4-2"><a href=""></a>rating    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">94</span>, <span class="dv">84</span>, <span class="dv">86</span>, <span class="dv">80</span>, <span class="dv">78</span>, <span class="dv">68</span>, <span class="dv">70</span>)</span>
@@ -512,7 +512,7 @@ Customer rating, y       94     84     86     80     78     68     70</code></pr
 </div>
 </section>
 <section id="example-10-3" class="slide level2">
-<h2>Example 10-3</h2>
+<h2>範例 10-3</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -523,17 +523,17 @@ Customer rating, y       94     84     86     80     78     68     70</code></pr
 </div>
 <div class="callout-content">
 <p>某公會想了解小型貿易公司成立的年數與去年訂單成長的快慢之間是否存在關係，隨機選取高雄七家會員公司。請為這組資料繪製散布圖。</p>
-<pre><code>Company                      A      B      C      D      E      F      G
-Years in operation, x        2      4      6      8     10     12     14
-Order growth, y (%)          9     12      7      8     10      9     11</code></pre>
+<pre><code>公司                   A      B      C      D      E      F      G
+成立年數 x             2      4      6      8     10     12     14
+訂單成長率 y（%）      9     12      7      8     10      9     11</code></pre>
 <p><em>（模擬資料）</em></p>
-<p>回到 <a href="#/example-10-6">Example 10-6</a></p>
+<p>回到 <a href="#/example-10-6">範例 10-6</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-3-1" class="slide level2">
-<h2>Example 10-3</h2>
+<section id="範例-10-3" class="slide level2">
+<h2>範例 10-3</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -543,7 +543,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1 — 畫出並標示座標軸；步驟 2 — 標出每一個點（圖 10-4）</strong></p>
+<p><strong>步驟 1 — 畫出並標示座標軸；步驟 2 — 標出每一個點</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a>years_operating <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>)</span>
 <span id="cb6-2"><a href=""></a>growth_rate     <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">11</span>)</span>
@@ -568,7 +568,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </section>
 <section id="相關" class="slide level2">
 <h2>相關</h2>
-<p>統計學家以<strong>相關係數</strong>衡量兩個變數之間線性關係的強度。相關係數有好幾種。</p>
+<p>散布圖呈現形態；<strong>相關係數</strong>則把它量化成一個數字。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -578,12 +578,12 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>母體與樣本相關係數</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>母體相關係數</strong>以希臘字母 <span class="math inline">\rho</span> 表示，是使用母體中所有可能的資料配對 <span class="math inline">(x, y)</span> 計算出來的相關。</p>
-<p>由樣本資料計算出來的<strong>線性相關係數</strong>衡量兩個量化變數之間線性關係的強度與方向，樣本相關係數的符號為 <span class="math inline">r</span>。</p>
+<p><strong>樣本相關係數</strong> <span class="math inline">r</span> 衡量樣本中兩個量化變數之間線性關係的方向與強度。</p>
+<p><strong>母體相關係數</strong> <span class="math inline">\rho</span>（希臘字母 rho）是以母體中每一組配對算出的同一個量數；<span class="math inline">r</span> 用來估計與檢定 <span class="math inline">\rho</span>。</p>
 </div>
 </div>
 </div>
-<p>本節所談的相關係數稱為<strong>皮爾森積差相關係數（PPMC）</strong>，以統計學家 Karl Pearson 命名。</p>
+<p>這裡使用的是<strong>皮爾森積差相關係數（PPMC）</strong>，以統計學家 Karl Pearson 命名。</p>
 </section>
 <section id="r-的數值範圍" class="slide level2">
 <h2><span class="math inline">r</span> 的數值範圍</h2>
@@ -593,7 +593,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>解讀 <span class="math inline">r</span> 的數值（圖 10-5）</strong></p>
+<p><strong>解讀 <span class="math inline">r</span> 的數值</strong></p>
 </div>
 <div class="callout-content">
 <p>線性相關係數的範圍是 <span class="math inline">-1</span> 到 <span class="math inline">+1</span>。</p>
@@ -619,11 +619,11 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>相關係數是<strong>無單位</strong>的測度。</li>
-<li><span class="math inline">r</span> 的值恆介於 <span class="math inline">-1</span> 與 <span class="math inline">+1</span> 之間，即 <span class="math inline">-1 \leq r \leq 1</span>。</li>
-<li>若 <span class="math inline">x</span> 與 <span class="math inline">y</span> 的值<strong>互換</strong>，<span class="math inline">r</span> 的值不變。</li>
-<li>若 <span class="math inline">x</span> 與（或）<span class="math inline">y</span> 換成<strong>不同的尺度</strong>，<span class="math inline">r</span> 的值不變。</li>
-<li><span class="math inline">r</span> 對<strong>離群值敏感</strong>；資料中若有離群值，<span class="math inline">r</span> 可能劇烈改變。</li>
+<li><span class="math inline">r</span> <strong>沒有單位</strong>。</li>
+<li><span class="math inline">r</span> 恆介於 <span class="math inline">-1</span> 與 <span class="math inline">+1</span> 之間：<span class="math inline">-1 \leq r \leq 1</span>。</li>
+<li><span class="math inline">x</span> 與 <span class="math inline">y</span> <strong>對調</strong>，<span class="math inline">r</span> 不變。</li>
+<li><strong>換單位</strong>（元換成千元、公里換成英里）時，<span class="math inline">r</span> 不變。</li>
+<li><span class="math inline">r</span> 對<strong>離群值敏感</strong>：一個不尋常的點就可能讓 <span class="math inline">r</span> 大幅改變。</li>
 </ol>
 </div>
 </div>
@@ -641,14 +641,14 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>樣本為<strong>隨機樣本</strong>。</li>
-<li>資料配對<strong>近似落在一條直線上</strong>，且測量尺度為<strong>區間或比率</strong>尺度。</li>
-<li>變數具有<strong>雙變量常態分配</strong>：給定任一特定的 <span class="math inline">x</span> 值，<span class="math inline">y</span> 值呈常態分配；給定任一特定的 <span class="math inline">y</span> 值，<span class="math inline">x</span> 值呈常態分配。</li>
+<li>配對資料為<strong>隨機樣本</strong>。</li>
+<li>兩個變數都以<strong>區間或比率</strong>尺度衡量，且各點<strong>大致沿一條直線</strong>分布。</li>
+<li>配對資料服從<strong>雙變量常態分配</strong>：固定任一 <span class="math inline">x</span>，<span class="math inline">y</span> 值呈常態；固定任一 <span class="math inline">y</span>，<span class="math inline">x</span> 值呈常態。</li>
 </ol>
 </div>
 </div>
 </div>
-<p>本書的習題均假設這些條件成立；在其他情境下使用統計方法時，必須先檢查這些條件是否滿足。</p>
+<p>範例都假設這些條件成立；分析真實資料時，要先檢查。</p>
 </section>
 <section id="線性相關係數的公式" class="slide level2">
 <h2>線性相關係數的公式</h2>
@@ -679,15 +679,15 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>求線性相關係數的值</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1</strong> 製作一個含有 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">x^2</span>、<span class="math inline">y^2</span> 欄位的表。</p>
-<p><strong>步驟 2</strong> 將 <span class="math inline">x</span> 與 <span class="math inline">y</span> 的值填入前兩欄。將每個 <span class="math inline">x</span> 值乘以對應的 <span class="math inline">y</span> 值並填入 <span class="math inline">xy</span> 欄。將每個 <span class="math inline">x</span> 值與 <span class="math inline">y</span> 值平方後填入 <span class="math inline">x^2</span> 與 <span class="math inline">y^2</span> 欄。求每一欄的總和。</p>
-<p><strong>步驟 3</strong> 代入公式求出 <span class="math inline">r</span> 的值。</p>
+<p><strong>步驟 1</strong> 列一張含 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">x^2</span>、<span class="math inline">y^2</span> 五欄的表。</p>
+<p><strong>步驟 2</strong> 逐列填好，並把每一欄加總。</p>
+<p><strong>步驟 3</strong> 把五個總和與 <span class="math inline">n</span> 代入 <span class="math inline">r</span> 的公式。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-4" class="slide level2">
-<h2>Example 10-4</h2>
+<h2>範例 10-4</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -697,14 +697,14 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>廣告費與訂單數</strong></p>
 </div>
 <div class="callout-content">
-<p>請計算 <a href="#/example-10-1">Example 10-1</a> 資料的線性相關係數。</p>
-<p>回到 <a href="#/example-10-9">Example 10-9</a></p>
+<p>請計算 <a href="#/example-10-1">範例 10-1</a> 資料的線性相關係數。</p>
+<p>回到 <a href="#/example-10-9">範例 10-9</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-4-1" class="slide level2">
-<h2>Example 10-4</h2>
+<section id="範例-10-4" class="slide level2">
+<h2>範例 10-4</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -725,8 +725,8 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ad spend, <span class="math inline">x</span></th>
-<th>Orders, <span class="math inline">y</span></th>
+<th>廣告費 <span class="math inline">x</span></th>
+<th>訂單數 <span class="math inline">y</span></th>
 <th><span class="math inline">xy</span></th>
 <th><span class="math inline">x^2</span></th>
 <th><span class="math inline">y^2</span></th>
@@ -788,8 +788,8 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 </div>
 </section>
-<section id="example-10-4-2" class="slide level2">
-<h2>Example 10-4</h2>
+<section id="範例-10-4-1" class="slide level2">
+<h2>範例 10-4</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -801,13 +801,13 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <div class="callout-content">
 <p><strong>步驟 3 — 代入公式求 <span class="math inline">r</span></strong></p>
 <p><span class="math display">r = \frac{6(72{,}750) - (270)(1500)}{\sqrt{[6(13{,}900) - 270^2][6(393{,}250) - 1500^2]}} = \frac{31{,}500}{33{,}907.96} = 0.929</span></p>
-<p><span class="math inline">r</span> 的值顯示廣告費與訂單數之間存在<strong>強的正線性關係</strong>：產品線投入的廣告費愈多，接到的訂單愈多。</p>
+<p><span class="math inline">r</span> 的值顯示<strong>強的正線性關係</strong>：廣告預算較高的產品線，訂單往往也較多。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-4-3" class="slide level2">
-<h2>Example 10-4</h2>
+<section id="範例-10-4-2" class="slide level2">
+<h2>範例 10-4</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -833,7 +833,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 </section>
 <section id="example-10-5" class="slide level2">
-<h2>Example 10-5</h2>
+<h2>範例 10-5</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -843,14 +843,14 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>延遲天數與客戶評分</strong></p>
 </div>
 <div class="callout-content">
-<p>請計算 <a href="#/example-10-2">Example 10-2</a> 中七筆延遲出口訂單資料的線性相關係數。</p>
-<p>回到 <a href="#/example-10-10">Example 10-10</a></p>
+<p>請計算 <a href="#/example-10-2">範例 10-2</a> 中七筆延遲出口訂單資料的線性相關係數。</p>
+<p>回到 <a href="#/example-10-10">範例 10-10</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-5-1" class="slide level2">
-<h2>Example 10-5</h2>
+<section id="範例-10-5" class="slide level2">
+<h2>範例 10-5</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -872,9 +872,9 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </colgroup>
 <thead>
 <tr class="header">
-<th>Order</th>
-<th>Days late, <span class="math inline">x</span></th>
-<th>Rating, <span class="math inline">y</span></th>
+<th>訂單</th>
+<th>延遲天數 <span class="math inline">x</span></th>
+<th>評分 <span class="math inline">y</span></th>
 <th><span class="math inline">xy</span></th>
 <th><span class="math inline">x^2</span></th>
 <th><span class="math inline">y^2</span></th>
@@ -951,8 +951,8 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 </div>
 </section>
-<section id="example-10-5-2" class="slide level2">
-<h2>Example 10-5</h2>
+<section id="範例-10-5-1" class="slide level2">
+<h2>範例 10-5</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -970,13 +970,13 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <pre><code>[1] -0.9503819</code></pre>
 </div>
 </div>
-<p><span class="math inline">r</span> 的值顯示<strong>強的負線性關係</strong>：貨物送達愈晚，客戶給的評分愈低。</p>
+<p><span class="math inline">r</span> 的值顯示<strong>強的負線性關係</strong>：送達較晚的貨物，評分往往較低。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-6" class="slide level2">
-<h2>Example 10-6</h2>
+<h2>範例 10-6</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -986,14 +986,14 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>成立年數與訂單成長率</strong></p>
 </div>
 <div class="callout-content">
-<p>請計算 <a href="#/example-10-3">Example 10-3</a> 中七家貿易公司成立年數與訂單成長率資料的相關係數。</p>
-<p>回到 <a href="#/example-10-8">Example 10-8</a></p>
+<p>請計算 <a href="#/example-10-3">範例 10-3</a> 中七家貿易公司成立年數與訂單成長率資料的相關係數。</p>
+<p>回到 <a href="#/example-10-8">範例 10-8</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-6-1" class="slide level2">
-<h2>Example 10-6</h2>
+<section id="範例-10-6" class="slide level2">
+<h2>範例 10-6</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1015,9 +1015,9 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </colgroup>
 <thead>
 <tr class="header">
-<th>Company</th>
-<th>Years, <span class="math inline">x</span></th>
-<th>Growth, <span class="math inline">y</span></th>
+<th>公司</th>
+<th>成立年數 <span class="math inline">x</span></th>
+<th>成長率 <span class="math inline">y</span></th>
 <th><span class="math inline">xy</span></th>
 <th><span class="math inline">x^2</span></th>
 <th><span class="math inline">y^2</span></th>
@@ -1094,8 +1094,8 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 </div>
 </section>
-<section id="example-10-6-2" class="slide level2">
-<h2>Example 10-6</h2>
+<section id="範例-10-6-1" class="slide level2">
+<h2>範例 10-6</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1120,7 +1120,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </section>
 <section id="相關係數的顯著性" class="slide level2">
 <h2>相關係數的顯著性</h2>
-<p>由於 <span class="math inline">r</span> 是由樣本資料算出來的，當 <span class="math inline">r</span> 不等於零時有兩種可能：<span class="math inline">r</span> 高到足以認定存在<strong>顯著的</strong>線性關係，或者 <span class="math inline">r</span> 的值只是<strong>出於機遇</strong>。</p>
+<p>即使 <span class="math inline">\rho = 0</span>，樣本的 <span class="math inline">r</span> 也很少剛好等於 0。檢定要判斷：樣本 <span class="math inline">r</span> 離 0 夠遠，代表真的存在（<strong>顯著的</strong>）線性關係；還是小到可能只是<strong>機遇</strong>造成。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1151,10 +1151,10 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>資料為<strong>量化資料</strong>，且取自<strong>簡單隨機樣本</strong>。</li>
-<li>散布圖顯示資料<strong>近似線性相關</strong>。</li>
-<li>資料中<strong>沒有離群值</strong>。</li>
-<li>變數 <span class="math inline">x</span> 與 <span class="math inline">y</span> 必須來自<strong>常態分配的母體</strong>。</li>
+<li>配對資料為<strong>量化資料</strong>，取自<strong>簡單隨機樣本</strong>。</li>
+<li>散布圖看起來<strong>大致呈線性</strong>。</li>
+<li><strong>沒有離群值</strong>。</li>
+<li><span class="math inline">x</span> 與 <span class="math inline">y</span> 都來自<strong>常態母體</strong>。</li>
 </ol>
 </div>
 </div>
@@ -1172,12 +1172,12 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho \neq 0</span></p>
-<p><span class="math inline">H_0</span> 表示母體中 <span class="math inline">x</span> 與 <span class="math inline">y</span> 之間<strong>沒有相關</strong>；<span class="math inline">H_1</span> 表示母體中兩變數之間存在<strong>顯著的相關</strong>。</p>
-<p>此處不需要指出「主張」為何，因為問題永遠是兩變數之間是否存在顯著的線性關係。</p>
+<p><span class="math inline">H_0</span>：母體中 <span class="math inline">x</span> 與 <span class="math inline">y</span> <strong>沒有線性相關</strong>。<span class="math inline">H_1</span>：母體中<strong>存在</strong>線性相關。</p>
+<p>這裡不必標出主張：問題永遠是線性關係是否顯著。</p>
 </div>
 </div>
 </div>
-<p>當 <span class="math inline">H_0</span> 被拒絕時，表示 <span class="math inline">r</span> 與 <span class="math inline">0</span> 有顯著差異；當 <span class="math inline">H_0</span> 未被拒絕時，<span class="math inline">r</span> 很可能只是出於機遇。</p>
+<p>拒絕 <span class="math inline">H_0</span> 表示 <span class="math inline">r</span> 與 0 有顯著差異；不拒絕 <span class="math inline">H_0</span> 則表示觀察到的 <span class="math inline">r</span> 很可能只是機遇造成。</p>
 </section>
 <section id="相關係數的-t-檢定" class="slide level2">
 <h2>相關係數的 <span class="math inline">t</span> 檢定</h2>
@@ -1191,14 +1191,14 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <p><span class="math display">t = r \sqrt{\frac{n-2}{1-r^2}}</span></p>
-<p>自由度為 <span class="math inline">n - 2</span>，其中 <span class="math inline">n</span> 為有序配對 <span class="math inline">(x, y)</span> 的個數。</p>
+<p><span class="math inline">\text{d.f.} = n - 2</span>，其中 <span class="math inline">n</span> 為配對 <span class="math inline">(x, y)</span> 的個數。</p>
 </div>
 </div>
 </div>
-<p>使用<strong>雙尾</strong>臨界值，可於<strong>附表 A-5</strong> 查得。變數 <span class="math inline">x</span> 與 <span class="math inline">y</span> 都必須來自常態分配的母體。</p>
+<p>將 <span class="math inline">t</span> 與<strong>表 A-5</strong> 的<strong>雙尾</strong>臨界值比較。</p>
 </section>
 <section id="example-10-7" class="slide level2">
-<h2>Example 10-7</h2>
+<h2>範例 10-7</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1208,13 +1208,13 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>檢定 <span class="math inline">r</span> 的顯著性</strong></p>
 </div>
 <div class="callout-content">
-<p>請檢定 <a href="#/example-10-4">Example 10-4</a> 所求相關係數的顯著性。取 <span class="math inline">\alpha = 0.05</span>、<span class="math inline">r = 0.929</span>。</p>
+<p>請檢定 <a href="#/example-10-4">範例 10-4</a> 所求相關係數的顯著性。取 <span class="math inline">\alpha = 0.05</span>、<span class="math inline">r = 0.929</span>。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-7-1" class="slide level2">
-<h2>Example 10-7</h2>
+<section id="範例-10-7" class="slide level2">
+<h2>範例 10-7</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1225,17 +1225,17 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <p><strong>步驟 1</strong> 設定假設：<span class="math inline">H_0: \rho = 0</span>、<span class="math inline">H_1: \rho \neq 0</span>。</p>
-<p><strong>步驟 2</strong> 求臨界值。因為 <span class="math inline">\alpha = 0.05</span>、自由度為 <span class="math inline">6 - 2 = 4</span>，由附表 A-5 查得臨界值為 <span class="math inline">\pm 2.776</span>（圖 10-7）。</p>
+<p><strong>步驟 2</strong> 求臨界值。因為 <span class="math inline">\alpha = 0.05</span>、自由度為 <span class="math inline">6 - 2 = 4</span>，由表 A-5 查得臨界值為 <span class="math inline">\pm 2.776</span>。</p>
 <p><strong>步驟 3</strong> 計算檢定統計量。</p>
 <p><span class="math display">t = r \sqrt{\frac{n-2}{1-r^2}} = 0.929\sqrt{\frac{6-2}{1-(0.929)^2}} = 5.02</span></p>
-<p><strong>步驟 4</strong> 做出決策：檢定統計量落在拒絕區，<strong>拒絕虛無假設</strong>（圖 10-8）。</p>
+<p><strong>步驟 4</strong> 做出決策：檢定統計量落在拒絕區，<strong>拒絕虛無假設</strong>。</p>
 <p><strong>步驟 5</strong> 總結結果：廣告費與訂單數之間存在<strong>顯著的關係</strong>。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-7-2" class="slide level2">
-<h2>Example 10-7</h2>
+<section id="範例-10-7-1" class="slide level2">
+<h2>範例 10-7</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1266,7 +1266,7 @@ sample estimates:
 <pre><code>[1] 2.776445</code></pre>
 </div>
 </div>
-<p><code>cor.test()</code> 得到 <span class="math inline">t = 5.02</span>、P 值 <span class="math inline">0.0074</span>，附表 A-5 的雙尾臨界值為 <span class="math inline">\pm 2.776</span>。</p>
+<p><code>cor.test()</code> 得到 <span class="math inline">t = 5.02</span>、P 值 <span class="math inline">0.0074</span>，表 A-5 的雙尾臨界值為 <span class="math inline">\pm 2.776</span>。</p>
 </div>
 </div>
 </div>
@@ -1284,16 +1284,16 @@ sample estimates:
 <div class="callout-content">
 <p><strong>步驟 1</strong> 設定假設。</p>
 <p><strong>步驟 2</strong> 求檢定統計量（此處為 <span class="math inline">t</span> 檢定）。</p>
-<p><strong>步驟 3</strong> 求 P 值（此處使用附表 A-5）。</p>
+<p><strong>步驟 3</strong> 求 P 值（此處使用表 A-5）。</p>
 <p><strong>步驟 4</strong> 做出決策。</p>
 <p><strong>步驟 5</strong> 總結結果。</p>
 </div>
 </div>
 </div>
-<p>以 <a href="#/example-10-7">Example 10-7</a> 的檢定為例，<span class="math inline">t = 5.02</span>、<span class="math inline">\text{d.f.} = 4</span>。在附表 A-5 的 <em>Two tails</em> 列中，<span class="math inline">\text{d.f.} = 4</span> 於 <span class="math inline">\alpha = 0.01</span> 的值為 <span class="math inline">4.604</span>，而 <span class="math inline">5.02 &gt; 4.604</span>，故 P 值小於 <span class="math inline">0.01</span>；<code>cor.test()</code> 得到 <span class="math inline">0.0074</span>。由於 P 值 <span class="math inline">&lt; 0.05</span>，拒絕 <span class="math inline">H_0</span>。</p>
+<p>以 <a href="#/example-10-7">範例 10-7</a> 的檢定為例，<span class="math inline">t = 5.02</span>、<span class="math inline">\text{d.f.} = 4</span>。在表 A-5 的 <em>Two tails</em> 列中，<span class="math inline">\text{d.f.} = 4</span> 於 <span class="math inline">\alpha = 0.01</span> 的值為 <span class="math inline">4.604</span>，而 <span class="math inline">5.02 &gt; 4.604</span>，故 P 值小於 <span class="math inline">0.01</span>；<code>cor.test()</code> 得到 <span class="math inline">0.0074</span>。由於 P 值 <span class="math inline">&lt; 0.05</span>，拒絕 <span class="math inline">H_0</span>。</p>
 </section>
-<section id="使用附表-a-8" class="slide level2">
-<h2>使用附表 A-8</h2>
+<section id="使用表-a-8" class="slide level2">
+<h2>使用表 A-8</h2>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1303,30 +1303,30 @@ sample estimates:
 <p><strong>PPMC 的臨界值</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>附表 A-8</strong> 直接給出在特定 <span class="math inline">\alpha</span> 水準與特定自由度之下顯著的相關係數值。當 <span class="math inline">\text{d.f.} = 7</span> 且 <span class="math inline">\alpha = 0.05</span> 時，表中的值為 <span class="math inline">0.666</span>：任何大於 <span class="math inline">+0.666</span> 或小於 <span class="math inline">-0.666</span> 的 <span class="math inline">r</span> 都是顯著的，<span class="math inline">H_0</span> 被拒絕（圖 10-9）。</p>
-<p>使用附表 A-8 時，<strong>不需要計算 <span class="math inline">t</span> 檢定統計量</strong>。附表 A-8 僅適用於<strong>雙尾檢定</strong>。</p>
+<p><strong>表 A-8</strong> 針對每個自由度與 <span class="math inline">\alpha</span>，列出達到顯著所需的最小 <span class="math inline">|r|</span>。當 <span class="math inline">\text{d.f.} = 10</span>、<span class="math inline">\alpha = 0.05</span> 時表值為 <span class="math inline">0.576</span>，因此 <span class="math inline">r &gt; 0.576</span> 或 <span class="math inline">r &lt; -0.576</span> 時拒絕 <span class="math inline">H_0</span>。</p>
+<p>表 A-8 取代了 <span class="math inline">t</span> 統計量：<strong>直接拿 <span class="math inline">r</span> 與表值比較</strong>。它適用於<strong>雙尾</strong>檢定。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-8" class="slide level2">
-<h2>Example 10-8</h2>
+<h2>範例 10-8</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>使用附表 A-8</strong></p>
+<p><strong>使用表 A-8</strong></p>
 </div>
 <div class="callout-content">
-<p>請使用附表 A-8，在 <span class="math inline">\alpha = 0.05</span> 下檢定 <a href="#/example-10-6">Example 10-6</a> 所得相關係數 <span class="math inline">r = 0.135</span> 的顯著性。</p>
+<p>請使用表 A-8，在 <span class="math inline">\alpha = 0.05</span> 下檢定 <a href="#/example-10-6">範例 10-6</a> 所得相關係數 <span class="math inline">r = 0.135</span> 的顯著性。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-8-1" class="slide level2">
-<h2>Example 10-8</h2>
+<section id="範例-10-8" class="slide level2">
+<h2>範例 10-8</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1337,14 +1337,14 @@ sample estimates:
 </div>
 <div class="callout-content">
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho \neq 0</span></p>
-<p>由附表 A-8 查得 <span class="math inline">\alpha = 0.05</span>、自由度 <span class="math inline">5</span> 的臨界值為 <span class="math inline">\pm 0.754</span>。因為 <span class="math inline">0.135 &lt; 0.754</span>，決策為<strong>不拒絕虛無假設</strong>（圖 10-10）。</p>
+<p>由表 A-8 查得 <span class="math inline">\alpha = 0.05</span>、自由度 <span class="math inline">5</span> 的臨界值為 <span class="math inline">\pm 0.754</span>。因為 <span class="math inline">0.135 &lt; 0.754</span>，決策為<strong>不拒絕虛無假設</strong>。</p>
 <p>因此<strong>沒有足夠證據</strong>說公司成立年數與訂單成長率之間存在顯著關係。<em>（註：P 值為 <span class="math inline">0.7734</span>。）</em></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-8-2" class="slide level2">
-<h2>Example 10-8</h2>
+<section id="範例-10-8-1" class="slide level2">
+<h2>範例 10-8</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1390,7 +1390,7 @@ sample estimates:
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho &gt; 0</span></p>
 <p>若假設存在<strong>負</strong>線性關係，</p>
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho &lt; 0</span></p>
-<p>此時 <span class="math inline">t</span> 檢定與 P 值檢定皆為單尾，附表 A-8 也有單尾版本。本書的範例與習題都使用雙尾檢定。</p>
+<p>此時 <span class="math inline">t</span> 檢定改用單尾，表 A-8 也有單尾版本。本講義的範例都是雙尾檢定。</p>
 </div>
 </div>
 </div>
@@ -1406,13 +1406,13 @@ sample estimates:
 <p><strong>變數之間可能的關係</strong></p>
 </div>
 <div class="callout-content">
-<p>當在特定 <span class="math inline">\alpha</span> 之下拒絕 <span class="math inline">H_0</span> 時，以下<strong>五種</strong>可能都存在。</p>
+<p>顯著的相關可能來自<strong>五種</strong>情況。</p>
 <ol type="1">
-<li>存在<strong>直接的因果關係</strong>：<span class="math inline">x</span> 造成 <span class="math inline">y</span>（水使植物生長、熱使冰融化）。</li>
-<li>存在<strong>反向的因果關係</strong>：<span class="math inline">y</span> 造成 <span class="math inline">x</span>（也許是極度緊張的人渴望咖啡，而非咖啡造成緊張）。</li>
-<li>這個關係可能是由<strong>第三個變數</strong>所造成（溺水死亡人數與汽水銷售量都與高溫及濕度有關）。</li>
-<li>可能存在<strong>多個變數之間錯綜複雜的交互關係</strong>（高中成績與大學成績還牽涉智商、讀書時數、父母影響、動機、年齡與授課教師）。</li>
-<li>這個關係可能只是<strong>巧合</strong>（運動人口增加與犯罪人數增加）。</li>
+<li><strong>直接因果</strong>：<span class="math inline">x</span> 造成 <span class="math inline">y</span>（冷氣開得愈久，電費愈高）。</li>
+<li><strong>反向因果</strong>：<span class="math inline">y</span> 造成 <span class="math inline">x</span>（生意好的門市會多請人手；是業績在先，不是人手在先）。</li>
+<li><strong>第三個變數</strong>同時影響兩者（冰淇淋銷售量與曬傷人數都在炎熱天氣時增加）。</li>
+<li><strong>多個變數錯綜交織</strong>，沒有單一原因（家戶所得與用電量透過房屋大小、家庭人數與電器設備相互牽連，而這些因素彼此也互相影響）。</li>
+<li><strong>巧合</strong>（十年來手搖飲店家數與電動機車登記數都在成長）。</li>
 </ol>
 </div>
 </div>
@@ -1429,37 +1429,36 @@ sample estimates:
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>研究者未知或未納入研究的第三個變數稱為<strong>潛在變數（lurking variable）</strong>。研究者應設法辨認這類變數並控制其影響。</p>
-<p>即使兩個變數的相關很高，<strong>也不必然代表因果關係</strong>。</p>
-<p>當其中一個或兩個變數的資料是<strong>平均數</strong>而非個別資料時要特別小心。使用平均數並非錯誤，但結果不能推論到個體，因為平均會抹平個別資料之間的變異，可能產生<strong>比實際更高的相關</strong>。</p>
+<p>研究沒有測量、卻同時影響 <span class="math inline">x</span> 與 <span class="math inline">y</span> 的第三個變數，稱為<strong>潛在變數（lurking variable）</strong>。應設法找出這類變數，並盡可能加以控制。</p>
+<p>光憑高相關，<strong>無法確立因果關係</strong>。</p>
+<p>使用<strong>平均數</strong>資料時要小心：例如各縣市平均所得與平均消費的相關，對個人幾乎說明不了什麼。平均會消去個人之間的差異，因此以平均數算出的相關，通常<strong>比個人層次的相關更強</strong>。</p>
 </div>
 </div>
 </div>
 </section></section>
 <section>
-<section id="section-10-2-regression" class="title-slide slide level1 center" data-background-color="#2c4a6e">
-<h1>Section 10-2: Regression</h1>
+<section id="第10-2節迴歸" class="title-slide slide level1 center" data-background-color="#2c4a6e">
+<h1>第10-2節：迴歸</h1>
 
 </section>
-<section id="最適配適線" class="slide level2">
-<h2>最適配適線</h2>
-<p>若相關係數顯著，下一步就是求<strong>迴歸線</strong>的方程式，也就是資料的<em>最適配適線</em>。</p>
+<section id="最佳配適線" class="slide level2">
+<h2>最佳配適線</h2>
+<p>相關顯著之後，下一步是找出描述這個關係的直線，也就是<strong>迴歸線</strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>最適配適、殘差與最小平方法</strong></p>
+<p><strong>最佳配適、殘差與最小平方法</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>最適配適</strong>是指各點到直線的垂直距離平方和為最小。</p>
-<p>實際值 <span class="math inline">y</span> 與預測值 <span class="math inline">y'</span> 之差（即垂直距離）稱為<strong>殘差</strong>或<em>預測誤差</em>。</p>
-<p>使殘差盡可能小的方法稱為<strong>最小平方法</strong>；因此迴歸線也稱為<strong>最小平方迴歸線</strong>。</p>
+<p>每個點的觀察值 <span class="math inline">y</span> 與直線上的值 <span class="math inline">y'</span> 之間的垂直差距，稱為<strong>殘差</strong>（預測誤差）。</p>
+<p><strong>最小平方</strong>線是使殘差平方和最小的那條直線，也就是<strong>最佳配適線</strong>，又稱<strong>最小平方迴歸線</strong>。</p>
 </div>
 </div>
 </div>
-<p>當 <span class="math inline">r</span> 不顯著時仍求迴歸線並用它做預測，是沒有意義的。</p>
+<p>若 <span class="math inline">r</span> <strong>不</strong>顯著，迴歸線就不值得拿來做預測。</p>
 </section>
 <section id="迴歸方程式的求法" class="slide level2">
 <h2>迴歸方程式的求法</h2>
@@ -1469,7 +1468,7 @@ sample estimates:
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>代數與統計的寫法（圖 10-13）</strong></p>
+<p><strong>代數與統計的寫法</strong></p>
 </div>
 <div class="callout-content">
 <p>在代數中，直線方程式寫成 <span class="math inline">y = mx + b</span>，其中 <span class="math inline">m</span> 為斜率、<span class="math inline">b</span> 為 <span class="math inline">y</span> 截距。</p>
@@ -1511,15 +1510,15 @@ sample estimates:
 <p><strong>求迴歸線方程式</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1</strong> 製作一個含有 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">x^2</span>、<span class="math inline">y^2</span> 欄位的表。</p>
-<p><strong>步驟 2</strong> 求 <span class="math inline">xy</span>、<span class="math inline">x^2</span>、<span class="math inline">y^2</span> 的值，填入對應欄位並求各欄總和。</p>
-<p><strong>步驟 3</strong> 當 <span class="math inline">r</span> 顯著時，代入公式求出迴歸方程式 <span class="math inline">y' = a + bx</span> 的 <span class="math inline">a</span> 與 <span class="math inline">b</span>。</p>
+<p><strong>步驟 1</strong> 列出與計算 <span class="math inline">r</span> 時相同的表：<span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">x^2</span>、<span class="math inline">y^2</span> 及各欄總和。</p>
+<p><strong>步驟 2</strong> 確認 <span class="math inline">r</span> 是顯著的。</p>
+<p><strong>步驟 3</strong> 把總和代入 <span class="math inline">a</span> 與 <span class="math inline">b</span> 的公式，寫出 <span class="math inline">y' = a + bx</span>。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-9" class="slide level2">
-<h2>Example 10-9</h2>
+<h2>範例 10-9</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1529,13 +1528,13 @@ sample estimates:
 <p><strong>廣告費與訂單數</strong></p>
 </div>
 <div class="callout-content">
-<p>請求出 <a href="#/example-10-4">Example 10-4</a> 資料的迴歸方程式，並將迴歸線畫在散布圖上。</p>
+<p>請求出 <a href="#/example-10-4">範例 10-4</a> 資料的迴歸方程式，並將迴歸線畫在散布圖上。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-9-1" class="slide level2">
-<h2>Example 10-9</h2>
+<section id="範例-10-9" class="slide level2">
+<h2>範例 10-9</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1554,8 +1553,8 @@ sample estimates:
 </div>
 </div>
 </section>
-<section id="example-10-9-2" class="slide level2">
-<h2>Example 10-9</h2>
+<section id="範例-10-9-1" class="slide level2">
+<h2>範例 10-9</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1585,8 +1584,8 @@ sample estimates:
 </div>
 </div>
 </section>
-<section id="example-10-9-3" class="slide level2">
-<h2>Example 10-9</h2>
+<section id="範例-10-9-2" class="slide level2">
+<h2>範例 10-9</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1596,7 +1595,7 @@ sample estimates:
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>輸出圖形（圖 10-14）</strong></p>
+<p><strong>輸出圖形</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href=""></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(ad_spend, orders), <span class="fu">aes</span>(ad_spend, orders)) <span class="sc">+</span></span>
 <span id="cb27-2"><a href=""></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
@@ -1616,7 +1615,7 @@ sample estimates:
 </div>
 </section>
 <section id="example-10-10" class="slide level2">
-<h2>Example 10-10</h2>
+<h2>範例 10-10</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1626,14 +1625,14 @@ sample estimates:
 <p><strong>延遲天數與客戶評分</strong></p>
 </div>
 <div class="callout-content">
-<p>請求出 <a href="#/example-10-5">Example 10-5</a> 資料的迴歸方程式，並將迴歸線畫在散布圖上。</p>
-<p>回到 <a href="#/example-10-11">Example 10-11</a></p>
+<p>請求出 <a href="#/example-10-5">範例 10-5</a> 資料的迴歸方程式，並將迴歸線畫在散布圖上。</p>
+<p>回到 <a href="#/example-10-11">範例 10-11</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-10-1" class="slide level2">
-<h2>Example 10-10</h2>
+<section id="範例-10-10" class="slide level2">
+<h2>範例 10-10</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1652,8 +1651,8 @@ sample estimates:
 </div>
 </div>
 </section>
-<section id="example-10-10-2" class="slide level2">
-<h2>Example 10-10</h2>
+<section id="範例-10-10-1" class="slide level2">
+<h2>範例 10-10</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1663,7 +1662,7 @@ sample estimates:
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>以 R 計算並輸出圖形（圖 10-15）</strong></p>
+<p><strong>以 R 計算並輸出圖形</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href=""></a>model_rating <span class="ot">&lt;-</span> <span class="fu">lm</span>(rating <span class="sc">~</span> days_late)</span>
 <span id="cb28-2"><a href=""></a><span class="fu">coef</span>(model_rating)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1699,8 +1698,8 @@ sample estimates:
 <p><strong>兩項性質</strong></p>
 </div>
 <div class="callout-content">
-<p>相關係數的正負號與迴歸線斜率的正負號<strong>永遠相同</strong>：<span class="math inline">r</span> 為正則 <span class="math inline">b</span> 為正，<span class="math inline">r</span> 為負則 <span class="math inline">b</span> 為負。因為兩個公式的分子完全相同，而分母恆為正。</p>
-<p>迴歸線<strong>必定通過點 <span class="math inline">(\bar{x}, \bar{y})</span></strong>，其座標為 <span class="math inline">x</span> 的平均數與 <span class="math inline">y</span> 的平均數。</p>
+<p><span class="math inline">r</span> 與 <span class="math inline">b</span> <strong>永遠同號</strong>：兩個公式的分子相同，而分母都是正的。</p>
+<p>迴歸線<strong>必定通過 <span class="math inline">(\bar{x}, \bar{y})</span></strong>，也就是由兩個樣本平均數構成的點。</p>
 </div>
 </div>
 </div>
@@ -1717,10 +1716,10 @@ sample estimates:
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>散布圖上的點與線性迴歸線配適得相當好。</li>
-<li><span class="math inline">r</span> 的值是<strong>顯著的</strong>。</li>
-<li>特定的 <span class="math inline">x</span> 值<strong>不遠超出原始資料中觀察到的 <span class="math inline">x</span> 值範圍</strong>。</li>
-<li>若 <span class="math inline">r</span> <strong>不</strong>顯著，則對特定 <span class="math inline">x</span> 值最好的預測值是原始資料中 <strong><span class="math inline">y</span> 的平均數</strong>。</li>
+<li>各點相當接近迴歸線。</li>
+<li><span class="math inline">r</span> <strong>顯著</strong>。</li>
+<li>新的 <span class="math inline">x</span> <strong>落在觀察到的 <span class="math inline">x</span> 範圍內，或離它不遠</strong>。</li>
+<li>若 <span class="math inline">r</span> <strong>不</strong>顯著，不論 <span class="math inline">x</span> 為何，都以觀察到的 <span class="math inline">y</span> 的平均數 <span class="math inline">\bar{y}</span> 做預測。</li>
 </ol>
 </div>
 </div>
@@ -1734,20 +1733,20 @@ sample estimates:
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>三項假設（圖 10-16）</strong></p>
+<p><strong>三項假設</strong></p>
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>樣本為<strong>隨機樣本</strong>。</li>
-<li>對自變數 <span class="math inline">x</span> 的任一特定值，依變數 <span class="math inline">y</span> 的值必須<strong>以迴歸線為中心呈常態分配</strong>。</li>
-<li>對自變數的每一個值，<strong>依變數的標準差都必須相同</strong>，即 <span class="math inline">\sigma_1 = \sigma_2 = \cdots = \sigma_n</span>。</li>
+<li>資料為<strong>隨機樣本</strong>。</li>
+<li>對每一個 <span class="math inline">x</span> 值，<span class="math inline">y</span> 值<strong>以迴歸線為中心呈常態分配</strong>。</li>
+<li>這個分散程度<strong>在每一個 <span class="math inline">x</span> 都相同</strong>：<span class="math inline">\sigma_1 = \sigma_2 = \cdots = \sigma_n</span>。</li>
 </ol>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-11" class="slide level2">
-<h2>Example 10-11</h2>
+<h2>範例 10-11</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1757,13 +1756,13 @@ sample estimates:
 <p><strong>延遲天數與客戶評分</strong></p>
 </div>
 <div class="callout-content">
-<p>請利用 <a href="#/example-10-10">Example 10-10</a> 的迴歸方程式，預測一筆<strong>延遲 2 天</strong>送達的訂單會得到的客戶評分。</p>
+<p>請利用 <a href="#/example-10-10">範例 10-10</a> 的迴歸方程式，預測一筆<strong>延遲 2 天</strong>送達的訂單會得到的客戶評分。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-11-1" class="slide level2">
-<h2>Example 10-11</h2>
+<section id="範例-10-11" class="slide level2">
+<h2>範例 10-11</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1782,7 +1781,7 @@ sample estimates:
 88 </code></pre>
 </div>
 </div>
-<p>因此，延遲 2 天送達的訂單，預測客戶評分約為 <strong>88</strong>。這是一個<strong>點預測</strong>：無法為它附上任何精確度或信心水準（見 Section 10-3）。</p>
+<p>延遲 2 天送達的訂單，預測評分約為 <strong>88</strong>。這個單一數字是<strong>點預測</strong>，看不出預測有多準（第10-3節會再加上區間）。</p>
 </div>
 </div>
 </div>
@@ -1798,8 +1797,8 @@ sample estimates:
 <p><strong>邊際變化</strong></p>
 </div>
 <div class="callout-content">
-<p>當一個變數恰好變動 <strong>1 單位</strong>時，另一個變數變動的幅度稱為<strong>邊際變化</strong>。迴歸方程式中斜率 <span class="math inline">b</span> 的值就代表邊際變化。</p>
-<p>在 <a href="#/example-10-10">Example 10-10</a> 中 <span class="math inline">b = -4</span>：貨物每多延遲一天，預測的客戶評分平均下降 <span class="math inline">4</span> 分。</p>
+<p><strong>邊際變化</strong>是 <span class="math inline">x</span> 增加<strong>一個單位</strong>時，預測的 <span class="math inline">y</span> 改變的量，它就等於斜率 <span class="math inline">b</span>。</p>
+<p>在 <a href="#/example-10-10">範例 10-10</a> 中 <span class="math inline">b = -4</span>：貨物每多延遲一天，預測的客戶評分平均下降 <span class="math inline">4</span> 分。</p>
 </div>
 </div>
 </div>
@@ -1817,7 +1816,7 @@ sample estimates:
 <div class="callout-content">
 <p><strong>外推</strong>（在資料範圍之外進行預測）必須謹慎解讀。</p>
 <p>假設迴歸線是用 8 至 18 坪的門市資料配適出來的。若拿這條線去預測一家 60 坪旗艦店的營收，等於假設同一條直線關係在遠離實測範圍之外仍然成立。實際上通常不成立：那麼大的門市，商圈不同、商品組合不同，也會面對樣本裡從未出現過的成本結構。</p>
-<p>預測是以當前條件、或以當前趨勢會延續的前提為基礎，這個前提在未來未必成立。</p>
+<p>預測未來時，還隱含假設今天的關係會延續下去，這未必成立。</p>
 </div>
 </div>
 </div>
@@ -1833,21 +1832,21 @@ sample estimates:
 <p><strong>具影響力的點</strong></p>
 </div>
 <div class="callout-content">
-<p>散布圖應檢查是否有<strong>離群值</strong>：與其他點相比顯得格格不入的點。會影響迴歸方程式的離群值稱為<strong>具影響力的點</strong>（<em>influential point</em>）。</p>
-<p>具影響力的點會把迴歸線「拉」向自己。檢查方法是：先畫出<strong>含</strong>該點的迴歸線，再畫出<strong>不含</strong>該點的迴歸線；若直線位置改變很大，該點就具有影響力。在 <span class="math inline">x</span> 方向的離群值通常具有影響力。</p>
+<p>檢查散布圖中是否有<strong>離群值</strong>，也就是遠離整體形態的點。會明顯改變迴歸線的離群值，稱為<strong>具影響力的點</strong>（<em>influential point</em>）。</p>
+<p>檢查方法：分別配適<strong>含</strong>與<strong>不含</strong>該點的迴歸線。若直線移動很多，該點就具有影響力，會把迴歸線拉向自己。在 <span class="math inline">x</span> 方向上遠離其他點的，最可能具有影響力。</p>
 </div>
 </div>
 </div>
-<p>研究者需自行判斷是否保留具影響力的觀察值，或在該 <span class="math inline">x</span> 值附近蒐集更多資料。</p>
+<p>要不要保留具影響力的點需要自行判斷；通常最好的辦法是在該 <span class="math inline">x</span> 附近多蒐集一些資料。</p>
 </section></section>
 <section>
-<section id="section-10-3-coefficient-of-determination-and-standard-error-of-the-estimate" class="title-slide slide level1 center" data-background-color="#2c4a6e">
-<h1>Section 10-3: Coefficient of Determination and Standard Error of the Estimate</h1>
+<section id="第10-3節判定係數與估計標準誤" class="title-slide slide level1 center" data-background-color="#2c4a6e">
+<h1>第10-3節：判定係數與估計標準誤</h1>
 
 </section>
 <section id="迴歸模型的變異類型" class="slide level2">
 <h2>迴歸模型的變異類型</h2>
-<p>考慮一組只有五筆觀測值的小資料（模擬資料）：<span class="math inline">x</span> 為夜市攤位當班的人手數，<span class="math inline">y</span> 為每小時賣出的套餐份數。其迴歸方程式為 <span class="math inline">y' = 8 + 4x</span>，且 <span class="math inline">r = 0.933</span>。</p>
+<p>考慮一組只有五筆觀察值的小資料<em>（模擬資料）</em>：<span class="math inline">x</span> 為夜市攤位當班的人手數，<span class="math inline">y</span> 為每小時賣出的套餐份數。其迴歸方程式為 <span class="math inline">y' = 8 + 4x</span>，且 <span class="math inline">r = 0.933</span>。</p>
 <pre><code>x     1     2     3     4     5
 y    14    16    16    24    30</code></pre>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -1859,9 +1858,9 @@ y    14    16    16    24    30</code></pre>
 <p><strong>三種變異</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>總變異</strong> <span class="math inline">\sum(y - \bar{y})^2</span> 是每一個點到平均數的垂直距離平方和，它可以拆成兩部分。</p>
-<p><strong>已解釋變異</strong> <span class="math inline">\sum(y' - \bar{y})^2</span> 是由關係（也就是由預測值 <span class="math inline">y'</span>）得到的變異。</p>
-<p><strong>未解釋變異</strong> <span class="math inline">\sum(y - y')^2</span> 是由機遇造成的變異，無法歸因於這個關係。</p>
+<p><strong>總變異</strong> <span class="math inline">\sum(y - \bar{y})^2</span>：<span class="math inline">y</span> 值在平均數周圍分散的程度。</p>
+<p><strong>已解釋變異</strong> <span class="math inline">\sum(y' - \bar{y})^2</span>：迴歸線透過預測值 <span class="math inline">y'</span> 重現的那部分分散。</p>
+<p><strong>未解釋變異</strong> <span class="math inline">\sum(y - y')^2</span>：剩下的部分，也就是各點在迴歸線周圍的分散。</p>
 <p><span class="math display">\sum(y - \bar{y})^2 = \sum(y' - \bar{y})^2 + \sum(y - y')^2</span></p>
 </div>
 </div>
@@ -1900,11 +1899,11 @@ y    14    16    16    24    30</code></pre>
 <p><strong>殘差圖</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math inline">y - y'</span> 這些值稱為<strong>殘差</strong>（有時稱為<em>預測誤差</em>）。把這些值對 <span class="math inline">x</span> 值作圖，所得的圖稱為<strong>殘差圖</strong>，可以用來判斷迴歸線是否適合用來做預測。</p>
+<p><strong>殘差圖</strong>把殘差 <span class="math inline">y - y'</span> 對 <span class="math inline">x</span> 作圖。它顯示直線是否適合描述資料，也就是能不能放心拿來預測。</p>
 </div>
 </div>
 </div>
-<p><span class="math inline">x</span> 值畫在水平軸、殘差畫在垂直軸。由於<strong>殘差的平均數恆為零</strong>，圖上會在 <span class="math inline">0</span> 的位置畫一條水平線。</p>
+<p>最小平方線的殘差<strong>平均數恆為零</strong>，因此圖上在 <span class="math inline">0</span> 的位置畫一條水平參考線。</p>
 <pre><code>x            1      2      3      4      5
 y - y'       2      0     -4      0      2</code></pre>
 </section>
@@ -1927,19 +1926,19 @@ y - y'       2      0     -4      0      2</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>四種形態（圖 10-19）</strong></p>
+<p><strong>要觀察什麼</strong></p>
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>(a)</strong> 殘差大致<strong>平均分布在水平線兩側</strong>：<span class="math inline">x</span> 與 <span class="math inline">y</span> 之間為線性關係，迴歸線可用來做預測。這就是<strong>同質變異假設</strong>——對自變數的每一個值，依變數的標準差都相同。</li>
-<li><strong>(b)</strong> 殘差的<strong>變異隨 <span class="math inline">x</span> 增大而增大</strong>：迴歸線不適合用來做預測。</li>
-<li><strong>(c)</strong> <span class="math inline">x</span> 值與殘差值之間呈<strong>曲線關係</strong>：迴歸線不適合用來做預測。</li>
-<li><strong>(d)</strong> 隨著 <span class="math inline">x</span> 增大，殘差<strong>同時增大且更加分散</strong>：迴歸線不適合用來做預測。</li>
+<li><strong>在 0 附近、沒有形態的水平帶狀</strong>：直線配適良好，而且每個 <span class="math inline">x</span> 的分散程度相同（<strong>同質變異</strong>），可以用來預測。</li>
+<li><strong>喇叭狀</strong>，殘差隨 <span class="math inline">x</span> 增大而愈來愈分散：分散程度不固定，<span class="math inline">x</span> 大時預測較不可靠。</li>
+<li><strong>曲線</strong>（U 形或拱形）：關係不是線性的，用直線是錯的模型。</li>
+<li><strong>趨勢</strong>，殘差隨 <span class="math inline">x</span> 系統性地上升或下降：模型漏掉了某種系統性的成分。</li>
 </ul>
 </div>
 </div>
 </div>
-<p><span class="math inline">y' = 8 + 4x</span> 的殘差圖顯示，由於樣本數太小，這條直線用來預測有疑慮。</p>
+<p>攤位資料的殘差 2、0、<span class="math inline">-4</span>、0、2 略呈 U 形，暗示有些彎曲。只有五個點，證據很弱，但用這條線預測時要謹慎。</p>
 </section>
 <section id="判定係數" class="slide level2">
 <h2>判定係數</h2>
@@ -1952,9 +1951,8 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>判定係數</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>判定係數</strong>是已解釋變異對總變異的比值，以 <span class="math inline">r^2</span> 表示：</p>
-<p><span class="math display">r^2 = \frac{\text{已解釋變異}}{\text{總變異}}</span></p>
-<p>它衡量依變數的變異中可由迴歸線與自變數解釋的部分，且 <span class="math inline">0 \leq r^2 \leq 1</span>。</p>
+<p><strong>判定係數</strong> <span class="math inline">r^2</span> 是 <span class="math inline">y</span> 的總變異中，迴歸線所解釋的比例：</p>
+<p><span class="math display">r^2 = \frac{\text{已解釋變異}}{\text{總變異}} \qquad 0 \leq r^2 \leq 1</span></p>
 </div>
 </div>
 </div>
@@ -1972,8 +1970,8 @@ y - y'       2      0     -4      0      2</code></pre>
 </div>
 <div class="callout-content">
 <p><span class="math display">1.00 - r^2</span></p>
-<p>若 <span class="math inline">r = 0.90</span>，則 <span class="math inline">r^2 = 0.81</span>，表示依變數 <span class="math inline">81\%</span> 的變異可由自變數的變異解釋，其餘 <span class="math inline">0.19</span>（即 <span class="math inline">19\%</span>）無法解釋。</p>
-<p>當 <span class="math inline">r</span> 趨近 <span class="math inline">0</span> 時，<span class="math inline">r^2</span> 下降得更快：若 <span class="math inline">r = 0.6</span>，則 <span class="math inline">r^2 = 0.36</span>，只有 <span class="math inline">36\%</span> 的變異可歸因於自變數。</p>
+<p>它是 <span class="math inline">y</span> 的變異中迴歸線<strong>沒有</strong>解釋的比例。若 <span class="math inline">r = 0.80</span>，則 <span class="math inline">r^2 = 0.64</span>：迴歸線解釋了 64% 的變異，<span class="math inline">1 - 0.64 = 0.36</span>（即 36%）沒有被解釋。</p>
+<p><span class="math inline">r^2</span> 比 <span class="math inline">r</span> 縮得更快：<span class="math inline">r = 0.5</span> 時，迴歸線只解釋 <span class="math inline">r^2 = 0.25</span>，也就是 25%。</p>
 </div>
 </div>
 </div>
@@ -1996,11 +1994,11 @@ y - y'       2      0     -4      0      2</code></pre>
 <pre><code>[1] 0.09677419</code></pre>
 </div>
 </div>
-<p>在 <a href="#/example-10-5">Example 10-5</a> 中 <span class="math inline">r = -0.950</span>，故 <span class="math inline">r^2 = 0.903</span>：客戶評分的變異中約有 <span class="math inline">90.3\%</span> 可由與延遲天數的線性關係解釋，約 <span class="math inline">9.7\%</span> 無法解釋。</p>
+<p>在 <a href="#/example-10-5">範例 10-5</a> 中 <span class="math inline">r = -0.950</span>，故 <span class="math inline">r^2 = 0.903</span>：客戶評分的變異中約有 <span class="math inline">90.3\%</span> 可由與延遲天數的線性關係解釋，約 <span class="math inline">9.7\%</span> 無法解釋。</p>
 </section>
 <section id="預測區間與估計標準誤" class="slide level2">
 <h2>預測區間與估計標準誤</h2>
-<p>點預測無法告訴我們預測有多準確。迴歸中所使用的區間估計稱為<strong>預測區間</strong>。</p>
+<p>點預測看不出有多準。迴歸另外提供<strong>預測區間</strong>。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2010,13 +2008,13 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>兩個定義</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>預測區間</strong>是在給定特定 <span class="math inline">x</span> 值、使用迴歸方程式時，對預測的 <span class="math inline">y</span> 值所做的區間估計。</p>
-<p><strong>估計標準誤</strong>以 <span class="math inline">s_{est}</span> 表示，是觀察值 <span class="math inline">y</span> 相對於預測值 <span class="math inline">y'</span> 的標準差：</p>
+<p><strong>預測區間</strong>是在給定 <span class="math inline">x</span> 時，以指定的信賴水準涵蓋 <span class="math inline">y</span> 值的一個範圍。</p>
+<p><strong>估計標準誤</strong> <span class="math inline">s_{est}</span> 衡量觀察值 <span class="math inline">y</span> 通常離迴歸線多遠：</p>
 <p><span class="math display">s_{est} = \sqrt{\frac{\sum(y - y')^2}{n-2}}</span></p>
 </div>
 </div>
 </div>
-<p><span class="math inline">s_{est}</span> 是未解釋變異除以 <span class="math inline">n - 2</span> 後開根號：觀察值愈接近預測值，<span class="math inline">s_{est}</span> 愈小。</p>
+<p>它是未解釋變異除以 <span class="math inline">n - 2</span> 再開根號：各點離直線愈近，<span class="math inline">s_{est}</span> 愈小。</p>
 </section>
 <section id="程序表求-s_est" class="slide level2">
 <h2>程序表：求 <span class="math inline">s_{est}</span></h2>
@@ -2029,18 +2027,18 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>求估計標準誤</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1</strong> 製作含有 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">y'</span>、<span class="math inline">y - y'</span>、<span class="math inline">(y - y')^2</span> 欄位的表。</p>
-<p><strong>步驟 2</strong> 求每個 <span class="math inline">x</span> 值的預測值 <span class="math inline">y'</span>，填入 <span class="math inline">y'</span> 欄。</p>
-<p><strong>步驟 3</strong> 以每個 <span class="math inline">y</span> 值減去 <span class="math inline">y'</span>，填入 <span class="math inline">y - y'</span> 欄。</p>
-<p><strong>步驟 4</strong> 將步驟 3 的值平方，填入 <span class="math inline">(y - y')^2</span> 欄。</p>
-<p><strong>步驟 5</strong> 求 <span class="math inline">(y - y')^2</span> 欄的總和。</p>
-<p><strong>步驟 6</strong> 代入公式求出 <span class="math inline">s_{est}</span>。</p>
+<p><strong>步驟 1</strong> 列出 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">y'</span>、<span class="math inline">y - y'</span>、<span class="math inline">(y - y')^2</span> 五欄。</p>
+<p><strong>步驟 2</strong> 對每個 <span class="math inline">x</span>，由迴歸方程式算出 <span class="math inline">y'</span>。</p>
+<p><strong>步驟 3</strong> 算出每個殘差 <span class="math inline">y - y'</span>。</p>
+<p><strong>步驟 4</strong> 將殘差平方。</p>
+<p><strong>步驟 5</strong> 把平方後的殘差加總。</p>
+<p><strong>步驟 6</strong> 除以 <span class="math inline">n - 2</span> 後開根號。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-12" class="slide level2">
-<h2>Example 10-12</h2>
+<h2>範例 10-12</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2050,18 +2048,18 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>店面坪數與月營收</strong></p>
 </div>
 <div class="callout-content">
-<p>某零售分析師蒐集了一家手搖飲連鎖六家分店的資料，並判定店面坪數與平均月營收之間存在顯著關係，迴歸方程式為 <span class="math inline">y' = 25 + 5x</span>。請求出估計標準誤。</p>
-<pre><code>Branch                              A      B      C      D      E      F
-Floor area, x (ping)                8     10     12     14     16     18
-Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code></pre>
+<p>某手搖飲連鎖六家分店的店面坪數與平均月營收之間有顯著的線性關係，迴歸線為 <span class="math inline">y' = 25 + 5x</span>。各分店的營收通常離這條線多遠？請求出估計標準誤。</p>
+<pre><code>分店                  A      B      C      D      E      F
+店面坪數 x（坪）      8     10     12     14     16     18
+月營收 y（萬元）     70     75     80     90    105    120</code></pre>
 <p><em>（模擬資料）</em></p>
-<p>回到 <a href="#/example-10-13">Example 10-13</a> 與 <a href="#/example-10-14">Example 10-14</a></p>
+<p>回到 <a href="#/example-10-13">範例 10-13</a> 與 <a href="#/example-10-14">範例 10-14</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-12-1" class="slide level2">
-<h2>Example 10-12</h2>
+<section id="範例-10-12" class="slide level2">
+<h2>範例 10-12</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2138,8 +2136,8 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 </div>
 </section>
-<section id="example-10-12-2" class="slide level2">
-<h2>Example 10-12</h2>
+<section id="範例-10-12-1" class="slide level2">
+<h2>範例 10-12</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2165,7 +2163,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <pre><code>[1] 5</code></pre>
 </div>
 </div>
-<p>觀測值相對於預測值的標準差為 <strong>5</strong>。</p>
+<p>觀察值相對於預測值的標準差為 <strong>5</strong>。</p>
 </div>
 </div>
 </div>
@@ -2182,16 +2180,15 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 <div class="callout-content">
 <p><span class="math display">s_{est} = \sqrt{\frac{\sum y^2 - a\sum y - b\sum xy}{n-2}}</span></p>
-<p><strong>步驟 1</strong> 製作含有 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">y^2</span> 欄位的表。</p>
-<p><strong>步驟 2</strong> 將 <span class="math inline">x</span> 與 <span class="math inline">y</span> 的值填入前兩欄，乘積 <span class="math inline">xy</span> 填入第三欄，<span class="math inline">y^2</span> 填入第四欄。</p>
-<p><strong>步驟 3</strong> 求 <span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">y^2</span> 三欄的總和。</p>
-<p><strong>步驟 4</strong> 由迴歸方程式找出 <span class="math inline">a</span> 與 <span class="math inline">b</span>，代入公式求值。</p>
+<p><strong>步驟 1</strong> 列出 <span class="math inline">x</span>、<span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">y^2</span> 四欄。</p>
+<p><strong>步驟 2</strong> 將 <span class="math inline">y</span>、<span class="math inline">xy</span>、<span class="math inline">y^2</span> 三欄加總。</p>
+<p><strong>步驟 3</strong> 由迴歸方程式取得 <span class="math inline">a</span> 與 <span class="math inline">b</span>，代入公式。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-13" class="slide level2">
-<h2>Example 10-13</h2>
+<h2>範例 10-13</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2201,14 +2198,14 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <p><strong>店面坪數與月營收</strong></p>
 </div>
 <div class="callout-content">
-<p>請以替代公式求 <a href="#/example-10-12">Example 10-12</a> 資料的估計標準誤。迴歸方程式為 <span class="math inline">y' = 25 + 5x</span>。</p>
-<p>回到 <a href="#/example-10-14">Example 10-14</a></p>
+<p>請以替代公式求 <a href="#/example-10-12">範例 10-12</a> 資料的估計標準誤。迴歸方程式為 <span class="math inline">y' = 25 + 5x</span>。</p>
+<p>回到 <a href="#/example-10-14">範例 10-14</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-13-1" class="slide level2">
-<h2>Example 10-13</h2>
+<section id="範例-10-13" class="slide level2">
+<h2>範例 10-13</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2218,7 +2215,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 1 至 3 — 製表</strong></p>
+<p><strong>步驟 1 與 2 — 製表並加總</strong></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2277,8 +2274,8 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 </div>
 </section>
-<section id="example-10-13-2" class="slide level2">
-<h2>Example 10-13</h2>
+<section id="範例-10-13-1" class="slide level2">
+<h2>範例 10-13</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2288,7 +2285,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 4 — 代入並求解</strong></p>
+<p><strong>步驟 3 — 代入並求解</strong></p>
 <p><span class="math display">s_{est} = \sqrt{\frac{50{,}450 - (25)(540) - (5)(7370)}{6-2}} = \sqrt{\frac{100}{4}} = 5</span></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href=""></a><span class="fu">sqrt</span>((<span class="dv">50450</span> <span class="sc">-</span> <span class="dv">25</span> <span class="sc">*</span> <span class="dv">540</span> <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> <span class="dv">7370</span>) <span class="sc">/</span> (<span class="dv">6</span> <span class="sc">-</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2296,7 +2293,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <pre><code>[1] 5</code></pre>
 </div>
 </div>
-<p>替代公式在代數上是同一個式子，因此得到的值與 <a href="#/example-10-12">Example 10-12</a> 完全相同，<span class="math inline">s_{est} = 5</span>。</p>
+<p>替代公式在代數上是同一個式子，因此得到的值與 <a href="#/example-10-12">範例 10-12</a> 完全相同，<span class="math inline">s_{est} = 5</span>。</p>
 </div>
 </div>
 </div>
@@ -2320,7 +2317,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 </section>
 <section id="example-10-14" class="slide level2">
-<h2>Example 10-14</h2>
+<h2>範例 10-14</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2330,13 +2327,13 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <p><strong>店面坪數與月營收</strong></p>
 </div>
 <div class="callout-content">
-<p>請為 <a href="#/example-10-12">Example 10-12</a> 的資料，求店面坪數為 <strong>12 坪</strong>的分店平均月營收的 <strong>95% 預測區間</strong>。</p>
+<p>請為 <a href="#/example-10-12">範例 10-12</a> 的資料，求店面坪數為 <strong>12 坪</strong>的分店平均月營收的 <strong>95% 預測區間</strong>。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-14-1" class="slide level2">
-<h2>Example 10-14</h2>
+<section id="範例-10-14" class="slide level2">
+<h2>範例 10-14</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2348,7 +2345,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <div class="callout-content">
 <p><strong>步驟 1</strong> <span class="math inline">\sum x = 78</span>、<span class="math inline">\sum x^2 = 1084</span>、<span class="math inline">\bar{x} = 78/6 = 13</span>。</p>
 <p><strong>步驟 2</strong> <span class="math inline">y' = 25 + 5(12) = 85</span>。</p>
-<p><strong>步驟 3</strong> <span class="math inline">s_{est} = 5</span>，如 <a href="#/example-10-13">Example 10-13</a> 所示。</p>
+<p><strong>步驟 3</strong> <span class="math inline">s_{est} = 5</span>，如 <a href="#/example-10-13">範例 10-13</a> 所示。</p>
 <p><strong>步驟 4</strong> 95% 之下 <span class="math inline">t_{\alpha/2} = 2.776</span>、<span class="math inline">\text{d.f.} = 6 - 2 = 4</span>，根號因子為</p>
 <p><span class="math display">\sqrt{1 + \frac{1}{6} + \frac{6(12 - 13)^2}{6(1084) - 78^2}} = 1.087</span></p>
 <p><span class="math display">85 - (2.776)(5)(1.087) &lt; y &lt; 85 + (2.776)(5)(1.087)</span></p>
@@ -2357,8 +2354,8 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 </div>
 </section>
-<section id="example-10-14-2" class="slide level2">
-<h2>Example 10-14</h2>
+<section id="範例-10-14-1" class="slide level2">
+<h2>範例 10-14</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2370,28 +2367,35 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <div class="callout-content">
 <p><strong>以 R 計算</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href=""></a>margin <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">4</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">*</span></span>
-<span id="cb55-2"><a href=""></a>  <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span> (<span class="dv">12</span> <span class="sc">-</span> <span class="dv">13</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">6</span> <span class="sc">*</span> <span class="dv">1084</span> <span class="sc">-</span> <span class="dv">78</span><span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb55-3"><a href=""></a></span>
-<span id="cb55-4"><a href=""></a>margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href=""></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 15.08604</code></pre>
+<pre><code>[1] 2.776445</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href=""></a><span class="dv">85</span> <span class="sc">-</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href=""></a><span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span> (<span class="dv">12</span> <span class="sc">-</span> <span class="dv">13</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">6</span> <span class="sc">*</span> <span class="dv">1084</span> <span class="sc">-</span> <span class="dv">78</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 69.91396</code></pre>
+<pre><code>[1] 1.086716</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href=""></a><span class="dv">85</span> <span class="sc">+</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href=""></a>margin <span class="ot">&lt;-</span> <span class="fl">2.776</span> <span class="sc">*</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fl">1.087</span></span>
+<span id="cb59-2"><a href=""></a></span>
+<span id="cb59-3"><a href=""></a>margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 100.086</code></pre>
+<pre><code>[1] 15.08756</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href=""></a><span class="dv">85</span> <span class="sc">-</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 69.91244</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href=""></a><span class="dv">85</span> <span class="sc">+</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100.0876</code></pre>
 </div>
 </div>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-14-3" class="slide level2">
-<h2>Example 10-14</h2>
+<section id="範例-10-14-2" class="slide level2">
+<h2>範例 10-14</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2403,26 +2407,26 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <div class="callout-content">
 <p><strong>與 <code>predict()</code> 對照</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href=""></a><span class="fu">predict</span>(model_store, <span class="fu">data.frame</span>(<span class="at">floor_area =</span> <span class="dv">12</span>),</span>
-<span id="cb61-2"><a href=""></a>        <span class="at">interval =</span> <span class="st">"prediction"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href=""></a><span class="fu">predict</span>(model_store, <span class="fu">data.frame</span>(<span class="at">floor_area =</span> <span class="dv">12</span>),</span>
+<span id="cb65-2"><a href=""></a>        <span class="at">interval =</span> <span class="st">"prediction"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  fit      lwr     upr
 1  85 69.91396 100.086</code></pre>
 </div>
 </div>
-<p><code>predict()</code> 得到相同的區間 <span class="math inline">69.91 &lt; y &lt; 100.09</span>。我們有 <strong>95% 的信心</strong>認為，店面 12 坪的分店平均月營收介於 <span class="math inline">69.91</span> 與 <span class="math inline">100.09</span> 之間（單位為萬元新台幣）。區間很寬，是因為 <span class="math inline">n = 6</span> 太小。</p>
+<p><code>predict()</code> 得到相同的區間 <span class="math inline">69.91 &lt; y &lt; 100.09</span>。我們有 <strong>95% 的信心</strong>認為，店面 12 坪的分店平均月營收介於 69.91 與 100.09 之間（單位：萬元新臺幣）。區間很寬，是因為 <span class="math inline">n = 6</span> 太小。</p>
 </div>
 </div>
 </div>
 </section></section>
 <section>
-<section id="section-10-4-multiple-regression-optional" class="title-slide slide level1 center" data-background-color="#2c4a6e">
-<h1>Section 10-4: Multiple Regression (Optional)</h1>
+<section id="第10-4節複迴歸選讀" class="title-slide slide level1 center" data-background-color="#2c4a6e">
+<h1>第10-4節：複迴歸（選讀）</h1>
 
 </section>
 <section id="從簡單迴歸到複迴歸" class="slide level2">
 <h2>從簡單迴歸到複迴歸</h2>
-<p>簡單線性迴歸的方程式只含一個自變數 <span class="math inline">x</span> 與一個依變數 <span class="math inline">y'</span>，寫成 <span class="math inline">y' = a + bx</span>。在<strong>複迴歸</strong>中則有多個自變數與一個依變數。</p>
+<p>簡單線性迴歸用一個變數 <span class="math inline">x</span> 預測 <span class="math inline">y</span>：<span class="math inline">y' = a + bx</span>。<strong>複迴歸</strong>則同時用多個自變數預測 <span class="math inline">y</span>。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2438,15 +2442,15 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 </div>
 </div>
-<p>當統計學家認為有多個自變數共同造成依變數的變異時，就使用複迴歸；它比只用單一自變數能提高預測的準確度。</p>
+<p>當有好幾個因素影響 <span class="math inline">y</span>，例如包裹的距離與重量都會影響運費，同時使用它們通常比只用其中一個預測得更準。</p>
 </section>
 <section id="運費資料" class="slide level2">
 <h2>運費：資料</h2>
 <p>某快遞公司想了解包裹運送的距離與重量是否與報價的運費有關，選取最近五筆國際貨件<em>（模擬資料）</em>。</p>
-<pre><code>Shipment                          A       B       C       D       E
-Distance, x1 (100 km)             4       9       6      13       8
-Weight, x2 (kg)                  25      15      21      33      31
-Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
+<pre><code>貨件                     A       B       C       D       E
+距離 x1（百公里）        4       9       6      13       8
+重量 x2（公斤）         25      15      21      33      31
+運費 y（元）          5400    4950    4750    8200    6900</code></pre>
 <p>以軟體由資料求得的複迴歸方程式為</p>
 <p><span class="math display">y' = 844.016 + 205.440x_1 + 142.098x_2</span></p>
 <p>對一件運送 <span class="math inline">1{,}000</span> 公里、重 <span class="math inline">28</span> 公斤的包裹，</p>
@@ -2455,23 +2459,23 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <section id="以-r-執行複迴歸" class="slide level2">
 <h2>以 R 執行複迴歸</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href=""></a>distance      <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">13</span>, <span class="dv">8</span>)</span>
-<span id="cb64-2"><a href=""></a>weight        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">33</span>, <span class="dv">31</span>)</span>
-<span id="cb64-3"><a href=""></a>shipping_cost <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5400</span>, <span class="dv">4950</span>, <span class="dv">4750</span>, <span class="dv">8200</span>, <span class="dv">6900</span>)</span>
-<span id="cb64-4"><a href=""></a></span>
-<span id="cb64-5"><a href=""></a>model_shipping <span class="ot">&lt;-</span> <span class="fu">lm</span>(shipping_cost <span class="sc">~</span> distance <span class="sc">+</span> weight)</span>
-<span id="cb64-6"><a href=""></a><span class="fu">coef</span>(model_shipping)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href=""></a>distance      <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">13</span>, <span class="dv">8</span>)</span>
+<span id="cb68-2"><a href=""></a>weight        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">33</span>, <span class="dv">31</span>)</span>
+<span id="cb68-3"><a href=""></a>shipping_cost <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5400</span>, <span class="dv">4950</span>, <span class="dv">4750</span>, <span class="dv">8200</span>, <span class="dv">6900</span>)</span>
+<span id="cb68-4"><a href=""></a></span>
+<span id="cb68-5"><a href=""></a>model_shipping <span class="ot">&lt;-</span> <span class="fu">lm</span>(shipping_cost <span class="sc">~</span> distance <span class="sc">+</span> weight)</span>
+<span id="cb68-6"><a href=""></a><span class="fu">coef</span>(model_shipping)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)    distance      weight 
    844.0155    205.4404    142.0984 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href=""></a><span class="fu">predict</span>(model_shipping, <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">10</span>, <span class="at">weight =</span> <span class="dv">28</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href=""></a><span class="fu">predict</span>(model_shipping, <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">10</span>, <span class="at">weight =</span> <span class="dv">28</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       1 
 6877.176 </code></pre>
 </div>
 </div>
-<p>預測的運費為 <strong>6877</strong> 元新台幣。</p>
+<p>預測的運費為 <strong>6877</strong> 元新臺幣。</p>
 </section>
 <section id="偏迴歸係數" class="slide level2">
 <h2>偏迴歸係數</h2>
@@ -2484,8 +2488,8 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>偏迴歸係數</strong></p>
 </div>
 <div class="callout-content">
-<p>在 <span class="math inline">y' = a + b_1x_1 + b_2x_2 + \cdots + b_kx_k</span> 中，各 <span class="math inline">x</span> 為自變數，<span class="math inline">a</span> 大致相當於截距——含兩個自變數時，方程式描述的是一個<strong>平面</strong>而非直線。</p>
-<p>各 <span class="math inline">b</span> 稱為<strong>偏迴歸係數</strong>。每個 <span class="math inline">b</span> 代表在<strong>其他 <span class="math inline">x</span> 值固定不變</strong>的情況下，對應的 <span class="math inline">x</span> 每變動 1 單位時 <span class="math inline">y'</span> 的變動量。</p>
+<p>在 <span class="math inline">y' = a + b_1x_1 + \cdots + b_kx_k</span> 中，<span class="math inline">a</span> 的角色相當於截距；含兩個自變數時，方程式描述的是一個<strong>平面</strong>，而不是直線。</p>
+<p>每個 <span class="math inline">b</span> 是一個<strong>偏迴歸係數</strong>：在<strong>其他 <span class="math inline">x</span> 都不變</strong>時，它自己的 <span class="math inline">x</span> 增加一個單位，<span class="math inline">y'</span> 的變動量。</p>
 </div>
 </div>
 </div>
@@ -2503,11 +2507,11 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>對自變數的任一特定值，<span class="math inline">y</span> 變數的值呈<strong>常態分配</strong>（<em>常態性</em>假設）。</li>
-<li>對自變數的每一個值，<span class="math inline">y</span> 變數的變異數（或標準差）<strong>相同</strong>（<em>等變異</em>假設）。</li>
-<li>依變數與各自變數之間存在<strong>線性關係</strong>（<em>線性</em>假設）。</li>
-<li>各自變數之間<strong>互不相關</strong>（<em>無多重共線性</em>假設）。</li>
-<li><span class="math inline">y</span> 變數的值彼此<strong>獨立</strong>（<em>獨立性</em>假設）。</li>
+<li><strong>常態性</strong>：對每一組 <span class="math inline">x</span> 值，<span class="math inline">y</span> 值呈常態分配。</li>
+<li><strong>等變異</strong>：這個分散程度在每一組 <span class="math inline">x</span> 值都相同。</li>
+<li><strong>線性</strong>：<span class="math inline">y</span> 與各自變數之間為線性關係。</li>
+<li><strong>無多重共線性</strong>：各自變數之間沒有高度相關。</li>
+<li><strong>獨立性</strong>：<span class="math inline">y</span> 的各個觀察值彼此獨立。</li>
 </ol>
 </div>
 </div>
@@ -2524,8 +2528,8 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>複相關係數</strong></p>
 </div>
 <div class="callout-content">
-<p>各自變數與依變數之間關係的強度，以<strong>複相關係數</strong>衡量，符號為 <span class="math inline">R</span>。</p>
-<p><span class="math inline">R</span> 的值介於 <span class="math inline">0</span> 與 <span class="math inline">+1</span> 之間，<strong>永遠不會是負的</strong>。愈接近 <span class="math inline">+1</span>，關係愈強。<span class="math inline">R</span> 考慮了所有的自變數，且<strong>恆高於個別的相關係數</strong>。</p>
+<p><strong>複相關係數</strong> <span class="math inline">R</span> 衡量 <span class="math inline">y</span> 與所有自變數合起來的關係有多強。</p>
+<p><span class="math inline">R</span> 介於 0 與 <span class="math inline">+1</span> 之間，<strong>永遠不會是負的</strong>；接近 1 代表關係很強。因為它用上了每一個 <span class="math inline">x</span>，<span class="math inline">R</span> <strong>至少和 <span class="math inline">y</span> 與單一 <span class="math inline">x</span> 之間最大的</strong> <span class="math inline">|r|</span> 一樣大。</p>
 </div>
 </div>
 </div>
@@ -2548,7 +2552,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 </section>
 <section id="example-10-15" class="slide level2">
-<h2>Example 10-15</h2>
+<h2>範例 10-15</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2558,14 +2562,14 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>運費</strong></p>
 </div>
 <div class="callout-content">
-<p>請為這五筆國際貨件的資料求出 <span class="math inline">R</span> 的值。各相關係數的值為 <span class="math inline">r_{yx_1} = 0.744</span>、<span class="math inline">r_{yx_2} = 0.890</span>、<span class="math inline">r_{x_1x_2} = 0.381</span>。</p>
-<p>回到 <a href="#/example-10-16">Example 10-16</a> 與 <a href="#/example-10-17">Example 10-17</a></p>
+<p>請為這五筆國際貨件的資料求出 <span class="math inline">R</span> 的值。各相關係數（因為還要代入後續計算，保留到小數第四位）為 <span class="math inline">r_{yx_1} = 0.7437</span>、<span class="math inline">r_{yx_2} = 0.8898</span>、<span class="math inline">r_{x_1x_2} = 0.3812</span>。</p>
+<p>回到 <a href="#/example-10-16">範例 10-16</a> 與 <a href="#/example-10-17">範例 10-17</a></p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-15-1" class="slide level2">
-<h2>Example 10-15</h2>
+<section id="範例-10-15" class="slide level2">
+<h2>範例 10-15</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2575,26 +2579,26 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math display">R = \sqrt{\frac{(0.744)^2 + (0.890)^2 - 2(0.744)(0.890)(0.381)}{1 - 0.381^2}} = \sqrt{\frac{0.841070}{0.854839}} = \sqrt{0.983893} = 0.992</span></p>
+<p><span class="math display">R = \sqrt{\frac{(0.7437)^2 + (0.8898)^2 - 2(0.7437)(0.8898)(0.3812)}{1 - 0.3812^2}} = \sqrt{\frac{0.84032}{0.85469}} = \sqrt{0.9832} = 0.992</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.7437263</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.8898145</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href=""></a><span class="fu">cor</span>(distance, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href=""></a><span class="fu">cor</span>(distance, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.3812219</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href=""></a><span class="fu">sqrt</span>((<span class="fl">0.744</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.890</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.744</span> <span class="sc">*</span> <span class="fl">0.890</span> <span class="sc">*</span> <span class="fl">0.381</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.381</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href=""></a><span class="fu">sqrt</span>((<span class="fl">0.7437</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.8898</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.7437</span> <span class="sc">*</span> <span class="fl">0.8898</span> <span class="sc">*</span> <span class="fl">0.3812</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.3812</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9919138</code></pre>
+<pre><code>[1] 0.9915597</code></pre>
 </div>
 </div>
-<p>包裹的距離與重量和運費之間的相關為 <strong>0.992</strong>：<span class="math inline">R</span> 接近 <span class="math inline">1.00</span>，關係很強，而且高於兩個個別的相關係數 <span class="math inline">0.744</span> 與 <span class="math inline">0.890</span>。</p>
+<p>距離與重量合起來和運費的關係非常強：<span class="math inline">R = 0.992</span>，接近 1，也高於兩個單一的相關係數（0.7437 與 0.8898）。</p>
 </div>
 </div>
 </div>
@@ -2610,12 +2614,11 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong><span class="math inline">R^2</span> 與殘差變異</strong></p>
 </div>
 <div class="callout-content">
-<p>與簡單迴歸相同，<span class="math inline">R^2</span> 稱為<strong>複判定係數</strong>：迴歸模型所解釋的變異量。</p>
-<p><span class="math inline">1 - R^2</span> 則代表未解釋的變異量，稱為<strong>誤差變異</strong>或<strong>殘差變異</strong>。</p>
+<p><span class="math inline">R^2</span> 稱為<strong>複判定係數</strong>，是 <span class="math inline">y</span> 的變異中模型所解釋的比例；<span class="math inline">1 - R^2</span> 是未解釋的比例，稱為<strong>誤差變異</strong>或<strong>殘差變異</strong>。</p>
 </div>
 </div>
 </div>
-<p>在 <a href="#/example-10-15">Example 10-15</a> 中 <span class="math inline">R = 0.992</span>，取到小數第四位 <span class="math inline">R^2 = 0.9832</span>，故 <span class="math inline">1 - R^2 = 0.0168</span>。</p>
+<p>在 <a href="#/example-10-15">範例 10-15</a> 中 <span class="math inline">R^2 = 0.9832</span>（取到小數第四位），模型解釋了 98.32% 的變異，<span class="math inline">1 - R^2 = 0.0168</span>。</p>
 </section>
 <section id="檢定-r-的顯著性-1" class="slide level2">
 <h2>檢定 <span class="math inline">R</span> 的顯著性</h2>
@@ -2631,13 +2634,13 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p>假設為 <span class="math inline">H_0: \rho = 0</span> 與 <span class="math inline">H_1: \rho \neq 0</span>，其中 <span class="math inline">\rho</span> 為複相關的母體相關係數。檢定統計量為</p>
 <p><span class="math display">F = \frac{R^2 / k}{(1 - R^2)/(n - k - 1)}</span></p>
 <p>其中 <span class="math inline">n</span> 為資料組 <span class="math inline">(x_1, x_2, \ldots, y)</span> 的個數，<span class="math inline">k</span> 為自變數的個數。</p>
-<p>自由度為 <span class="math inline">\text{d.f.N.} = n - k</span> 與 <span class="math inline">\text{d.f.D.} = n - k - 1</span>。</p>
+<p>自由度為 <span class="math inline">\text{d.f.N.} = k</span> 與 <span class="math inline">\text{d.f.D.} = n - k - 1</span>。（有些教科書印成 <span class="math inline">\text{d.f.N.} = n - k</span>，但 <span class="math inline">F</span> 的分子是 <span class="math inline">R^2/k</span>，其自由度應為 <span class="math inline">k</span>。）</p>
 </div>
 </div>
 </div>
 </section>
 <section id="example-10-16" class="slide level2">
-<h2>Example 10-16</h2>
+<h2>範例 10-16</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2647,13 +2650,13 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>運費</strong></p>
 </div>
 <div class="callout-content">
-<p>請在 <span class="math inline">\alpha = 0.05</span> 下檢定 <a href="#/example-10-15">Example 10-15</a> 所得 <span class="math inline">R</span> 的顯著性。</p>
+<p>請在 <span class="math inline">\alpha = 0.05</span> 下檢定 <a href="#/example-10-15">範例 10-15</a> 所得 <span class="math inline">R</span> 的顯著性。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-16-1" class="slide level2">
-<h2>Example 10-16</h2>
+<section id="範例-10-16" class="slide level2">
+<h2>範例 10-16</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2664,15 +2667,15 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 <div class="callout-content">
 <p>此處 <span class="math inline">k = 2</span>、<span class="math inline">n - k - 1 = 2</span>，兩個除數相消，因此</p>
-<p><span class="math display">F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{R^2}{1-R^2} = 58.6</span></p>
-<p>由附表 A-7 查得 <span class="math inline">\alpha = 0.05</span>、<span class="math inline">\text{d.f.N.} = n - k = 3</span>、<span class="math inline">\text{d.f.D.} = n - k - 1 = 2</span> 的臨界值為 <span class="math inline">19.16</span>。</p>
-<p>因此決策為<strong>拒絕虛無假設</strong>，並下結論說包裹運送的距離、重量與運費之間存在<strong>顯著的關係</strong>。</p>
+<p><span class="math display">F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{R^2}{1-R^2} = \frac{0.9832}{0.0168} = 58.5</span></p>
+<p>由表 A-7 查得 <span class="math inline">\alpha = 0.05</span>、<span class="math inline">\text{d.f.N.} = k = 2</span>、<span class="math inline">\text{d.f.D.} = n - k - 1 = 2</span> 的臨界值為 <span class="math inline">19.00</span>。</p>
+<p>因為 <span class="math inline">58.5 &gt; 19.00</span>，<strong>拒絕 <span class="math inline">H_0</span></strong>：距離與重量合起來和運費之間有顯著的關係。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-16-2" class="slide level2">
-<h2>Example 10-16</h2>
+<section id="範例-10-16-1" class="slide level2">
+<h2>範例 10-16</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2684,22 +2687,20 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <div class="callout-content">
 <p><strong>以 R 計算</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href=""></a>r_squared <span class="ot">&lt;-</span> <span class="fu">summary</span>(model_shipping)<span class="sc">$</span>r.squared</span>
-<span id="cb76-2"><a href=""></a></span>
-<span id="cb76-3"><a href=""></a>r_squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href=""></a><span class="fu">summary</span>(model_shipping)<span class="sc">$</span>r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9832215</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href=""></a>(r_squared <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> ((<span class="dv">1</span> <span class="sc">-</span> r_squared) <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href=""></a><span class="fl">0.9832</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.9832</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 58.59991</code></pre>
+<pre><code>[1] 58.52381</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href=""></a><span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">3</span>, <span class="at">df2 =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href=""></a><span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">2</span>, <span class="at">df2 =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 19.16429</code></pre>
+<pre><code>[1] 19</code></pre>
 </div>
 </div>
-<p><span class="math inline">F = 58.6 &gt; 19.16</span>，故拒絕 <span class="math inline">H_0</span>。</p>
+<p><span class="math inline">F = 58.5 &gt; 19.00</span>，故拒絕 <span class="math inline">H_0</span>。</p>
 </div>
 </div>
 </div>
@@ -2715,7 +2716,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>為何要調整 <span class="math inline">R^2</span></strong></p>
 </div>
 <div class="callout-content">
-<p>由於 <span class="math inline">R^2</span> 的值取決於 <span class="math inline">n</span>（資料配對數）與 <span class="math inline">k</span>（變數個數），統計學家也會計算<strong>調整後 <span class="math inline">R^2</span></strong>，記為 <span class="math inline">R^2_{adj}</span>，它以自由度為基礎。</p>
+<p>增加自變數永遠不會讓 <span class="math inline">R^2</span> 變小，即使是沒用的變數也一樣；觀察值很少時，<span class="math inline">R^2</span> 也會顯得比實際更好。<strong>調整後 <span class="math inline">R^2</span></strong>（<span class="math inline">R^2_{adj}</span>）透過自由度對 <span class="math inline">n</span> 與 <span class="math inline">k</span> 加以修正。</p>
 </div>
 </div>
 </div>
@@ -2732,10 +2733,10 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 </div>
 </div>
-<p>調整後 <span class="math inline">R^2</span> <strong>小於 <span class="math inline">R^2</span></strong>，它考慮了當 <span class="math inline">n</span> 與 <span class="math inline">k</span> 相近時，<span class="math inline">R</span> 可能因抽樣誤差而非真實關係被高估的情形。複迴歸分析通常同時報告 <span class="math inline">R^2</span> 與 <span class="math inline">R^2_{adj}</span>。</p>
+<p><span class="math inline">R^2_{adj}</span> <strong>小於 <span class="math inline">R^2</span></strong>，當 <span class="math inline">n</span> 沒有比 <span class="math inline">k</span> 大很多時差距最大。報告時通常兩者都列出。</p>
 </section>
 <section id="example-10-17" class="slide level2">
-<h2>Example 10-17</h2>
+<h2>範例 10-17</h2>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2745,13 +2746,13 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>運費</strong></p>
 </div>
 <div class="callout-content">
-<p>請計算 <a href="#/example-10-15">Example 10-15</a> 資料的調整後 <span class="math inline">R^2</span>。<span class="math inline">R</span> 的值為 <span class="math inline">0.992</span>，故 <span class="math inline">R^2 = 0.9832</span>。</p>
+<p>請計算 <a href="#/example-10-15">範例 10-15</a> 資料的調整後 <span class="math inline">R^2</span>。<span class="math inline">R</span> 的值為 <span class="math inline">0.992</span>，故 <span class="math inline">R^2 = 0.9832</span>。</p>
 </div>
 </div>
 </div>
 </section>
-<section id="example-10-17-1" class="slide level2">
-<h2>Example 10-17</h2>
+<section id="範例-10-17" class="slide level2">
+<h2>範例 10-17</h2>
 <div class="callout callout-tip callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2763,16 +2764,16 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <div class="callout-content">
 <p><span class="math display">R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1} = 1 - \frac{(1 - 0.9832)(5-1)}{5-2-1} = 1 - 0.0336 = 0.966</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.9832</span>) <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.9832</span>) <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9664</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href=""></a><span class="fu">summary</span>(model_shipping)<span class="sc">$</span>adj.r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href=""></a><span class="fu">summary</span>(model_shipping)<span class="sc">$</span>adj.r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9664429</code></pre>
 </div>
 </div>
-<p>在把資料組數與自變數個數都納入考慮之後，調整後的複判定係數為 <strong>0.966</strong>。</p>
+<p>針對只有五筆貨件與兩個自變數加以調整後，$R^2_{adj} = $ <strong>0.966</strong>，仍然很高。</p>
 </div>
 </div>
 </div>
@@ -2829,7 +2830,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><span class="math display">s_{est} = \sqrt{\frac{\sum(y-y')^2}{n-2}} \qquad \text{或} \qquad s_{est} = \sqrt{\frac{\sum y^2 - a\sum y - b\sum xy}{n-2}}</span></p>
 <p>對 <span class="math inline">y'</span> 值的預測區間，<span class="math inline">\text{d.f.} = n - 2</span>：</p>
 <p><span class="math display">y' \pm t_{\alpha/2}\, s_{est} \sqrt{1 + \frac{1}{n} + \frac{n(x - \bar{x})^2}{n\sum x^2 - (\sum x)^2}}</span></p>
-<p>複相關係數、檢定 <span class="math inline">R</span> 的 <span class="math inline">F</span> 檢定（<span class="math inline">\text{d.f.N.} = n - k</span>、<span class="math inline">\text{d.f.D.} = n - k - 1</span>）與調整後 <span class="math inline">R^2</span>：</p>
+<p>複相關係數、檢定 <span class="math inline">R</span> 的 <span class="math inline">F</span> 檢定（<span class="math inline">\text{d.f.N.} = k</span>、<span class="math inline">\text{d.f.D.} = n - k - 1</span>）與調整後 <span class="math inline">R^2</span>：</p>
 <p><span class="math display">R = \sqrt{\frac{r_{yx_1}^2 + r_{yx_2}^2 - 2r_{yx_1} r_{yx_2} r_{x_1x_2}}{1 - r_{x_1x_2}^2}} \qquad F = \frac{R^2/k}{(1-R^2)/(n-k-1)} \qquad R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1}</span></p>
 </div>
 </div>
@@ -2849,9 +2850,9 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <ul>
 <li>有序配對 <span class="math inline">(x, y)</span> 的<strong>散布圖</strong>可顯示自變數 <span class="math inline">x</span> 與依變數 <span class="math inline">y</span> 之間是正線性、負線性、曲線關係或毫無關係</li>
 <li><strong>線性相關係數</strong> <span class="math inline">r</span> 衡量線性關係的強度與方向，<span class="math inline">-1 \leq r \leq 1</span>；它無單位、<span class="math inline">x</span> 與 <span class="math inline">y</span> 互換或改變尺度時不變、但對離群值敏感；<span class="math inline">r</span> 取到小數點後三位</li>
-<li>以 <span class="math inline">t = r\sqrt{(n-2)/(1-r^2)}</span>、<span class="math inline">\text{d.f.} = n - 2</span> 查附表 A-5，或用 P 值法，或直接以附表 A-8 的雙尾臨界值比較 <span class="math inline">r</span>，來檢定 <span class="math inline">H_0: \rho = 0</span> 對 <span class="math inline">H_1: \rho \neq 0</span></li>
+<li>以 <span class="math inline">t = r\sqrt{(n-2)/(1-r^2)}</span>、<span class="math inline">\text{d.f.} = n - 2</span> 查表 A-5，或用 P 值法，或直接以表 A-8 的雙尾臨界值比較 <span class="math inline">r</span>，來檢定 <span class="math inline">H_0: \rho = 0</span> 對 <span class="math inline">H_1: \rho \neq 0</span></li>
 <li>顯著的 <span class="math inline">r</span> <strong>不能</strong>證明因果：五種可能為直接因果、反向因果、第三個（潛在）變數、多變數錯綜複雜的交互關係，以及巧合</li>
-<li><strong>迴歸線</strong> <span class="math inline">y' = a + bx</span> 是以最小平方法求得的最適配適線；<span class="math inline">a</span> 與 <span class="math inline">b</span> 取到小數點後三位，且只有在 <span class="math inline">r</span> 顯著時才計算</li>
+<li><strong>迴歸線</strong> <span class="math inline">y' = a + bx</span> 是以最小平方法求得的最佳配適線；<span class="math inline">a</span> 與 <span class="math inline">b</span> 取到小數點後三位，且只有在 <span class="math inline">r</span> 顯著時才計算</li>
 </ul>
 </div>
 </div>
@@ -2872,7 +2873,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <li>斜率 <span class="math inline">b</span> 是 <span class="math inline">x</span> 每變動一單位時 <span class="math inline">y</span> 的<strong>邊際變化</strong>；超出觀察範圍的<strong>外推</strong>並不可靠，具影響力的點會把迴歸線拉向自己</li>
 <li>總變異 <span class="math inline">=</span> 已解釋變異 <span class="math inline">+</span> 未解釋變異；<strong>殘差圖</strong>可判斷迴歸線是否適合預測，<span class="math inline">r^2</span> 為已解釋變異的比例，<span class="math inline">1 - r^2</span> 為<strong>非判定係數</strong></li>
 <li><strong>估計標準誤</strong> <span class="math inline">s_{est}</span> 衡量觀察值 <span class="math inline">y</span> 相對於迴歸線的分散程度，並用來建立自由度 <span class="math inline">\text{d.f.} = n - 2</span> 的<strong>預測區間</strong></li>
-<li>在<strong>複迴歸</strong> <span class="math inline">y' = a + b_1x_1 + \cdots + b_kx_k</span> 中，各 <span class="math inline">b</span> 為偏迴歸係數；<span class="math inline">R</span> 永不為負且恆高於個別相關係數，其顯著性以 <span class="math inline">F</span> 檢定檢驗，<span class="math inline">R^2_{adj}</span> 則針對 <span class="math inline">n</span> 與 <span class="math inline">k</span> 修正 <span class="math inline">R^2</span></li>
+<li>在<strong>複迴歸</strong> <span class="math inline">y' = a + b_1x_1 + \cdots + b_kx_k</span> 中，各 <span class="math inline">b</span> 為偏迴歸係數；<span class="math inline">R</span> 永不為負，且至少和任一單一 <span class="math inline">|r|</span> 一樣大，其顯著性以 <span class="math inline">F</span> 檢定（<span class="math inline">\text{d.f.N.} = k</span>）判斷，<span class="math inline">R^2_{adj}</span> 則針對 <span class="math inline">n</span> 與 <span class="math inline">k</span> 修正 <span class="math inline">R^2</span></li>
 </ul>
 </div>
 </div>

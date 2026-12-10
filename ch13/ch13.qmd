@@ -69,34 +69,34 @@ Chapter 13 presents **nonparametric** (distribution-free) methods — statistica
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. State the advantages and disadvantages of nonparametric methods.
-2. Test hypotheses, using the sign test.
-3. Test hypotheses, using the Wilcoxon rank sum test.
-4. Test hypotheses, using the signed-rank test.
-5. Test hypotheses, using the Kruskal-Wallis test.
-6. Compute the Spearman rank correlation coefficient.
-7. Test hypotheses, using the runs test.
+1. Explain when nonparametric methods are useful and what they cost.
+2. Test a median, or paired data, with the sign test.
+3. Compare two independent samples with the Wilcoxon rank sum test.
+4. Compare two dependent samples with the Wilcoxon signed-rank test.
+5. Compare three or more samples with the Kruskal-Wallis test.
+6. Compute and test the Spearman rank correlation coefficient.
+7. Test a sequence for randomness with the runs test.
 :::
 
 ---
 
 ## Introduction
 
-Statistical tests such as the $z$, $t$ and $F$ tests are called **parametric tests**. They are tests for population parameters such as means, variances and proportions, and they involve assumptions about the populations from which the samples were selected — one assumption being that those populations are normally distributed.
+The $z$, $t$ and $F$ tests are **parametric tests**: they concern population parameters such as means, variances and proportions, and they assume something about the shape of the populations, usually normality.
 
-But what if the population in a particular hypothesis-testing situation is *not* normally distributed? Statisticians have developed a branch of statistics known as **nonparametric statistics**, or **distribution-free statistics**, for exactly that case. Nonparametric statistics can also be used to test hypotheses that do not involve specific population parameters such as $\mu$, $\sigma$ or $p$.
+When normality is doubtful, or the data are only ranks or categories, **nonparametric** (also called **distribution-free**) methods are used instead. Some of them test hypotheses that involve no parameter at all, such as whether a sequence is random.
 
 :::{.callout-note}
 ## Nonparametric Statistical Tests
 
-**Nonparametric statistical tests** are used to test hypotheses about population parameters when the assumption about normality cannot be met.
+**Nonparametric tests** are tests that do not require the populations to be normally distributed.
 :::
 
 ---
 
 ## What This Chapter Covers
 
-A sportswriter may wish to know whether there is a relationship between the rankings of two judges on the diving abilities of 10 Olympic swimmers. A sociologist may wish to determine whether men and women enroll at random for a specific drug rehabilitation program. The statistical tests used in these situations are nonparametric, or distribution-free, tests.
+Two judges rank ten entries in a baking contest: do their rankings agree? A café records, in order of arrival, whether each customer pays by card or in cash: is that order random? Questions like these call for nonparametric methods.
 
 The nonparametric tests explained in this chapter are the **sign test**, the **Wilcoxon rank sum test**, the **Wilcoxon signed-rank test**, the **Kruskal-Wallis test** and the **runs test**. In addition, the **Spearman rank correlation coefficient**, a statistic for determining the relationship between ranks, is explained.
 
@@ -104,17 +104,17 @@ The nonparametric tests explained in this chapter are the **sign test**, the **W
 
 ## Advantages of Nonparametric Methods
 
-Nonparametric tests and statistics can be used in place of their parametric counterparts ($z$, $t$ and $F$) when the assumption of normality cannot be met. You should **not**, however, assume that these statistics are a better alternative than the parametric statistics — there are both advantages and disadvantages to their use.
+Nonparametric methods can replace $z$, $t$ and $F$ when normality fails, but they are not automatically better: they have both advantages and disadvantages.
 
 :::{.callout-important}
 ## Six Advantages
 
-1. They can be used to test population parameters when the variable is **not normally distributed**.
-2. They can be used when the data are **nominal or ordinal**.
-3. They can be used to test hypotheses that **do not involve population parameters**.
-4. In some cases, the **computations are easier** than those for the parametric counterparts.
+1. **No normality needed**: they work when the variable is not normally distributed.
+2. They handle **nominal or ordinal** data.
+3. They can test hypotheses that **involve no population parameter**.
+4. The **computations** are often **simpler**.
 5. They are **easy to understand**.
-6. There are **fewer assumptions** that have to be met, and the assumptions are **easier to verify**.
+6. They need **fewer assumptions**, and those assumptions are **easier to check**.
 :::
 
 ---
@@ -124,9 +124,9 @@ Nonparametric tests and statistics can be used in place of their parametric coun
 :::{.callout-important}
 ## Three Disadvantages
 
-1. They are **less sensitive** than their parametric counterparts when the assumptions of the parametric methods are met. Therefore, larger differences are needed before the null hypothesis can be rejected.
-2. They tend to **use less information** than the parametric tests. For example, the sign test requires the researcher to determine only whether the data values are above or below the median, not *how much* above or below the median each value is.
-3. They are **less efficient** than their parametric counterparts when the assumptions of the parametric methods are met — larger sample sizes are needed to overcome the loss of information. The nonparametric sign test is about **60% as efficient** as its parametric counterpart, the $z$ test: a sample size of 100 is needed for the sign test, compared with a sample size of 60 for the $z$ test, to obtain the same results.
+1. **Less sensitive**: when the parametric assumptions hold, a nonparametric test needs a larger difference to reject $H_0$.
+2. **Less information used**: the sign test, for instance, records only whether a value is above or below the median, not by how much.
+3. **Less efficient**: when the parametric assumptions hold, more data are needed for the same power. For normal data the sign test is about **64% as efficient** as the $z$ test: it needs about 100 observations to do what the $z$ test does with about 64.
 :::
 
 ---
@@ -136,7 +136,7 @@ Nonparametric tests and statistics can be used in place of their parametric coun
 :::{.callout-warning}
 ## Caution
 
-Since there are both advantages and disadvantages to the nonparametric methods, the researcher should use **caution** in selecting these methods. If the parametric assumptions **can** be met, the parametric methods are preferred. When the parametric assumptions **cannot** be met, the nonparametric methods are a valuable tool for analyzing the data.
+Use nonparametric methods with judgement. If the parametric assumptions **can** be met, the parametric test is preferred; if they **cannot**, a nonparametric test is a valuable alternative.
 :::
 
 :::{.callout-important}
@@ -155,46 +155,44 @@ Many nonparametric tests involve the **ranking** of data.
 :::{.callout-note}
 ## Ranking
 
-**Ranking** is the positioning of a data value in a data array according to some rating scale. Ranking is an **ordinal** variable.
+**Ranking** puts the data values in order and gives each one its position (1st, 2nd, ...). Ranks are an **ordinal** variable.
 :::
 
-A judge rates five speakers on a scale of 1 to 10, with 1 best and 10 worst.
+A food critic rates five bakeries on a scale of 1 to 10, with 1 the best and 10 the worst.
 
-| Speaker | A | B | C | D | E |
-|---------|---|---|---|---|---|
-| Rating | 8 | 6 | 10 | 3 | 1 |
+| Bakery | A | B | C | D | E |
+|--------|---|---|---|---|---|
+| Rating | 7 | 4 | 9 | 2 | 5 |
 
-Speaker E has the lowest score (1 point) and is ranked first; speaker D (3 points) is ranked second; and so on.
+Bakery D has the lowest score (2 points) and is ranked first; bakery B (4 points) is ranked second; and so on.
 
-| Speaker | E | D | B | A | C |
-|---------|---|---|---|---|---|
-| Rating | 1 | 3 | 6 | 8 | 10 |
+| Bakery | D | B | E | A | C |
+|--------|---|---|---|---|---|
+| Rating | 2 | 4 | 5 | 7 | 9 |
 | Ranking | 1 | 2 | 3 | 4 | 5 |
 
 ---
 
 ## Ranking When There Are Ties
 
-Suppose two or more speakers receive the same number of points:
+Suppose two or more bakeries receive the same number of points:
 
-| Speaker | A | B | C | D | E |
-|---------|---|---|---|---|---|
-| Rating | 8 | 6 | 10 | 6 | 3 |
+| Bakery | A | B | C | D | E |
+|--------|---|---|---|---|---|
+| Rating | 7 | 4 | 9 | 4 | 2 |
 
 :::{.callout-important}
 ## Rule for Tied Values
 
-When places tie, the **average of the ranks** must be used. D and B tie for 2nd and 3rd, so each is ranked
-
-$$\frac{2 + 3}{2} = \frac{5}{2} = 2.5$$
+Tied values each receive the **average of the ranks** they would occupy. B and D tie for 2nd and 3rd, so each is ranked $(2 + 3)/2 = 2.5$.
 :::
 
-| Speaker | E | D | B | A | C |
-|---------|---|---|---|---|---|
-| Rating | 3 | 6 | 6 | 8 | 10 |
+| Bakery | E | B | D | A | C |
+|--------|---|---|---|---|---|
+| Rating | 2 | 4 | 4 | 7 | 9 |
 | Ranking | 1 | 2.5 | 2.5 | 4 | 5 |
 
-Data are often already ranked. P-values apply only to normal or chi-square tests.
+Sometimes the data arrive already ranked. The critical-value tables of this chapter give no P-values; table-based P-values are used only for tests based on the normal or chi-square distribution.
 
 ---
 
@@ -203,37 +201,37 @@ Data are often already ranked. P-values apply only to normal or chi-square tests
 **Prepare data** — `rank()` ranks from lowest to highest and, by default, assigns the **average** of the ranks to tied values, which is exactly the rule above.
 
 ```{r s13-1-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-rating <- c(8, 6, 10, 6, 3)
+rating <- c(7, 4, 9, 4, 2)
 
 rank(rating)
 ```
 
-The two speakers rated 6 would have occupied ranks 2 and 3, so each receives rank 2.5.
+The two bakeries rated 4 would have occupied ranks 2 and 3, so each receives rank 2.5.
 
 ```{r s13-1-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 sort(rating)
-rank(c(3, 6, 6, 8, 10))
+rank(c(2, 4, 4, 7, 9))
 ```
 
 # Section 13-2: The Sign Test {background-color="#2c4a6e"}
 
 ## The Single-Sample Sign Test
 
-The simplest nonparametric test, the **sign test for single samples**, is used to test the value of a median for a specific sample.
+The simplest nonparametric test, the **single-sample sign test**, checks a claimed value of the population median.
 
 :::{.callout-note}
 ## Sign Test for a Single Sample
 
-The **sign test for a single sample** is a nonparametric test used to test the value of a **population median**.
+The **single-sample sign test** tests a claimed value of a **population median** using only the signs of the differences from it.
 :::
 
-The researcher hypothesizes a specific value for the median of a population, then selects a random sample and compares each value with the conjectured median.
+Compare each sample value with the claimed median:
 
 - If the data value is **above** the conjectured median, it is assigned a **plus** sign.
 - If the data value is **below** the conjectured median, it is assigned a **minus** sign.
 - If the data value is **exactly the same** as the conjectured median, it is assigned a **0**.
 
-If $H_0$ is true, the number of plus signs should be approximately equal to the number of minus signs. If $H_0$ is not true, there will be a disproportionate number of plus or minus signs.
+If $H_0$ is true, a value is as likely to fall above the median as below it, so plus and minus signs should be roughly balanced. Far more of one sign than the other is evidence against $H_0$.
 
 ---
 
@@ -404,16 +402,16 @@ qnorm(c(0.025, 0.975))
 
 ## Which Count Is $X$?
 
-Suppose a researcher hypothesized that the median age of houses in a municipality was 40 years, and in a random sample of 100 houses 68 were older than 40 years. There would be 68 positive signs and 32 negative signs, so $X = 32$ — the smaller of the two values.
+Suppose the claimed median delivery time is 30 minutes and, in a random sample of 80 deliveries, 51 took longer than 30 minutes and 29 took less. There are 51 plus signs and 29 minus signs, so $X = 29$, the smaller count.
 
 :::{.callout-warning}
 ## Caution
 
-Because the sign test uses the **smaller** number of plus or minus signs, the test is either a **two-tailed** test or a **left-tailed** test. When the test is two-tailed, the critical value is found on the left side of the standard normal distribution. When the sign test is a **right-tailed** test, the formula becomes
+Using the **smaller** count makes $z$ negative, so a two-tailed test compares $z$ with the **left** critical value, and a left-tailed test works the same way. For a **right-tailed** test use
 
 $$z = \frac{(X - 0.5) - 0.5n}{\sqrt{n}/2}$$
 
-and the **larger** number of plus or minus signs is used for $X$. The hypotheses are then $H_0$: Median $= k$ and $H_1$: Median $> k$, and the right side of the $z$ distribution supplies the critical value.
+with $X$ the **larger** count; the hypotheses are $H_0$: Median $= k$ and $H_1$: Median $> k$, and the critical value is in the right tail.
 :::
 
 ---
@@ -425,7 +423,7 @@ The sign test can also compare two **dependent** samples, such as a before-and-a
 :::{.callout-note}
 ## Paired-Sample Sign Test
 
-The **paired-sample sign test** is a nonparametric test that is used to test the difference between two **population medians** when the samples are **dependent**.
+The **paired-sample sign test** compares two **dependent** samples by looking only at the sign of each paired difference.
 :::
 
 $X_B$ is the value **before** the treatment and $X_A$ the value **after**. Form the differences $X_B - X_A$ and give each a plus or minus sign; **zeros are ignored**. The test can be left-tailed, right-tailed or two-tailed, and the procedure is the same as for the single-sample sign test.
@@ -444,7 +442,7 @@ $X_B$ is the value **before** the treatment and $X_A$ the value **after**. Form 
 :::{.callout-warning}
 ## Mis-picked Items Before and After a New Picking System
 
-A warehouse manager believed that the number of mis-picked items per shift can be reduced if a pick-to-light system replaces paper pick lists. Ten pickers were selected, and the number of mis-picked items was recorded for one shift before the system was installed and for one shift after it was installed *(hypothetical data)*. At $\alpha = 0.05$, can the manager conclude that the new system reduced the number of mis-picked items?
+A warehouse replaced paper pick lists with a pick-to-light system. For ten pickers, the number of mis-picked items on one shift before the change ($X_B$) and on one shift after it ($X_A$) is shown below *(hypothetical data)*. At $\alpha = 0.05$, is there enough evidence that the system reduced mis-picks?
 
 | Picker | Before, $X_B$ | After, $X_A$ |
 |---------|---------------|--------------|
@@ -511,9 +509,9 @@ sum(errors_before < errors_after)
 :::{.callout-warning}
 ## Caution
 
-When conducting a **one-tailed** sign test, the researcher must scrutinize the data to determine whether they **support the null hypothesis**. If they do, there is no need to conduct the test.
+Before a **one-tailed** sign test, look at the signs. If they point the **opposite** way from $H_1$, the data cannot support $H_1$ and no test is needed.
 
-In Example 13-3, $H_0$ states that the number of mis-picked items will not be reduced. The data would support $H_0$ if there were more negative signs than positive signs, because then the before values $X_B$ would mostly be smaller than the after values $X_A$. The researcher would stop there. Since the positive signs dominate in Example 13-3, the procedure was continued.
+In Example 13-3, $H_1$ says that mis-picks went down, which means mostly **positive** differences $X_B - X_A$. Had the minus signs been in the majority, we could stop at once. Here plus signs dominate (7 to 2), so the test is worth carrying out.
 
 When the sample size is **26 or more**, the normal approximation is used in the same manner as in [Example 13-2](#example-13-2).
 :::
@@ -522,17 +520,17 @@ When the sample size is **26 or more**, the normal approximation is used in the 
 
 ## Why Ranks?
 
-The sign test does not consider the **magnitude** of the data: whether a value is 1 point or 100 points below the median, it receives a negative sign. The **Wilcoxon tests** consider differences in magnitudes by using ranks.
+The sign test ignores **how far** a value is from the median: 1 unit below and 100 units below both get a minus sign. The **Wilcoxon tests** keep some of that information by using ranks.
 
 The two tests are the **Wilcoxon rank sum test**, used for *independent* samples (this section), and the **Wilcoxon signed-rank test**, used for *dependent* samples (Section 13-4). Both are used to compare distributions. The parametric equivalents are the $z$ and $t$ tests for independent samples and the $t$ test for dependent samples.
 
 :::{.callout-note}
 ## Wilcoxon Rank Sum Test
 
-The **Wilcoxon rank sum test**, sometimes called the **Mann-Whitney test**, is a nonparametric test that uses ranks to determine if two **independent** samples were selected from populations that have the **same distributions**.
+The **Wilcoxon rank sum test** (also called the **Mann-Whitney test**) uses ranks to test whether two **independent** samples come from populations with the **same distribution**.
 :::
 
-In this test the values of the data for both samples are **combined and then ranked**. If $H_0$ is true, the values in each sample should be ranked approximately the same, so the rank sums should be approximately equal. A large difference in the sums of the ranks means the distributions are not identical and $H_0$ is rejected.
+The two samples are **pooled and ranked together**. If $H_0$ is true, high and low ranks should be spread evenly between the samples, so each sample's rank sum should be close to what its size predicts. A rank sum far from that value is evidence against $H_0$.
 
 ---
 
@@ -639,7 +637,7 @@ $$R = 1 + 2 + 3 + 5 + 6 + 7 + 8 + 11.5 + 13 + 15 + 20 = 91.5$$
 
 $$\mu_R = \frac{11(11 + 12 + 1)}{2} = 132 \qquad \sigma_R = \sqrt{\frac{(11)(12)(11 + 12 + 1)}{12}} = \sqrt{264} = 16.248$$
 
-$$z = \frac{R - \mu_R}{\sigma_R} = \frac{91.5 - 132}{16.248} = -2.493$$
+$$z = \frac{R - \mu_R}{\sigma_R} = \frac{91.5 - 132}{16.248} = -2.49$$
 :::
 
 ---
@@ -670,17 +668,17 @@ z
 :::{.callout-tip}
 ## Solution
 
-**Step 4.** Make the decision. The decision is to **reject** the null hypothesis, since $-2.493 < -1.96$.
+**Step 4.** Make the decision. The decision is to **reject** the null hypothesis, since $-2.49 < -1.96$.
 
 **Step 5.** Summarize the results. There is enough evidence to support the claim that there is a difference in the picking times at the two distribution centres.
 
-**P-value.** The test is two-tailed, so the P-value is twice the area to the left of $z = -2.493$.
+**P-value.** The test is two-tailed, so the P-value is twice the area to the left of $z = -2.49$. Table A-4 gives 0.0064, so $P = 2(0.0064) = 0.0128$.
 
 ```{r e13-4-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-2 * pnorm(z)
+2 * pnorm(-2.49)
 ```
 
-Since $P = 0.0127 < 0.05$, $H_0$ is rejected, which agrees with the traditional decision.
+Since $P = 0.0128 < 0.05$, $H_0$ is rejected, which agrees with the traditional decision.
 :::
 
 ---
@@ -696,19 +694,19 @@ wilcox.test(kaohsiung, taoyuan)
 :::{.callout-warning}
 ## Caution
 
-The hand computation taught here uses the plain normal approximation, with neither a tie correction nor a continuity correction, and gives $P = 0.0127$. `wilcox.test()` applies a continuity correction by default and reports $P = 0.0138$. Both P-values are far below $\alpha = 0.05$, so the decision is unchanged.
+The hand computation taught here uses the plain normal approximation, with neither a tie correction nor a continuity correction, and gives $P = 0.0128$. `wilcox.test()` applies a continuity correction by default and reports $P = 0.0138$. Both P-values are far below $\alpha = 0.05$, so the decision is unchanged.
 :::
 
 # Section 13-4: The Wilcoxon Signed-Rank Test {background-color="#2c4a6e"}
 
 ## The Wilcoxon Signed-Rank Test
 
-When the samples are **dependent**, as they would be in a before-and-after test using the same subjects, the Wilcoxon signed-rank test can be used in place of the $t$ test for dependent samples. Again, this test does not require the condition of normality.
+For **dependent** samples, such as before-and-after measurements on the same subjects, the Wilcoxon signed-rank test replaces the paired $t$ test. It does not require normality.
 
 :::{.callout-note}
 ## Wilcoxon Signed-Rank Test
 
-The **Wilcoxon signed-rank test** is a nonparametric test used to test whether two **dependent** samples have been selected from two populations having the **same distributions**.
+The **Wilcoxon signed-rank test** uses the ranks of the paired differences to test whether two **dependent** samples come from populations with the **same distribution**.
 :::
 
 :::{.callout-important}
@@ -770,17 +768,17 @@ where $n$ = number of pairs where the difference is not 0, and $w_s$ = smaller s
 :::{.callout-warning}
 ## Complaints Before and After a New Self-Service Menu
 
-The manager of a customer service centre wishes to see whether the number of escalated complaints per day will change after a new self-service menu is added to the hotline. The number of escalated complaints is recorded for 7 days before the menu is added and for the matching 7 days of the following week *(hypothetical data)*. Is there enough evidence to support the claim, at $\alpha = 0.05$, that there is a difference in the number of escalated complaints before and after the change?
+A customer-service centre added a self-service menu to its hotline. The number of escalated complaints was recorded on each day of the week before the change and on the same weekday one week after it *(hypothetical data)*. At $\alpha = 0.05$, is there enough evidence that the number of escalated complaints changed?
 
 | Day | Before | After |
 |-----|--------|-------|
-| Monday | 9 | 7 |
-| Tuesday | 4 | 5 |
-| Wednesday | 5 | 6 |
-| Thursday | 8 | 5 |
-| Friday | 7 | 3 |
-| Saturday | 10 | 8 |
-| Sunday | 14 | 6 |
+| Monday | 12 | 9 |
+| Tuesday | 6 | 8 |
+| Wednesday | 11 | 6 |
+| Thursday | 8 | 6 |
+| Friday | 7 | 8 |
+| Saturday | 15 | 9 |
+| Sunday | 10 | 6 |
 :::
 
 ---
@@ -802,13 +800,13 @@ $H_1$: There is a difference in escalated complaints before and after the change
 
 | Day | Before, $X_B$ | After, $X_A$ | $D$ | $\lvert D \rvert$ | Rank | Signed rank |
 |-----|------|------|------|------|------|------|
-| Mon. | 9 | 7 | 2 | 2 | 3.5 | $+3.5$ |
-| Tues. | 4 | 5 | $-1$ | 1 | 1.5 | $-1.5$ |
-| Wed. | 5 | 6 | $-1$ | 1 | 1.5 | $-1.5$ |
-| Thurs. | 8 | 5 | 3 | 3 | 5 | $+5$ |
-| Fri. | 7 | 3 | 4 | 4 | 6 | $+6$ |
-| Sat. | 10 | 8 | 2 | 2 | 3.5 | $+3.5$ |
-| Sun. | 14 | 6 | 8 | 8 | 7 | $+7$ |
+| Mon. | 12 | 9 | 3 | 3 | 4 | $+4$ |
+| Tues. | 6 | 8 | $-2$ | 2 | 2.5 | $-2.5$ |
+| Wed. | 11 | 6 | 5 | 5 | 6 | $+6$ |
+| Thurs. | 8 | 6 | 2 | 2 | 2.5 | $+2.5$ |
+| Fri. | 7 | 8 | $-1$ | 1 | 1 | $-1$ |
+| Sat. | 15 | 9 | 6 | 6 | 7 | $+7$ |
+| Sun. | 10 | 6 | 4 | 4 | 5 | $+5$ |
 :::
 
 ---
@@ -820,13 +818,13 @@ $H_1$: There is a difference in escalated complaints before and after the change
 
 **Step 3 (f) and (g).** Sum the positive and negative ranks separately and take the smaller absolute value.
 
-$$\text{Positive rank sum} = (+3.5) + (+5) + (+6) + (+3.5) + (+7) = +25$$
+$$\text{Positive rank sum} = (+4) + (+6) + (+2.5) + (+7) + (+5) = +24.5$$
 
-$$\text{Negative rank sum} = (-1.5) + (-1.5) = -3 \qquad \Rightarrow \qquad w_s = \lvert -3 \rvert = 3$$
+$$\text{Negative rank sum} = (-2.5) + (-1) = -3.5 \qquad \Rightarrow \qquad w_s = \lvert -3.5 \rvert = 3.5$$
 
 ```{r e13-5-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-complaints_before <- c(9, 4, 5, 8, 7, 10, 14)
-complaints_after  <- c(7, 5, 6, 5, 3,  8,  6)
+complaints_before <- c(12, 6, 11, 8, 7, 15, 10)
+complaints_after  <- c( 9, 8,  6, 6, 8,  9,  6)
 differences  <- complaints_before - complaints_after
 signed_ranks <- sign(differences) * rank(abs(differences))
 
@@ -843,35 +841,35 @@ sum(signed_ranks[signed_ranks < 0])
 :::{.callout-tip}
 ## Solution
 
-**Step 4.** Make the decision. Reject $H_0$ if the test statistic is less than or equal to the critical value. In this case $3 > 2$, so the decision is to **not reject** the null hypothesis.
+**Step 4.** Make the decision. Reject $H_0$ if the test statistic is less than or equal to the critical value. In this case $3.5 > 2$, so the decision is to **not reject** the null hypothesis.
 
-**Step 5.** Summarize the results. There is not enough evidence at $\alpha = 0.05$ to support the claim that there is a difference in the number of escalated complaints before and after the change. Hence, the new self-service menu probably made no difference to the number of escalated complaints.
+**Step 5.** Summarize the results. There is not enough evidence at $\alpha = 0.05$ to support the claim that there is a difference in the number of escalated complaints before and after the change.
 
 ```{r e13-5-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 wilcox.test(complaints_before, complaints_after, paired = TRUE, exact = FALSE)
 ```
 
-R reports $V = 25$, the sum of the **positive** ranks, whereas $w_s = 3$ is the smaller of the two sums. The P-value, $0.0749 > 0.05$, leads to the same decision.
+R reports $V = 24.5$, the sum of the **positive** ranks, whereas $w_s = 3.5$ is the smaller of the two sums. The P-value, $0.0904 > 0.05$, leads to the same decision.
 :::
 
 ---
 
 ## Rationale for the Signed-Rank Test
 
-Think of a diet study. If the diet is working, most of the postweights will be smaller than the preweights. When the postweights are subtracted from the preweights, most of the signs will be **positive**, and the absolute value of the sum of the **negative** ranks will be **small** — probably smaller than the critical value from Table A-11 — and $H_0$ will be rejected.
+Suppose a training course is meant to cut the number of packing errors. If it works, most workers make fewer errors afterwards, so most differences $X_B - X_A$ are **positive**. The few negative differences carry small ranks, so the **negative** rank sum is **small**, likely at or below the Table A-11 critical value, and $H_0$ is rejected.
 
-If the diet does **not** work, some people will gain weight, others will lose weight, and still others will stay about the same. The sum of the positive ranks and the absolute value of the sum of the negative ranks will then be approximately equal, each about one-half of the sum of all the ranks. The smaller of the two absolute values will still be **larger** than the critical value, and $H_0$ will not be rejected.
+If the course does **not** work, differences go both ways, so the positive and negative rank sums are each about half of the total. The smaller one is then **too large** to reach the critical value, and $H_0$ is not rejected.
 
 # Section 13-5: The Kruskal-Wallis Test {background-color="#2c4a6e"}
 
 ## The Kruskal-Wallis Test
 
-The analysis of variance uses the $F$ test to compare the means of three or more populations. The assumptions for the ANOVA test are that the populations are **normally distributed** and that the **population variances are equal**. When these assumptions cannot be met, the nonparametric Kruskal-Wallis test, sometimes called the **$H$ test**, can be used to compare three or more means.
+ANOVA compares three or more means but assumes **normal populations** with **equal variances**. When those assumptions fail, the **Kruskal-Wallis test** (the **$H$ test**) is the rank-based alternative.
 
 :::{.callout-note}
 ## Kruskal-Wallis Test
 
-The **Kruskal-Wallis test** is a nonparametric test that is used to determine whether **three or more** samples came from populations with the **same distributions**.
+The **Kruskal-Wallis test** uses ranks to test whether **three or more** independent samples come from populations with the **same distribution**.
 :::
 
 :::{.callout-important}
@@ -887,7 +885,7 @@ When each sample size is 5 or more, the distribution can be approximated by the 
 
 ## The $H$ Statistic
 
-In the Kruskal-Wallis test, all the data values are considered as one group and ranked. The ranks are then separated and the $H$ formula, which approximates the variance of the ranks, is computed. If the samples come from different populations, the sums of the ranks will differ and $H$ will be **large**, so $H_0$ is rejected. If they come from the same population, the rank sums will be about the same and $H$ will be **small**. This test is always a **right-tailed** test, and **Table A-6** (chi-square) with $\text{d.f.} = k - 1$ supplies the critical value.
+Pool all the values and rank them, then add up the ranks within each sample. $H$ measures how far the samples' rank sums are from what identical distributions would give: similar rank sums make $H$ small, very different ones make it large. The test is therefore **right-tailed**, with the critical value from **Table A-6** (chi-square) at $\text{d.f.} = k - 1$.
 
 :::{.callout-important}
 ## Formula for the Kruskal-Wallis Test
@@ -1032,15 +1030,15 @@ There are no tied transit times, so the hand formula and `kruskal.test()` agree 
 
 ## The Spearman Rank Correlation Coefficient
 
-Chapter 10's Pearson correlation coefficient ($-1$ to $+1$) tests whether two variables are **linearly related**, assuming **normally distributed** populations. When they are not, use the nonparametric equivalent for ranked data.
+Chapter 10's Pearson coefficient measures **linear** association, and its test assumes normal populations. When that is doubtful, or the data are ranks, use the rank-based version.
 
 :::{.callout-note}
 ## Spearman Rank Correlation Coefficient
 
-The **Spearman rank correlation coefficient**, denoted by $r_s$, is a nonparametric statistic that uses **ranks** to determine if there is a relationship between two variables.
+The **Spearman rank correlation coefficient** $r_s$ is the correlation between the **ranks** of two variables; it measures how consistently one variable increases (or decreases) with the other.
 :::
 
-Instead, rank each data set and compute $r_s$ from the rank differences.
+To compute it, rank each variable separately and use the differences between paired ranks.
 
 - If both sets of data have the **same** ranks, $r_s = +1$.
 - If the sets are ranked in exactly the **opposite** way, $r_s = -1$.
@@ -1096,7 +1094,7 @@ $$r = \frac{n\sum xy - (\sum x)(\sum y)}{\sqrt{\left[n\sum x^2 - (\sum x)^2\righ
 :::{.callout-warning}
 ## Order Volume and Quality-Audit Score of Suppliers
 
-A sourcing manager wishes to see whether the annual order volume a supplier receives is related to the supplier's quality-audit score. Eight suppliers are selected, and the annual order volume (in thousands of units) and the audit score (out of 100) are recorded *(hypothetical data)*. At $\alpha = 0.05$, is there a significant linear relationship between the order volume and the audit score?
+A sourcing manager wishes to see whether the annual order volume a supplier receives is related to the supplier's quality-audit score. Eight suppliers are selected, and the annual order volume (in thousands of units) and the audit score (out of 100) are recorded *(hypothetical data)*. At $\alpha = 0.05$, is there a significant relationship between the order volume and the audit score?
 
 ```
 Supplier   Order volume   Audit score
@@ -1169,7 +1167,7 @@ cor(order_volume, audit_score, method = "spearman")
 
 **Step 4.** Make the decision. **Do not reject** the null hypothesis, since $-0.286 > -0.738$.
 
-**Step 5.** Summarize the results. There is not enough evidence to say there is a linear relationship between a supplier's order volume and its quality-audit score.
+**Step 5.** Summarize the results. There is not enough evidence to say there is a relationship between a supplier's order volume and its quality-audit score.
 :::
 
 ---
@@ -1201,27 +1199,27 @@ ggplot(supplier_ranks, aes(volume_rank, score_rank)) +
 
 ## The Runs Test
 
-When samples are selected, you assume that they are selected **at random**. How do you know if the data obtained from a sample are truly random? One way to answer this question is to use the **runs test**. Before you can use it, you must be able to determine the number of **runs** in a sequence of events.
+Most methods assume the data were collected at random. The **runs test** checks this from the **order** in which the observations occurred. It is built on counting **runs**.
 
 :::{.callout-note}
 ## Run
 
-A **run** is a succession of identical letters preceded or followed by a different letter or no letter at all, such as the beginning or end of the succession.
+A **run** is a block of identical letters that cannot be extended: it is bounded on each side by a different letter or by the start or end of the sequence.
 :::
 
 ---
 
 ## Counting the Runs in a Sequence
 
-Consider a researcher interviewing 20 people for a survey, with gender denoted M and F.
+A cashier records the payment method of 16 customers in order, C for cash and M for mobile payment.
 
 ```
-Situation 1    M M M M M M M M M M F F F F F F F F F F
-Situation 2    F M F M F M F M F M F M F M F M F M F M
-Situation 3    F F F M M F M F M M F F M M F F M M M F
+Situation 1    C C C C C C C C M M M M M M M M
+Situation 2    C M C M C M C M C M C M C M C M
+Situation 3    C M M C C C M C M M C C M M M C
 ```
 
-Situation 1 does not look random — 10 males were selected first, then 10 females; it has only **2 runs**. Situation 2 does not look random either — the researcher seems to alternate; it has **20 runs**, each letter forming its own run. Situation 3 looks as if it may be random; it has **11 runs**. Here $n_1 = 10$ and $n_2 = 10$ in all three situations, and $G$ denotes the number of runs.
+Situation 1 has only **2 runs**: all the cash payments came first, which hardly looks random. Situation 2 has **16 runs**, a perfect alternation, which is just as suspicious. Situation 3, with **9 runs**, looks random. In all three, $n_1 = 8$ and $n_2 = 8$; $G$ denotes the number of runs.
 
 ---
 
@@ -1274,12 +1272,12 @@ length(rle(payments)$lengths)
 :::{.callout-note}
 ## Runs Test for Randomness
 
-The **runs test for randomness** is a nonparametric test that is used to determine if a sequence of data values occurs at random.
+The **runs test for randomness** uses the number of runs to decide whether a sequence occurred at random.
 :::
 
-The test considers the **number of runs** rather than the frequency of the letters: for data to be selected at random, there should be neither **too few** nor **too many** runs. The runs test does not consider how many of each category were selected or how many of each are in a specific run.
+Only the **number of runs** matters, not how many letters of each kind there are or how long each run is. A random sequence has neither **too few** runs (clustering) nor **too many** (alternation).
 
-When the data are **numerical**, use the **median** to determine the number of runs: find the median, then assign the letter **A** to each value above the median and **B** to each value below the median. **Ignore any data values that are equal to the median.**
+For **numerical** data, first find the median; write **A** for each value above it and **B** for each value below it, and drop values equal to the median.
 
 :::{.callout-important}
 ## Assumptions for the Runs Test for Randomness
@@ -1300,7 +1298,7 @@ When $n_1 \leq 20$ and $n_2 \leq 20$, use the number of runs, denoted by $G$, as
 $$z = \frac{G - \mu_G}{\sigma_G} \qquad \text{where} \qquad \mu_G = \frac{2 n_1 n_2}{n_1 + n_2} + 1, \qquad \sigma_G = \sqrt{\frac{2 n_1 n_2 (2 n_1 n_2 - n_1 - n_2)}{(n_1 + n_2)^2 (n_1 + n_2 - 1)}}$$
 :::
 
-**Table A-13** gives the critical values when $n_1 \leq 20$ and $n_2 \leq 20$; its values are for a **two-tailed test with $\alpha = 0.05$**. For a sample of 12 males and 8 females, for example, any number of runs from **7 to 15** would be considered random; 6 or fewer, or 16 or more, means the sample is probably not random and $H_0$ should be rejected. The critical values are 6 and 16.
+**Table A-13** gives the critical values when $n_1 \leq 20$ and $n_2 \leq 20$, for a **two-tailed test with $\alpha = 0.05$**. For example, with $n_1 = 10$ and $n_2 = 12$ the critical values are 7 and 17: from **8 to 16** runs the sequence is consistent with randomness, while 7 or fewer, or 17 or more, lead to rejecting $H_0$.
 
 ---
 
@@ -1498,7 +1496,7 @@ $$\mu_G = \frac{2 n_1 n_2}{n_1 + n_2} + 1 = \frac{2(20)(25)}{20 + 25} + 1 = 23.2
 
 $$\sigma_G = \sqrt{\frac{2(20)(25)\left[2(20)(25) - 20 - 25\right]}{(20+25)^2(20+25-1)}} = \sqrt{\frac{955{,}000}{89{,}100}} = \sqrt{10.718} = 3.274$$
 
-$$z = \frac{G - \mu_G}{\sigma_G} = \frac{18 - 23.222}{3.274} = -1.595$$
+$$z = \frac{G - \mu_G}{\sigma_G} = \frac{18 - 23.222}{3.274} = -1.60$$
 :::
 
 ---
@@ -1533,7 +1531,7 @@ sigma_G
 :::{.callout-tip}
 ## Solution
 
-**Step 4.** Make the decision. Since $-1.96 < -1.595$, the decision is to **not reject** the null hypothesis.
+**Step 4.** Make the decision. Since $-1.96 < -1.60$, the decision is to **not reject** the null hypothesis.
 
 **Step 5.** Summarize the results. There is not enough evidence to reject the claim that the sequence of destinations occurs at random.
 :::
@@ -1581,7 +1579,7 @@ Formula for the **Wilcoxon rank sum test**, where $R$ is the sum of the ranks fo
 
 $$z = \frac{R - \mu_R}{\sigma_R}, \qquad \mu_R = \frac{n_1(n_1 + n_2 + 1)}{2}, \qquad \sigma_R = \sqrt{\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}$$
 
-Formula for the **Wilcoxon signed-rank test**, where $n$ is the number of pairs whose difference is not 0 ($n \geq 30$) and $w_s$ is the smaller sum in absolute value of the signed ranks:
+Formula for the **Wilcoxon signed-rank test**, where $n$ is the number of pairs whose difference is not 0 ($n > 30$) and $w_s$ is the smaller sum in absolute value of the signed ranks:
 
 $$z = \frac{w_s - \dfrac{n(n+1)}{4}}{\sqrt{\dfrac{n(n+1)(2n+1)}{24}}}$$
 :::
@@ -1610,7 +1608,7 @@ $$z = \frac{G - \mu_G}{\sigma_G}, \qquad \mu_G = \frac{2 n_1 n_2}{n_1 + n_2} + 1
 
 :::{.callout-important}
 - **Parametric tests** ($z$, $t$, $F$) are tests for population parameters that assume the populations are normally distributed; **nonparametric** or **distribution-free** methods are used when that assumption cannot be met
-- Nonparametric methods have **six advantages** — no normality needed, nominal or ordinal data, hypotheses without parameters, easier computation, easy to understand, fewer and simpler assumptions — and **three disadvantages**: less sensitive, less information used, less efficient (the sign test is about 60% as efficient as the $z$ test)
+- Nonparametric methods have **six advantages** — no normality needed, nominal or ordinal data, hypotheses without parameters, easier computation, easy to understand, fewer and simpler assumptions — and **three disadvantages**: less sensitive, less information used, less efficient (for normal data the sign test is about 64% as efficient as the $z$ test)
 - **Ties are ranked by the average of the ranks** the tied values would have occupied
 - The **sign test** tests a **median**: the test statistic is the smaller number of plus or minus signs when $n \leq 25$ (Table A-10), and $z = \dfrac{(X+0.5) - 0.5n}{\sqrt{n}/2}$ when $n > 25$ (Table A-4); zeros are discarded
 - The **paired-sample sign test** uses the signs of $X_B - X_A$ to compare two **dependent** samples

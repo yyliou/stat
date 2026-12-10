@@ -61,24 +61,24 @@ Chapter 6 introduces the **normal distribution** and its role in statistical inf
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Identify the properties of a normal distribution.
-2. Identify distributions as symmetric or skewed.
-3. Find the area under the standard normal distribution, given various $z$ values.
-4. Find probabilities for a normally distributed variable by transforming it into a standard normal variable.
-5. Find specific data values for given percentages, using the standard normal distribution.
-6. Use the central limit theorem to solve problems involving sample means for large samples.
-7. Use the normal approximation to compute probabilities for a binomial variable.
+1. Describe the main features of a normal distribution.
+2. Tell whether a distribution is symmetric, left-skewed or right-skewed.
+3. Find areas under the standard normal curve for given $z$ values.
+4. Convert a normal variable to $z$ values and find its probabilities.
+5. Work backward from a probability or percentile to a data value.
+6. Apply the central limit theorem to probabilities about a sample mean.
+7. Approximate binomial probabilities with a normal distribution.
 :::
 
 # Section 6-1: Normal Distributions {background-color="#2c4a6e"}
 
 ## Introduction
 
-Random variables can be **discrete** or **continuous**. Chapter 5 dealt with discrete variables; a **continuous** variable can assume all values between any two given values — heights of adult men, body temperatures of rats, cholesterol levels of adults.
+Random variables can be **discrete** or **continuous**. Chapter 5 dealt with discrete variables. A **continuous** variable can take any value in an interval, such as a person's height, a delivery time or a monthly electricity bill.
 
-Many continuous variables have bell-shaped distributions and are called **approximately normally distributed** variables. If a researcher measures the heights of 100 adult women and draws a histogram, then keeps increasing the sample size while decreasing the class width, the histogram approaches a smooth curve called a **normal distribution curve** (Figure 6-1). It is also called a **bell curve** or a **Gaussian distribution curve**, after Carl Friedrich Gauss (1777–1855).
+Many continuous variables have a bell-shaped distribution. Draw a histogram of the heights of 100 adult women, then keep adding data and narrowing the classes: the outline of the histogram turns into a smooth curve (Figure 6-1). This curve is the **normal distribution curve**, also called the **bell curve** or the **Gaussian curve**, after Carl Friedrich Gauss (1777–1855).
 
-No variable fits a normal distribution perfectly, because a normal distribution is a **theoretical** distribution. It is nevertheless useful because the deviations from it are very small.
+Real data never follow a normal distribution exactly, because the normal distribution is a **theoretical model**. It is still useful because many real variables come very close to it.
 
 ---
 
@@ -133,14 +133,14 @@ ggplot(curve, aes(x, density)) +
 :::{.callout-note}
 ## Normal Distribution
 
-If a random variable has a probability distribution whose graph is **continuous**, **bell-shaped**, and **symmetric**, it is called a **normal distribution**. The graph is called a **normal distribution curve**.
+A **normal distribution** is a continuous probability distribution whose graph is **bell-shaped** and **symmetric** about its mean. Its graph is called a **normal distribution curve**.
 :::
 
 The mathematical equation for a normal distribution is
 
 $$y = \frac{e^{-(X-\mu)^2/(2\sigma^2)}}{\sigma\sqrt{2\pi}}$$
 
-where $e \approx 2.718$, $\pi \approx 3.14$, $\mu$ is the population mean and $\sigma$ is the population standard deviation. In applied statistics, tables or technology are used instead of the equation.
+where $e \approx 2.718$, $\pi \approx 3.14$, $\mu$ is the population mean and $\sigma$ is the population standard deviation. You never need to evaluate this equation: areas under the curve come from Table A-4 or from R.
 
 ---
 
@@ -165,16 +165,16 @@ The solid line has $\mu = 0$, $\sigma = 1$, the dashed line $\mu = 0$, $\sigma =
 ## Properties of a Normal Distribution
 
 :::{.callout-important}
-## Summary of the Properties of the Theoretical Normal Distribution
+## Properties of the Theoretical Normal Distribution
 
-1. A normal distribution curve is **bell-shaped**.
-2. The **mean, median, and mode are equal** and are located at the center of the distribution.
-3. A normal distribution curve is **unimodal** (it has only one mode).
-4. The curve is **symmetric about the mean**; its shape is the same on both sides of a vertical line through the center.
-5. The curve is **continuous**: there are no gaps or holes. For each value of $X$ there is a corresponding value of $Y$.
-6. The curve **never touches the $x$ axis**, no matter how far it extends in either direction — but it gets increasingly close.
-7. The **total area** under a normal distribution curve is equal to $1.00$, or $100\%$.
-8. The area within $1$ standard deviation of the mean is about $0.68$, within $2$ standard deviations about $0.95$, and within $3$ standard deviations about $0.997$.
+1. The curve is **bell-shaped**.
+2. The **mean, median and mode are the same value**, at the centre of the curve.
+3. The curve is **unimodal**: it has a single peak.
+4. The curve is **symmetric about the mean**: the left half is a mirror image of the right half.
+5. The curve is **continuous**: it has no gaps or jumps, so every value of $X$ has a height on the curve.
+6. The curve comes ever closer to the $x$ axis in both directions but **never touches it**.
+7. The **total area** under the curve is $1$, that is, $100\%$.
+8. About $68\%$ of the area lies within $1$ standard deviation of the mean, about $95\%$ within $2$, and about $99.7\%$ within $3$.
 :::
 
 ---
@@ -199,12 +199,12 @@ ggplot(curve, aes(x, density)) +
 :::{.callout-note}
 ## Symmetric and Skewed Distributions
 
-- When the data values are evenly distributed about the mean, the distribution is a **symmetric distribution**. A normal distribution is symmetric.
-- When the majority of the data values fall to the right of the mean, the distribution is **negatively or left-skewed**: the mean is to the left of the median, and both are to the left of the mode.
-- When the majority of the data values fall to the left of the mean, the distribution is **positively or right-skewed**: the mean falls to the right of the median, and both fall to the right of the mode.
+- In a **symmetric distribution** the values spread out evenly on both sides of the centre. A normal distribution is symmetric.
+- In a **negatively skewed (left-skewed)** distribution the long tail points to the **left**. A few small values pull the mean down, so usually mean $<$ median $<$ mode.
+- In a **positively skewed (right-skewed)** distribution the long tail points to the **right**. A few large values pull the mean up, so usually mode $<$ median $<$ mean.
 :::
 
-The "tail" of the curve indicates the direction of the skewness (right is positive, left is negative).
+Name the skew after the side the long tail points to: a tail on the right is positive skew, a tail on the left is negative skew.
 
 ---
 
@@ -229,7 +229,7 @@ ggplot(shapes, aes(x, density)) +
 
 ## The Standard Normal Distribution
 
-Each normally distributed variable has its own mean and standard deviation, so a separate table of areas would be needed for every variable. To simplify this, statisticians use the **standard normal distribution**.
+Every normal variable has its own mean and standard deviation, so no single table could list areas for all of them. The solution is to convert every normal variable to one common scale, the **standard normal distribution**.
 
 :::{.callout-note}
 ## Standard Normal Distribution
@@ -251,9 +251,9 @@ $$y = \frac{e^{-z^2/2}}{\sqrt{2\pi}}$$
 $$z = \frac{\text{value} - \text{mean}}{\text{standard deviation}} \qquad\text{or}\qquad z = \frac{X - \mu}{\sigma}$$
 :::
 
-- This is the same formula used in Section 3-3.
-- Once the $X$ values are transformed, they are called **$z$ values**. The **$z$ value** (or **$z$ score**) is the number of standard deviations a particular $X$ value is away from the mean.
-- **Table A-4** in Appendix A gives the area (to four decimal places) under the standard normal curve for any $z$ value from $-3.49$ to $3.49$.
+- This is the same $z$ score as in Section 3-3.
+- A **$z$ value** (or **$z$ score**) tells how many standard deviations a value of $X$ lies above the mean (positive $z$) or below it (negative $z$).
+- **Table A-4** in Appendix A gives the area under the standard normal curve **to the left of** each $z$ value from $-3.49$ to $3.49$, rounded to four decimal places.
 
 ---
 
@@ -270,25 +270,23 @@ ggplot(curve, aes(x, density)) +
 
 ## Finding Areas Under the Standard Normal Distribution Curve
 
-A **two-step process** is recommended:
+Work in **two steps**:
 
-**Step 1** Draw the normal distribution curve and shade the area.
+**Step 1** Sketch the standard normal curve and shade the area you need.
 
-**Step 2** Find the appropriate figure in the Procedure Table and follow the directions given.
+**Step 2** Decide which of the three cases below matches the shaded area, and follow that case.
 
 :::{.callout-important}
 ## Procedure Table — Finding the Area Under the Standard Normal Distribution Curve
 
-1. **To the left of any $z$ value:** look up the $z$ value in the table and use the area given.
-2. **To the right of any $z$ value:** look up the $z$ value and subtract the area from $1$.
-3. **Between any two $z$ values:** look up both $z$ values and subtract the corresponding areas.
+1. **To the left of a $z$ value:** look up $z$ in Table A-4; the table area is the answer.
+2. **To the right of a $z$ value:** look up $z$ and subtract the table area from $1$.
+3. **Between two $z$ values:** look up both $z$ values and subtract the smaller area from the larger.
 :::
-
-There are three basic types of problems, and all three are summarized in the Procedure Table.
 
 ## Standard Normal Areas in R
 
-This course uses R instead of Table A-4. The three cases of the Procedure Table become three R expressions.
+`pnorm(z)` returns the same left-tail area that Table A-4 lists, so each case of the Procedure Table becomes one line of R.
 
 :::{.callout-important}
 ## Key R Functions
@@ -318,7 +316,7 @@ Find the area under the standard normal distribution curve to the left of $z = 1
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Draw the figure and shade the desired area (Figure 6-8).
+**Step 1** Draw the figure and shade the desired area (figure on the next slide).
 
 **Step 2** This is the first case in the Procedure Table, so use the area directly. The area to the left of $z = 1.72$ is $0.9573$. Hence, $95.73\%$ of the area is to the left of $z = 1.72$.
 
@@ -359,7 +357,7 @@ Find the area under the standard normal distribution curve to the right of $z = 
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Draw the figure and shade the desired area (Figure 6-9).
+**Step 1** Draw the figure and shade the desired area (figure on the next slide).
 
 **Step 2** This is the second case. The area for $z = -0.83$ is $0.2033$. Subtract it from $1.0000$: $1.0000 - 0.2033 = 0.7967$. Hence, $79.67\%$ of the area lies to the right of $z = -0.83$.
 
@@ -401,7 +399,7 @@ Find the area under the standard normal distribution curve between $z = 1.21$ an
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Draw the figure (Figure 6-10). The desired area lies between the two $z$ values.
+**Step 1** Draw the figure (next slide). The desired area lies between the two $z$ values.
 
 **Step 2** This is the third case: look up both areas and subtract the smaller from the larger. *(Do not subtract the $z$ values.)* The area for $z = 1.21$ is $0.8869$ and the area for $z = -1.54$ is $0.0618$, so the area between them is $0.8869 - 0.0618 = 0.8251$, or $82.51\%$.
 
@@ -429,14 +427,14 @@ ggplot(curve, aes(x, density)) +
 
 ## A Normal Distribution Curve as a Probability Distribution Curve
 
-The area under the standard normal distribution curve can also be thought of as a **probability**, or as the **proportion of the population** with a given characteristic. If it were possible to select a $z$ value at random, the probability of choosing one between $0$ and $2.00$ would be the same as the area under the curve between $0$ and $2.00$, namely $0.4772$.
+An area under the standard normal curve is also a **probability**: it is the proportion of the population whose $z$ values fall in that range. The area between $z = 0$ and $z = 1.50$ is $0.4332$, so a randomly chosen $z$ value lands in that range with probability $0.4332$.
 
-For probabilities, a special notation is used: the probability of a $z$ value between $0$ and $2.32$ is written $P(0 < z < 2.32)$.
+We write this as $P(0 < z < 1.50) = 0.4332$.
 
 :::{.callout-warning}
 ## Caution
 
-In a **continuous** distribution the probability of any exact $z$ value is $0$, since the area would be a vertical line, which in theory has no area. Hence $P(a \leq z \leq b) = P(a < z < b)$.
+In a **continuous** distribution the probability of one exact value, such as $P(z = 1.50)$, is $0$: a single point has no width, so it has no area. Including or excluding the endpoints therefore changes nothing, and $P(a \leq z \leq b) = P(a < z < b)$.
 :::
 
 ## Example 6-4 {#example-6-4}
@@ -484,7 +482,7 @@ Find the $z$ value such that the area under the standard normal distribution cur
 :::{.callout-tip}
 ## Solution
 
-Draw the figure (Figure 6-14). Since Table A-4 is cumulative, add $0.5000$ to the given area of $0.3078$ to get the cumulative area $0.8078$. Looking up $0.8078$ in Table A-4 gives a row value of $0.8$ and a column value of $0.07$, so $z = 0.87$.
+Sketch the curve and shade the area between $0$ and $z$. Since Table A-4 gives areas to the left of $z$, add $0.5000$ to the given area of $0.3078$ to get the cumulative area $0.8078$. Looking up $0.8078$ in Table A-4 gives a row value of $0.8$ and a column value of $0.07$, so $z = 0.87$.
 
 ```{r e6-5-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 qnorm(0.5000 + 0.3078)
@@ -497,7 +495,7 @@ If the exact area cannot be found in the table, use the closest value: for a cum
 
 ## Applications of the Normal Distribution
 
-The standard normal distribution curve can be used to solve a wide variety of practical problems. The **only requirement** is that the variable be **normally or approximately normally distributed**. To solve such problems, transform the original variable to a standard normal variable:
+Any **normal or approximately normal** variable can be handled with the standard normal curve by first converting each $X$ to a $z$ value:
 
 $$z = \frac{\text{value} - \text{mean}}{\text{standard deviation}} \qquad\text{or}\qquad z = \frac{X - \mu}{\sigma}$$
 
@@ -506,12 +504,12 @@ $$z = \frac{\text{value} - \text{mean}}{\text{standard deviation}} \qquad\text{o
 
 **Step 1** Draw a normal curve and shade the desired area.
 
-**Step 2** Convert the values of $X$ to $z$ values, using the formula $z = \dfrac{X - \mu}{\sigma}$.
+**Step 2** Convert each $X$ to $z$ and round it to two decimals.
 
-**Step 3** Find the corresponding area, using a table, calculator, or software.
+**Step 3** Find the area in Table A-4, or with `pnorm(z)` in R.
 :::
 
-In R the conversion is optional: `pnorm(x, mean = mu, sd = sigma)` works directly.
+**In R**, compute $z$ first, round it to two decimals as Table A-4 does, and pass that rounded $z$ to `pnorm()`; R then gives the table's answer.
 
 ## Example 6-6 {#example-6-6}
 
@@ -528,14 +526,17 @@ On a food-delivery platform operating in Taipei, the time from placing an order 
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Draw a normal curve and shade the desired area (Figure 6-18).
+**Step 1** Draw a normal curve and shade the desired area (figure on the next slide).
 
 **Step 2** $z = \dfrac{X - \mu}{\sigma} = \dfrac{32 - 27}{4} = \dfrac{5}{4} = 1.25$
 
 **Step 3** The area to the left of $z = 1.25$ is $0.8944$. Therefore $89.44\%$ of deliveries arrive in less than $32$ minutes.
 
 ```{r e6-6-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-pnorm(32, mean = 27, sd = 4)
+z <- (32 - 27) / 4
+
+z
+pnorm(z)
 ```
 :::
 
@@ -576,14 +577,19 @@ Completed orders on a Taiwanese e-commerce platform have an average value of $1{
 :::{.callout-tip}
 ## Solution (a)
 
-**Step 1** Draw a normal curve and shade the desired area (Figure 6-20).
+**Step 1** Draw a normal curve and shade the desired area (figures at the end of this example).
 
 **Step 2** $z_1 = \dfrac{1050 - 1200}{150} = -1.0$ and $z_2 = \dfrac{1425 - 1200}{150} = 1.5$
 
 **Step 3** The area to the left of $z_2$ is $0.9332$ and the area to the left of $z_1$ is $0.1587$, so the area between them is $0.9332 - 0.1587 = 0.7745$. The probability is $77.45\%$.
 
 ```{r e6-7-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-pnorm(1425, mean = 1200, sd = 150) - pnorm(1050, mean = 1200, sd = 150)
+z1 <- (1050 - 1200) / 150
+z2 <- (1425 - 1200) / 150
+
+z1
+z2
+pnorm(z2) - pnorm(z1)
 ```
 :::
 
@@ -594,14 +600,17 @@ pnorm(1425, mean = 1200, sd = 150) - pnorm(1050, mean = 1200, sd = 150)
 :::{.callout-tip}
 ## Solution (b)
 
-**Step 1** Draw a normal curve and shade the desired area (Figure 6-22).
+**Step 1** Draw a normal curve and shade the desired area (figures at the end of this example).
 
 **Step 2** $z = \dfrac{1380 - 1200}{150} = \dfrac{180}{150} = 1.2$
 
 **Step 3** The area to the left of $z = 1.2$ is $0.8849$, so the area to the right is $1.0000 - 0.8849 = 0.1151$. The probability that an order is worth more than $1{,}380$ NT dollars is $0.1151$, or $11.51\%$.
 
 ```{r e6-7-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-1 - pnorm(1380, mean = 1200, sd = 150)
+z <- (1380 - 1200) / 150
+
+z
+1 - pnorm(z)
 ```
 :::
 
@@ -657,7 +666,7 @@ At a logistics centre in Taoyuan, the time needed to pick and pack one order ave
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Draw a normal curve and shade the desired area (Figure 6-24).
+**Step 1** Draw a normal curve centred at $6.4$ and shade the area to the left of $5.8$.
 
 **Step 2** $z = \dfrac{5.8 - 6.4}{0.8} = -0.75$
 
@@ -666,13 +675,14 @@ At a logistics centre in Taoyuan, the time needed to pick and pack one order ave
 To find the number of orders, multiply $60 \times 0.2266 = 13.6$ and round to $14$. Approximately **14** of the $60$ randomly selected orders are picked and packed in less than $5.8$ minutes.
 
 ```{r e6-8-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-area <- pnorm(5.8, mean = 6.4, sd = 0.8)
+z <- (5.8 - 6.4) / 0.8
 
-area
-60 * area
+z
+pnorm(z)
+60 * pnorm(z)
 ```
 
-*Note:* for problems using percentages, write the percentage as a decimal before multiplying, and round the answer to the nearest whole number.
+*Note:* a count of orders must be a whole number, so round $13.6$ to $14$.
 :::
 
 ## Finding Data Values Given Specific Probabilities
@@ -690,7 +700,7 @@ $$X = z \cdot \sigma + \mu$$
 
 **Step 1** Draw a normal curve and shade the desired area that represents the probability, proportion, or percentile.
 
-**Step 2** Find the $z$ value from the table that corresponds to the desired area.
+**Step 2** Find the $z$ value whose area in Table A-4 is closest to the desired area (in R, `qnorm()`).
 
 **Step 3** Calculate the $X$ value by using the formula $X = z\sigma + \mu$.
 :::
@@ -710,19 +720,17 @@ A delivery platform pays a quarterly bonus to the riders in the **top $10\%$** b
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Work backward. Subtract $0.1000$ from $1.0000$ to get the area to the left of $X$: $1.0000 - 0.1000 = 0.9000$ (Figure 6-26).
+**Step 1** Work backward. The top $10\%$ lies to the right of $X$, so the area to the left of $X$ is $1.0000 - 0.1000 = 0.9000$.
 
-**Step 2** Look up $0.9000$ in the area portion of Table A-4. The table rounds the answer to $z = 1.28$; computed exactly, $z = 1.2816$.
+**Step 2** The area in Table A-4 closest to $0.9000$ is $0.8997$, which gives $z = 1.28$. In R, `qnorm(0.90)` returns $1.2816$, which also rounds to $1.28$.
 
-**Step 3** $X = z \cdot \sigma + \mu = 1.2816(60) + 480 = 556.89$.
+**Step 3** $X = z \cdot \sigma + \mu = 1.28(60) + 480 = 556.8$.
 
-Because a rider cannot complete a fraction of an order, **557** completed orders should be used as the cutoff: anybody completing $557$ or more qualifies for the bonus.
+Because a rider cannot complete a fraction of an order, **557** completed orders is the cutoff: anybody completing $557$ or more qualifies for the bonus.
 
 ```{r e6-9-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-z <- qnorm(0.90)
-
-z
-z * 60 + 480
+qnorm(0.90)
+1.28 * 60 + 480
 ```
 :::
 
@@ -745,19 +753,17 @@ A transport planner wishes to study the middle $60\%$ of weekdays at a Taipei MR
 :::{.callout-tip}
 ## Solution (a)
 
-**Step 1** Draw the curve and shade the lower $20\%$ (Figure 6-28).
+**Step 1** Draw the curve and shade the lowest $20\%$, the area to the left of $X$.
 
-**Step 2** The $z$ value with area $0.2000$ to its left is $z = -0.8416$ (Table A-4 rounds it to $-0.84$).
+**Step 2** The area in Table A-4 closest to $0.2000$ is $0.2005$, which gives $z = -0.84$. In R, `qnorm(0.20)` returns $-0.8416$, which also rounds to $-0.84$.
 
-**Step 3** $X = z\sigma + \mu = (-0.8416)(5) + 48 = 43.79$
+**Step 3** $X = z\sigma + \mu = (-0.84)(5) + 48 = 43.8$
 
-The quietest $20\%$ of weekdays have fewer than $43.79$ thousand passengers.
+The quietest $20\%$ of weekdays have fewer than $43.8$ thousand passengers.
 
 ```{r e6-10-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-z <- qnorm(0.20)
-
-z
-z * 5 + 48
+qnorm(0.20)
+-0.84 * 5 + 48
 ```
 :::
 
@@ -768,32 +774,33 @@ z * 5 + 48
 :::{.callout-tip}
 ## Solution (b)
 
-**Step 1** Two values are needed, one above and one below the mean (Figure 6-29).
+**Step 1** Two values are needed. The middle $60\%$ leaves $20\%$ in each tail, so shade from the $20$th to the $80$th percentile.
 
-**Step 2** To get the area to the left of the positive $z$ value, add $0.5000 + 0.3000 = 0.8000$. The $z$ value for a left-tail area of $0.8000$ is $0.8416$, and the $z$ value for $0.2000$ is $-0.8416$.
+**Step 2** The lower $z$ value is $-0.84$ from part (a). For the upper one, the area to its left is $0.5000 + 0.3000 = 0.8000$; the closest area in Table A-4 is $0.7995$, so $z = 0.84$.
 
-**Step 3** $X_1 = (-0.8416)(5) + 48 = 43.79$ and $X_2 = (0.8416)(5) + 48 = 52.21$.
+**Step 3** $X_1 = (-0.84)(5) + 48 = 43.8$ and $X_2 = (0.84)(5) + 48 = 52.2$.
 
-The middle $60\%$ of weekdays have between $43.79$ and $52.21$ thousand passengers.
+The middle $60\%$ of weekdays have between $43.8$ and $52.2$ thousand passengers.
 
 ```{r e6-10-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-qnorm(0.20) * 5 + 48
-qnorm(0.80) * 5 + 48
+qnorm(0.80)
+-0.84 * 5 + 48
+0.84 * 5 + 48
 ```
 :::
 
 ## Determining Normality
 
-A bell-shaped distribution is only one of many shapes a distribution can assume, but it is very important since many statistical methods require the distribution of values to be normally or approximately normally shaped. Statisticians check normality in several ways.
+Many methods in later chapters assume that the data come from a normal, or nearly normal, population. Before using them, check the data in three simple ways.
 
 :::{.callout-important}
 ## Checking a Data Set for Normality
 
-1. **Histogram.** Draw a histogram and check its shape. If it is not approximately bell-shaped, the data are not normally distributed.
+1. **Histogram.** Draw a histogram. If its shape is clearly not bell-shaped, the data are not normally distributed.
 2. **Pearson coefficient (PC) of skewness**, also called **Pearson's index of skewness**:
 $$PC = \frac{3(\bar{X} - \text{median})}{s}$$
-If the index is **greater than or equal to $+1$** or **less than or equal to $-1$**, the data are significantly skewed.
-3. **Outliers.** Check for outliers with the method of Chapter 3: a value more than $1.5(IQR)$ below $Q_1$ or above $Q_3$. Even one or two outliers can have a big effect on normality.
+A value of $PC \geq 1$ or $PC \leq -1$ means the data are **significantly skewed**.
+3. **Outliers.** Use the rule of Chapter 3: an outlier lies more than $1.5(IQR)$ below $Q_1$ or above $Q_3$. Even one or two outliers can make a data set far from normal.
 :::
 
 ## Example 6-11 {#example-6-11}
@@ -801,7 +808,7 @@ If the index is **greater than or equal to $+1$** or **less than or equal to $-1
 :::{.callout-warning}
 ## Supplier Lead Times
 
-A trading company recorded the number of days of finished-goods inventory held by each of $18$ supplier factories. Determine if the data are approximately normally distributed. *(hypothetical data)*
+A trading company recorded the lead time of each of its $18$ supplier factories, that is, the number of days from placing a purchase order to receiving the goods. Determine if the data are approximately normally distributed. *(hypothetical data)*
 
 ```
   12    21    26    33    35    38    42    45    47
@@ -816,7 +823,7 @@ A trading company recorded the number of days of finished-goods inventory held b
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Construct a frequency distribution and draw a histogram (Figure 6-30).
+**Step 1** Construct a frequency distribution and draw a histogram (next slide).
 
 ```{r e6-11-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 lead_days <- c(12, 21, 26, 33, 35, 38, 42, 45, 47,
@@ -872,13 +879,15 @@ $PC$ is not greater than $+1$ nor less than $-1$, so the distribution is **not s
 :::{.callout-tip}
 ## Solution
 
-**Step 3** Check for outliers: $Q_1 = 35.75$ and $Q_3 = 62$, so $IQR = 26.25$. An outlier would be below $35.75 - 1.5(26.25) = -3.62$ or above $62 + 1.5(26.25) = 101.38$. There are **no outliers**.
+**Step 3** Check for outliers. With the quartile procedure of Chapter 3, $Q_1$ is the median of the lower $9$ values and $Q_3$ the median of the upper $9$: $Q_1 = 35$, $Q_3 = 63$, so $IQR = 28$. An outlier would be below $35 - 1.5(28) = -7$ or above $63 + 1.5(28) = 105$. There are **no outliers**.
 
 ```{r e6-11-4, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-quantile(lead_days, c(0.25, 0.75))
-IQR(lead_days)
-35.75 - 1.5 * 26.25
-62 + 1.5 * 26.25
+sorted <- sort(lead_days)
+
+median(sorted[1:9])
+median(sorted[10:18])
+35 - 1.5 * 28
+63 + 1.5 * 28
 ```
 
 Bell-shaped, not significantly skewed, no outliers: the distribution is **approximately normally distributed**.
@@ -905,7 +914,7 @@ The data shown are the numbers of customers served by a night-market stall on $1
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Construct a frequency distribution and draw a histogram (Figure 6-31).
+**Step 1** Construct a frequency distribution and draw a histogram (next slide).
 
 ```{r e6-12-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 customers <- c(142,  95, 131, 152, 108, 145,
@@ -963,13 +972,15 @@ Since $PC$ is less than $-1$, the distribution is **significantly skewed to the 
 :::{.callout-tip}
 ## Solution
 
-**Step 3** Check for outliers: $Q_1 = 95$, $Q_3 = 145$, $IQR = 50$. Any value below $95 - 1.5(50) = 20$ or above $145 + 1.5(50) = 220$ is an outlier. There are **no outliers**.
+**Step 3** Check for outliers. The median $131$ is the 9th of the $17$ sorted values, so $Q_1$ is the median of the $8$ values below it and $Q_3$ the median of the $8$ values above it: $Q_1 = 86.5$, $Q_3 = 146$, $IQR = 59.5$. An outlier would be below $86.5 - 1.5(59.5) = -2.75$ or above $146 + 1.5(59.5) = 235.25$. There are **no outliers**.
 
 ```{r e6-12-4, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-quantile(customers, c(0.25, 0.75))
-IQR(customers)
-95 - 1.5 * 50
-145 + 1.5 * 50
+sorted <- sort(customers)
+
+median(sorted[1:8])
+median(sorted[10:17])
+86.5 - 1.5 * 59.5
+146 + 1.5 * 59.5
 ```
 
 In summary, the distribution is **significantly negatively skewed**.
@@ -977,7 +988,7 @@ In summary, the distribution is **significantly negatively skewed**.
 
 ## Normal Quantile Plots in R
 
-Another method used to check normality is to draw a **normal quantile plot**. **Quantiles** (sometimes called **fractiles**) are values that separate the data set into approximately equal groups. A normal quantile plot graphs the data values against the $z$ values of the corresponding quantiles. **If the points do not lie in an approximately straight line, normality can be rejected.**
+A fourth check is the **normal quantile plot**. **Quantiles** (also called **fractiles**) are values that cut an ordered data set into groups of about equal size. The plot puts each data value against the $z$ value it would have if the data were normal. **If the points are far from a straight line, the data are not normal.**
 
 ```{r s6-2-1, echo=T, warning=FALSE, out.width="60%", fig.align='center', fig.height=3.5}
 ggplot(data.frame(lead_days), aes(sample = lead_days)) +
@@ -999,44 +1010,44 @@ ggplot(data.frame(customers), aes(sample = customers)) +
        x = "Theoretical quantiles (z)", y = "Sample quantiles")
 ```
 
-Other methods include normal probability graph paper, the chi-square goodness-of-fit test (Chapter 11), the Kolmogorov-Smirnov test and the Lilliefors test.
+Formal tests of normality also exist, for example the chi-square goodness-of-fit test (Chapter 11), the Kolmogorov-Smirnov test and the Lilliefors test.
 
 # Section 6-3: The Central Limit Theorem {background-color="#2c4a6e"}
 
 ## Distribution of Sample Means
 
-In addition to knowing how individual data values vary about the mean for a population, statisticians want to know how the **means of samples** of the same size taken from the same population vary about the population mean.
+Sections 6-1 and 6-2 dealt with **individual** values. This section asks a different question: if we draw many samples of the same size, how much do their **means** vary around the population mean $\mu$?
 
-Suppose an analyst selects a sample of $30$ online orders and finds the mean order value to be $1{,}180$ NT dollars, then selects a second sample with mean $1{,}215$ NT dollars, and continues for $100$ samples. The mean becomes a random variable, and the sample means $1{,}180, 1{,}215, 1{,}164, \ldots, 1{,}232$ constitute a **sampling distribution of sample means**.
+An analyst draws $30$ online orders and finds a mean order value of $1{,}180$ NT dollars. A second sample of $30$ gives $1{,}215$, a third $1{,}164$, and so on. Each new sample gives a different mean, so the sample mean is itself a **random variable**, with a distribution of its own.
 
 :::{.callout-note}
 ## Sampling Distribution of Sample Means
 
-A **sampling distribution of sample means** is a distribution using the means computed from **all possible random samples** of a specific size taken from a population.
+A **sampling distribution of sample means** is the distribution of the means of **all possible random samples** of one fixed size drawn from a population.
 :::
 
 ---
 
 ## Sampling Error
 
-If the samples are randomly selected **with replacement**, the sample means will for the most part be somewhat different from the population mean $\mu$. These differences are caused by **sampling error**.
+Most sample means differ somewhat from $\mu$, even when every sample is drawn at random. The difference comes from **sampling error**.
 
 :::{.callout-note}
 ## Sampling Error
 
-**Sampling error** is the difference between the sample measure and the corresponding population measure, due to the fact that the sample is not a perfect representation of the population.
+**Sampling error** is the difference between a sample statistic and the corresponding population parameter. It arises because a sample never represents the population perfectly.
 :::
 
 :::{.callout-important}
 ## Properties of the Distribution of Sample Means
 
-1. The **mean of the sample means** will be the same as the population mean.
-2. The **standard deviation of the sample means** will be smaller than the standard deviation of the population, and it will be equal to the population standard deviation divided by the square root of the sample size.
+1. The **mean of the sample means** equals the population mean $\mu$.
+2. The **standard deviation of the sample means** is smaller than the population standard deviation: it equals $\sigma$ divided by $\sqrt{n}$.
 :::
 
 ## A 10-Point Quiz Illustration
 
-A lecturer gave a $10$-point quiz to a small class of four students; the results were $3$, $5$, $7$ and $9$. Treat the four students as the population.
+Take a tiny population whose distribution we know completely: four quiz scores, $3$, $5$, $7$ and $9$ (out of $10$).
 
 ```{r s6-3-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 quiz_scores <- c(3, 5, 7, 9)
@@ -1046,13 +1057,13 @@ sigma <- sqrt(sum((quiz_scores - 6)^2) / 4)
 sigma
 ```
 
-The graph of the original distribution is a **uniform distribution** (Figure 6-32): each score occurs once.
+The population mean is $6$. Each score occurs once, so the population has a flat (**uniform**) distribution.
 
 ---
 
 ## A 10-Point Quiz Illustration
 
-All samples of size $2$ taken **with replacement**, and the mean of each sample:
+Now list all $4 \times 4 = 16$ samples of size $2$ drawn **with replacement**, and the mean of each sample:
 
 ```{r s6-3-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 samples <- expand.grid(first = quiz_scores, second = quiz_scores)
@@ -1078,14 +1089,14 @@ sqrt(sum((sample_means - 6)^2) / 16)
 sigma / sqrt(2)
 ```
 
-The histogram of the sample means appears approximately normal, the mean of the sample means equals the population mean, and the standard deviation of the sample means equals $\sigma/\sqrt{n}$.
+The original scores are flat, yet the sample means pile up in the middle. Their mean is $6 = \mu$, and their standard deviation equals $\sigma/\sqrt{2}$.
 
 ## The Standard Error of the Mean
 
 :::{.callout-note}
 ## Standard Error of the Mean
 
-If all possible samples of size $n$ are taken with replacement from the same population, the mean of the sample means, denoted $\mu_{\bar{X}}$, equals the population mean $\mu$; and the standard deviation of the sample means, denoted $\sigma_{\bar{X}}$, equals $\sigma/\sqrt{n}$. The standard deviation of the sample means is called the **standard error of the mean**.
+The standard deviation of the sample means, $\sigma_{\bar{X}}$, is called the **standard error of the mean**. For samples of size $n$ drawn with replacement, $\sigma_{\bar{X}} = \sigma/\sqrt{n}$, and the mean of the sample means is $\mu_{\bar{X}} = \mu$.
 :::
 
 :::{.callout-important}
@@ -1096,12 +1107,12 @@ $$\mu_{\bar{X}} = \mu \qquad\qquad \sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}}$$
 
 ## The Central Limit Theorem
 
-A third property of the sampling distribution of sample means concerns the **shape** of the distribution, and is explained by the central limit theorem.
+The two properties above give the centre and the spread of the sample means. The central limit theorem gives their **shape**.
 
 :::{.callout-note}
 ## The Central Limit Theorem
 
-As the sample size $n$ **increases without limit**, the shape of the distribution of the sample means taken with replacement from a population with mean $\mu$ and standard deviation $\sigma$ will approach a **normal distribution**. This distribution will have a mean $\mu$ and a standard deviation $\sigma/\sqrt{n}$.
+Draw samples of size $n$ (with replacement) from **any** population with mean $\mu$ and standard deviation $\sigma$. As $n$ **grows**, the distribution of the sample means gets closer and closer to a **normal distribution** with mean $\mu$ and standard deviation $\sigma/\sqrt{n}$.
 :::
 
 :::{.callout-important}
@@ -1109,7 +1120,7 @@ As the sample size $n$ **increases without limit**, the shape of the distributio
 
 $$z = \frac{\bar{X} - \mu}{\sigma/\sqrt{n}}$$
 
-The denominator must be adjusted because means are used instead of individual data values; it is the standard deviation of the sample means.
+The denominator is $\sigma/\sqrt{n}$, not $\sigma$, because we standardize a **sample mean**, whose standard deviation is the standard error.
 :::
 
 ---
@@ -1119,11 +1130,11 @@ The denominator must be adjusted because means are used instead of individual da
 :::{.callout-important}
 ## When the Central Limit Theorem Applies
 
-1. When the **original variable is normally distributed**, the distribution of the sample means will be normally distributed **for any sample size $n$**.
-2. When the distribution of the original variable is **not normal**, a sample size of **$30$ or more** is needed to use a normal distribution to approximate the distribution of the sample means. The larger the sample, the better the approximation.
+1. If the **original variable is normal**, the sample means are normal **for every sample size $n$**.
+2. If the original variable is **not normal**, use the normal approximation only when $n \geq 30$. The larger $n$ is, the better the approximation.
 :::
 
-**In R:** use `pnorm(xbar, mean = mu, sd = sigma / sqrt(n))`.
+**In R:** compute the standard error and $z$ first, then use `pnorm(z)`, exactly as in Section 6-2.
 
 ---
 
@@ -1161,11 +1172,9 @@ Calls handled by the customer-service centre of an online retailer last an avera
 :::{.callout-tip}
 ## Solution
 
-Since the variable is approximately normally distributed, the distribution of sample means is approximately normal with a mean of $4.5$ and standard error
+The variable is normal, so the sample means are normal for any $n$, with mean $4.5$ and standard error $\sigma_{\bar{X}} = \sigma/\sqrt{n} = 1.25/\sqrt{25} = 0.25$.
 
-$$\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} = \frac{1.25}{\sqrt{25}} = 0.25$$
-
-**Step 1** Draw a normal curve and shade the desired area (Figure 6-35).
+**Step 1** Draw a normal curve centred at $4.5$ and shade the area to the right of $\bar{X} = 5.0$.
 
 **Step 2** $z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}} = \dfrac{5.0 - 4.5}{0.25} = 2.00$
 
@@ -1173,9 +1182,11 @@ $$\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} = \frac{1.25}{\sqrt{25}} = 0.25$$
 
 ```{r e6-13-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 se <- 1.25 / sqrt(25)
+z <- (5.0 - 4.5) / se
 
 se
-1 - pnorm(5.0, mean = 4.5, sd = se)
+z
+1 - pnorm(z)
 ```
 
 The probability that the $25$ calls last more than $5.0$ minutes on average is **2.28%**.
@@ -1196,7 +1207,7 @@ A courier company's vans deliver an average of $120$ parcels per day. Assume the
 :::{.callout-tip}
 ## Solution
 
-**Step 1** Draw a normal curve and shade the desired area (Figure 6-36). Since the sample is $30$ or more, the normality assumption is not necessary.
+**Step 1** Draw a normal curve centred at $120$ and shade the area between $114$ and $123$. Since $n = 36 \geq 30$, the population need not be normal.
 
 **Step 2** The standard error is $18/\sqrt{36} = 3$, so $z_1 = \dfrac{114 - 120}{3} = -2$ and $z_2 = \dfrac{123 - 120}{3} = 1$.
 
@@ -1204,9 +1215,13 @@ A courier company's vans deliver an average of $120$ parcels per day. Assume the
 
 ```{r e6-14-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 se <- 18 / sqrt(36)
+z1 <- (114 - 120) / se
+z2 <- (123 - 120) / se
 
 se
-pnorm(123, mean = 120, sd = se) - pnorm(114, mean = 120, sd = se)
+z1
+z2
+pnorm(z2) - pnorm(z1)
 ```
 :::
 
@@ -1229,7 +1244,7 @@ Imported shipments arriving at a Taiwanese port clear customs in an average of $
 :::{.callout-tip}
 ## Solution (a)
 
-Since the question concerns an **individual** shipment, use $z = \dfrac{X - \mu}{\sigma}$ (Figure 6-37).
+**Step 1** The question is about **one individual** shipment, so use $z = \dfrac{X - \mu}{\sigma}$ and shade the area to the left of $3.3$.
 
 **Step 2** $z = \dfrac{3.3 - 3.2}{0.5} = 0.20$
 
@@ -1238,7 +1253,10 @@ Since the question concerns an **individual** shipment, use $z = \dfrac{X - \mu}
 The probability of selecting a shipment that clears customs in fewer than $3.3$ days is $0.5793$, or $57.93\%$.
 
 ```{r e6-15-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-pnorm(3.3, mean = 3.2, sd = 0.5)
+z <- (3.3 - 3.2) / 0.5
+
+z
+pnorm(z)
 ```
 :::
 
@@ -1249,7 +1267,7 @@ pnorm(3.3, mean = 3.2, sd = 0.5)
 :::{.callout-tip}
 ## Solution (b)
 
-Since the question concerns the **mean of a sample** of size $36$, use the central limit theorem formula $z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}}$ (Figure 6-38).
+**Step 1** The question is about the **mean of a sample** of $36$, so use the central limit theorem formula $z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}}$.
 
 **Step 2** $z = \dfrac{3.3 - 3.2}{0.5/\sqrt{36}} = 1.20$
 
@@ -1257,12 +1275,14 @@ Since the question concerns the **mean of a sample** of size $36$, use the centr
 
 ```{r e6-15-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 se <- 0.5 / sqrt(36)
+z <- (3.3 - 3.2) / se
 
 se
-pnorm(3.3, mean = 3.2, sd = se)
+z
+pnorm(z)
 ```
 
-The gap of about $30.6$ percentage points between (a) and (b) arises because the distribution of sample means is **much less variable** than the distribution of individual data values: as the sample size increases, the standard deviation of the means decreases.
+The answers differ by about $30.6$ percentage points because sample means vary **much less** than individual values: the standard error $0.5/\sqrt{36} = 0.083$ is far smaller than $\sigma = 0.5$.
 :::
 
 ## Table 6-1
@@ -1272,11 +1292,11 @@ The gap of about $30.6$ percentage points between (a) and (b) arises because the
 
 | Formula | Use |
 |---|---|
-| $z = \dfrac{X - \mu}{\sigma}$ | Used to gain information about an **individual data value** when the variable is normally distributed |
-| $z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}}$ | Used to gain information, when applying the central limit theorem, about a **sample mean** when the variable is normally distributed or when the sample size is $30$ or more |
+| $z = \dfrac{X - \mu}{\sigma}$ | A question about **one individual value**; the variable must be normal |
+| $z = \dfrac{\bar{X} - \mu}{\sigma/\sqrt{n}}$ | A question about a **sample mean** (central limit theorem); the variable is normal, or $n \geq 30$ |
 :::
 
-Notice that the first formula contains $X$, an individual data value, while the second contains $\bar{X}$, the sample mean.
+Look at the numerator: $X$ means one data value, $\bar{X}$ means the mean of a sample.
 
 ## Finite Population Correction Factor (Optional)
 
@@ -1299,21 +1319,21 @@ $$\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}} \cdot \sqrt{\frac{N-n}{N-1}} \qquad
 :::{.callout-warning}
 ## Caution
 
-It is needed when the sample is relatively large — usually **more than $5\%$ of the population**. When the population is large and the sample small, the factor is very close to $1.00$ and is generally omitted.
+Use the factor when the sample is **more than $5\%$ of the population**. For a small sample from a large population the factor is very close to $1$, so it is usually left out.
 :::
 
 # Section 6-4: The Normal Approximation to the Binomial Distribution {background-color="#2c4a6e"}
 
 ## Why Use the Normal Approximation?
 
-When $n$ is large (say, $100$), binomial calculations are too difficult by hand, so a normal distribution is used instead. Recall from Chapter 5 that a **binomial distribution** has these characteristics:
+When $n$ is large (say, $100$), binomial probabilities are tedious to compute by hand, and a normal distribution gives a quick approximation. Recall from Chapter 5 that a **binomial experiment** has these characteristics:
 
 1. There must be a **fixed number of trials**.
 2. The outcome of each trial must be **independent**.
 3. Each trial can have only **two outcomes**, or outcomes reducible to two.
 4. The **probability of a success must remain the same** for each trial.
 
-As $n$ increases with $p$ near $0.5$, the binomial shape becomes similar to a normal distribution. **But when $p$ is close to $0$ or $1$ and $n$ is relatively small, a normal approximation is inaccurate.**
+The binomial distribution looks more and more like a normal curve as $n$ grows, especially when $p$ is near $0.5$. **When $p$ is close to $0$ or $1$ and $n$ is small, the binomial distribution is skewed and the normal approximation is poor.**
 
 ---
 
@@ -1322,12 +1342,12 @@ As $n$ increases with $p$ near $0.5$, the binomial shape becomes similar to a no
 :::{.callout-important}
 ## Rule of Thumb
 
-A normal approximation should be used only when $n \cdot p$ and $n \cdot q$ are **both greater than or equal to 5**, where $q = 1 - p$.
+Use the normal approximation only when **both** $n \cdot p \geq 5$ **and** $n \cdot q \geq 5$, where $q = 1 - p$.
 
 Also, $\mu = n \cdot p$ and $\sigma = \sqrt{n \cdot p \cdot q}$.
 :::
 
-For example, if $p = 0.3$ and $n = 10$, then $np = 3$, so a normal distribution should **not** be used; if $p = 0.5$ and $n = 10$, then $np = nq = 5$ and it **can** be used.
+For example, with $n = 20$ and $p = 0.15$, $np = 3 < 5$, so the normal approximation should **not** be used; with $n = 20$ and $p = 0.5$, $np = nq = 10$, so it **can** be used.
 
 ---
 
@@ -1335,16 +1355,16 @@ For example, if $p = 0.3$ and $n = 10$, then $np = 3$, so a normal distribution 
 
 ```{r s6-4-1, echo=T, warning=FALSE, out.width="65%", fig.align='center', fig.height=3}
 binomial_shapes <- data.frame(
-  label       = rep(c("n = 10, p = 0.3 (np = 3)", "n = 10, p = 0.5 (np = 5, nq = 5)"),
-                    each = 11),
-  x           = c(0:10, 0:10),
-  probability = c(dbinom(0:10, 10, 0.3), dbinom(0:10, 10, 0.5))
+  label       = rep(c("n = 20, p = 0.15 (np = 3)", "n = 20, p = 0.5 (np = nq = 10)"),
+                    each = 21),
+  x           = c(0:20, 0:20),
+  probability = c(dbinom(0:20, 20, 0.15), dbinom(0:20, 20, 0.5))
 )
 
 ggplot(binomial_shapes, aes(x, probability)) +
   geom_col() +
   facet_wrap(~ label) +
-  labs(title = "Figure 6-39: binomial distribution and a normal distribution",
+  labs(title = "Binomial distributions with n = 20",
        x = "X", y = "P(X)")
 ```
 
@@ -1353,10 +1373,10 @@ ggplot(binomial_shapes, aes(x, probability)) +
 :::{.callout-note}
 ## Correction for Continuity
 
-A **correction for continuity** is a correction employed when a **continuous** distribution is used to approximate a **discrete** distribution.
+A **correction for continuity** adjusts a whole number $\pm 0.5$ when a **continuous** distribution is used to approximate a **discrete** one.
 :::
 
-The continuity correction means that for any specific value of $X$, say $8$, the **boundaries** of $X$ in the binomial distribution (in this case $7.5$ to $8.5$) must be used. For $P(X = 8)$ the correction is $P(7.5 < X < 8.5)$; for $P(X \leq 7)$ it is $P(X < 7.5)$; for $P(X \geq 3)$ it is $P(X > 2.5)$.
+A binomial value such as $X = 12$ becomes the interval from $11.5$ to $12.5$ on the continuous normal scale. So $P(X = 12)$ becomes $P(11.5 < X < 12.5)$, $P(X \leq 12)$ becomes $P(X < 12.5)$, and $P(X \geq 12)$ becomes $P(X > 11.5)$.
 
 ---
 
@@ -1383,17 +1403,17 @@ For all cases, $\mu = n \cdot p$, $\sigma = \sqrt{n \cdot p \cdot q}$, $n \cdot 
 :::{.callout-important}
 ## Procedure for the Normal Approximation to the Binomial Distribution
 
-**Step 1** Check to see whether the normal approximation can be used.
+**Step 1** Check that $np \geq 5$ and $nq \geq 5$.
 
-**Step 2** Find the mean $\mu$ and the standard deviation $\sigma$.
+**Step 2** Compute $\mu = np$ and $\sigma = \sqrt{npq}$.
 
-**Step 3** Write the problem in probability notation, using $X$.
+**Step 3** Write the question in probability notation, using $X$.
 
-**Step 4** Rewrite the problem by using the continuity correction factor, and show the corresponding area under the normal distribution.
+**Step 4** Apply the continuity correction (Table 6-2).
 
-**Step 5** Find the corresponding $z$ values.
+**Step 5** Convert the corrected boundaries to $z$ values, rounded to two decimals.
 
-**Step 6** Find the solution.
+**Step 6** Find the area in Table A-4, or with `pnorm(z)` in R.
 :::
 
 ## Example 6-16 {#example-6-16}
@@ -1419,11 +1439,11 @@ Here $p = 0.30$, $q = 0.70$ and $n = 150$.
 
 **Step 3** $P(X = 52)$
 
-**Step 4** Using approximation 1 in Table 6-2: $P(51.5 < X < 52.5)$ (Figure 6-40).
+**Step 4** Using approximation 1 in Table 6-2: $P(51.5 < X < 52.5)$.
 
 **Step 5** $z_1 = \dfrac{51.5 - 45}{5.61} \approx 1.16$ and $z_2 = \dfrac{52.5 - 45}{5.61} \approx 1.34$
 
-**Step 6** The area between $z_1$ and $z_2$ is $0.0327$, or about $3.27\%$.
+**Step 6** The area between them is $0.9099 - 0.8770 = 0.0329$, or about $3.29\%$.
 :::
 
 ---
@@ -1440,11 +1460,13 @@ Here $p = 0.30$, $q = 0.70$ and $n = 150$.
 150 * 0.70
 sigma <- sqrt(150 * 0.30 * 0.70)
 sigma
-pnorm(52.5, mean = 45, sd = sigma) - pnorm(51.5, mean = 45, sd = sigma)
+(51.5 - 45) / sigma
+(52.5 - 45) / sigma
+pnorm(1.34) - pnorm(1.16)
 dbinom(52, 150, 0.30)
 ```
 
-The normal approximation gives **0.0327**, and the exact binomial probability is $0.032$.
+R gives $z_1 = 1.158$ and $z_2 = 1.336$; rounded to two decimals as in Table A-4 they are $1.16$ and $1.34$. The normal approximation gives **0.0329**, and the exact binomial probability (`dbinom`) is $0.0320$.
 :::
 
 ## Example 6-17 {#example-6-17}
@@ -1468,11 +1490,11 @@ Fifteen percent of the orders placed on an online marketplace are returned. If a
 
 **Step 3** $P(X \geq 24)$
 
-**Step 4** Using approximation 2 in Table 6-2: $P(X > 24 - 0.5) = P(X > 23.5)$ (Figure 6-41).
+**Step 4** Using approximation 2 in Table 6-2: $P(X > 24 - 0.5) = P(X > 23.5)$.
 
 **Step 5** $z = \dfrac{23.5 - 36}{5.53} \approx -2.26$
 
-**Step 6** The area to the right of that $z$ value is $0.9881$, or $98.81\%$.
+**Step 6** The area to the right of $z = -2.26$ is $1 - 0.0119 = 0.9881$, or $98.81\%$.
 :::
 
 ---
@@ -1489,11 +1511,12 @@ Fifteen percent of the orders placed on an online marketplace are returned. If a
 240 * 0.85
 sigma <- sqrt(240 * 0.15 * 0.85)
 sigma
-1 - pnorm(23.5, mean = 36, sd = sigma)
+(23.5 - 36) / sigma
+1 - pnorm(-2.26)
 1 - pbinom(23, 240, 0.15)
 ```
 
-In a random sample of $240$ orders the probability of $24$ or more being returned is **98.81%**; the exact binomial probability is $0.991$.
+In a random sample of $240$ orders the probability of $24$ or more being returned is **98.81%**; the exact binomial probability is $0.9910$.
 :::
 
 ## Example 6-18 {#example-6-18}
@@ -1515,13 +1538,15 @@ A recent in-store survey found that $45\%$ of shoppers at a department store pay
 
 **Step 2** $\mu = np = 54$ and $\sigma = \sqrt{npq} = \sqrt{(120)(0.45)(0.55)} \approx 5.45$
 
-**Step 3** $P(X \leq 48)$, which with the correction factor becomes $P(X < 48 + 0.5) = P(X < 48.5)$ (Figure 6-42).
+**Step 3** $P(X \leq 48)$
 
-**Step 4** $z = \dfrac{48.5 - 54}{5.45} \approx -1.01$
+**Step 4** Using approximation 4 in Table 6-2: $P(X < 48 + 0.5) = P(X < 48.5)$.
 
-**Step 5** The area to the left of that $z$ value is $0.1564$, or $15.64\%$.
+**Step 5** $z = \dfrac{48.5 - 54}{5.45} \approx -1.01$
 
-The probability that at most $48$ of the $120$ shoppers pay with a mobile wallet is **15.64%**.
+**Step 6** The area to the left of $z = -1.01$ is $0.1562$, or $15.62\%$.
+
+The probability that at most $48$ of the $120$ shoppers pay with a mobile wallet is **15.62%**.
 :::
 
 ---
@@ -1538,9 +1563,12 @@ The probability that at most $48$ of the $120$ shoppers pay with a mobile wallet
 120 * 0.55
 sigma <- sqrt(120 * 0.45 * 0.55)
 sigma
-pnorm(48.5, mean = 54, sd = sigma)
+(48.5 - 54) / sigma
+pnorm(-1.01)
 pbinom(48, 120, 0.45)
 ```
+
+$z = -1.009$ rounds to $-1.01$. The exact binomial probability (`pbinom`) is $0.1564$, close to the approximation $0.1562$.
 :::
 
 ## Example 6-19 {#example-6-19}
@@ -1548,7 +1576,7 @@ pbinom(48, 120, 0.45)
 :::{.callout-warning}
 ## Binomial versus Normal Approximation
 
-When $n = 12$ and $p = 0.5$, use the binomial distribution table (Table A-2 in Appendix A) to find the probability that $X = 8$. Then use the normal approximation to find the probability that $X = 8$.
+When $n = 16$ and $p = 0.5$, use the binomial distribution table (Table A-2 in Appendix A) to find the probability that $X = 10$. Then use the normal approximation to find the same probability.
 :::
 
 ---
@@ -1558,15 +1586,15 @@ When $n = 12$ and $p = 0.5$, use the binomial distribution table (Table A-2 in A
 :::{.callout-tip}
 ## Solution
 
-From Table A-2, for $n = 12$, $p = 0.5$ and $X = 8$, the probability is $0.121$.
+From Table A-2, for $n = 16$, $p = 0.5$ and $X = 10$, the probability is $0.122$.
 
-For a normal approximation, $\mu = np = (12)(0.5) = 6$ and $\sigma = \sqrt{npq} = \sqrt{(12)(0.5)(0.5)} = \sqrt{3} \approx 1.73$.
+For a normal approximation, $\mu = np = (16)(0.5) = 8$ and $\sigma = \sqrt{npq} = \sqrt{(16)(0.5)(0.5)} = \sqrt{4} = 2$.
 
-Now $X = 8$ is represented by the boundaries $7.5$ and $8.5$, so
+With the continuity correction, $X = 10$ becomes the interval from $9.5$ to $10.5$, so
 
-$$z_1 = \frac{7.5 - 6}{1.73} \approx 0.87 \qquad z_2 = \frac{8.5 - 6}{1.73} \approx 1.44$$
+$$z_1 = \frac{9.5 - 8}{2} = 0.75 \qquad z_2 = \frac{10.5 - 8}{2} = 1.25$$
 
-The area between these boundaries is $0.1188$ — very close to the exact binomial probability $0.1208$ (Figure 6-43).
+The area between them is $0.8944 - 0.7734 = 0.1210$, very close to the exact binomial probability $0.122$.
 :::
 
 ---
@@ -1579,12 +1607,15 @@ The area between these boundaries is $0.1188$ — very close to the exact binomi
 **Compute in R**
 
 ```{r e6-19-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-12 * 0.5
-12 * 0.5
-sigma <- sqrt(12 * 0.5 * 0.5)
+sigma <- sqrt(16 * 0.5 * 0.5)
+z1 <- (9.5 - 8) / sigma
+z2 <- (10.5 - 8) / sigma
+
+dbinom(10, 16, 0.5)
 sigma
-dbinom(8, 12, 0.5)
-pnorm(8.5, mean = 6, sd = sigma) - pnorm(7.5, mean = 6, sd = sigma)
+z1
+z2
+pnorm(z2) - pnorm(z1)
 ```
 :::
 
@@ -1595,7 +1626,7 @@ pnorm(8.5, mean = 6, sd = sigma) - pnorm(7.5, mean = 6, sd = sigma)
 :::{.callout-warning}
 ## Caution
 
-Here $np = 6$ and $nq = 6$ — only just above the minimum threshold of $5$. The normal approximation may be less accurate for small $n$, yet $0.1188$ is still close to the exact value $0.1208$.
+Here $np = nq = 8$, not far above the minimum of $5$. With such a small $n$ the approximation can be rough, yet $0.1210$ is still close to the exact value $0.122$.
 
 A normal distribution can also be used to approximate other distributions, such as the **Poisson** distribution (Table A-3 in Appendix A).
 :::

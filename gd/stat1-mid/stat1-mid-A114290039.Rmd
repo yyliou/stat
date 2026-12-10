@@ -1,0 +1,402 @@
+---
+title: "stat1-mid-A114290039"
+author: "A114290004, A114290016, A114290025, A114290027,A114290039"
+date: "2026-11-11"
+output: pdf_document
+---
+Division of Labor
+A114290004 Question 4,5,6
+A114290016 Question 13,14,15
+A114290025 Question 1,2,3
+A114290027 Question 10,11,12
+A114290039 Question 7,8,9
+
+```{r}
+print(uuid::UUIDgenerate())
+a <- NULL
+b <- NULL
+c <- NULL
+d <- NULL
+```
+
+Question 1.
+(a)
+1.order number: Qualitative
+2.Payment method: Qualitative
+3.Customer's rating of the delivery: Qualitative
+4.Number of books in the order: Quantitative, Discrete
+5.Delivery time in hours: Quantitative, Continuous
+6.Outdoor temperature at delivery: Quantitative, Continuous
+(b)
+1. Order number: Nominal
+2. Payment method: Nominal
+3. Customer's rating: Ordinal
+4. Number of books: Ratio
+5. Delivery time: Ratio
+6. Outdoor temperature: Interval
+
+Question 2.
+(a)
+```{r}
+set.seed(2026)
+sample(1:600, 12)
+```
+(b)
+Study Type: Observational Study
+Confounding Variable: Customer income
+Explanation: Richer customers are more likely to use the app and naturally spend more money.
+
+Question 3.
+```{r}
+reason <- c("Late", "Photo", "Size", "Late", "Size", "Photo",
+            "Photo", "Quality", "Size", "Quality", "Late", "Size",
+            "Size", "Quality", "Size", "Size", "Size", "Size",
+            "Size", "Quality", "Size", "Size", "Quality", "Size",
+            "Quality", "Other", "Late", "Photo", "Other", "Photo",
+            "Size", "Photo", "Size", "Size", "Photo", "Quality",
+            "Other", "Photo", "Size", "Size")
+(a)
+table(reason)
+prop.table(table(reason)) * 100
+(b)
+library(ggplot2)
+
+df <- as.data.frame(table(reason))
+
+df$reason <- factor(df$reason,
+                    levels = df$reason[order(df$Freq, decreasing = TRUE)])
+
+ggplot(df, aes(x = reason, y = Freq)) +
+  geom_col()
+```
+Question 4.
+```{r}
+(a)
+wait <- c(35, 19, 26, 11, 15, 20, 45, 31, 29, 49,
+          14, 9, 6, 47, 42, 24, 21, 13, 33, 21,
+          28, 22, 16, 25, 18, 23, 12, 37, 39, 17)
+
+breaks <- c(5.5, 13.5, 21.5, 29.5, 37.5, 45.5, 53.5)
+
+group <- cut(wait, breaks = breaks)
+
+freq <- table(group)
+
+freq
+
+cumsum(freq)
+(b)
+hist(wait,
+     breaks = breaks,
+     right = TRUE,
+     include.lowest = TRUE,
+     main = "Waiting Time Histogram",
+     xlab = "Waiting Time",
+     ylab = "Frequency")
+```
+Question 5.
+```{r}
+(a)
+library(ggplot2)
+
+bank <- data.frame(
+  Bank = c("A", "B", "C"),
+  Rate = c(1.85, 1.75, 1.70)
+)
+
+ggplot(bank, aes(x = Bank, y = Rate)) +
+  geom_col() +
+  coord_cartesian(ylim = c(1.6, 1.9))
+
+(b)
+ggplot(bank, aes(x = Bank, y = Rate)) +
+  geom_col() +
+  coord_cartesian(ylim = c(0, 2))
+
+```
+Question 6.
+```{r}
+(a)
+salary <- c(32000, 35000, 35000, 38000,
+            41000, 46000, 158000)
+
+mean(salary)
+
+median(salary)
+
+mode_salary <- function(x) {
+  names(which.max(table(x)))
+}
+
+mode_salary(salary)
+
+midrange <- (min(salary) + max(salary)) / 2
+
+midrange
+
+(b)
+median(salary)
+```
+Question 7.
+```{r}
+supplier_a <- c(8, 14, 5, 11, 17, 5)
+supplier_b <- c(10, 9, 11, 10, 12, 8)
+
+(a)
+mean_a <- mean(supplier_a)
+range_a <- max(supplier_a) - min(supplier_a)
+var_a <- var(supplier_a)
+sd_a <- sd(supplier_a)
+
+mean_b <- mean(supplier_b)
+range_b <- max(supplier_b) - min(supplier_b)
+var_b <- var(supplier_b)
+sd_b <- sd(supplier_b)
+
+results_a <- data.frame(
+  Supplier = c("Supplier A", "Supplier B"),
+  Mean = c(mean_a, mean_b),
+  Range = c(range_a, range_b),
+  Variance = c(var_a, var_b),
+  Std_Dev = c(sd_a, sd_b)
+)
+
+print(results_a)
+(b)
+print("Supplier B is more consistent because it has a smaller standard deviation (1.41 days vs. 4.90 days) and a narrower range (4 days vs. 12 days), indicating less variation in delivery lead times.")
+```
+
+Question 8.
+```{r}
+mu <- 32
+sigma <- 4
+
+(a)
+k1 <- sqrt(1 / (1 - 0.75))
+interval_75 <- c(mu - k1 * sigma, mu + k1 * sigma)
+
+k2 <- sqrt(1 / (1 - 8/9))
+interval_889 <- c(mu - k2 * sigma, mu + k2 * sigma)
+
+interval_75
+interval_889
+(b)
+k_28_36 <- (36 - mu) / sigma
+pct_28_36 <- 68
+
+k_24_40 <- (40 - mu) / sigma
+pct_24_40 <- 95
+
+pct_28_36
+pct_24_40
+```
+
+Question 9.
+```{r}
+(a)
+z_taipei <- (6.8 - 5.2) / 0.8
+z_kaohsiung <- (7.5 - 6.0) / 1.2
+
+z_taipei
+z_kaohsiung
+ifelse(z_taipei > z_kaohsiung, "Taipei", "Kaohsiung")
+
+(b)
+sales <- c(42, 38, 51, 47, 35, 56, 44, 39)
+z_sales <- (sales - mean(sales)) / sd(sales)
+
+data.frame(Day = 1:length(sales), Sales = sales, Z_Score = round(z_sales, 4))
+which.max(z_sales)
+```
+
+Question 10.
+```{r}
+library(ggplot2)
+emails <- c(14, 9, 22, 17, 11, 26, 16, 12, 15, 58, 13, 18)
+(a)
+q1 <- quantile(emails, 0.25)
+q3 <- quantile(emails, 0.75)
+iqr_val <- IQR(emails)
+
+lower_bound <- q1 - 1.5 * iqr_val
+upper_bound <- q3 + 1.5 * iqr_val
+outliers <- emails[emails < lower_bound | emails > upper_bound]
+
+print(q1)
+print(q3)
+print(iqr_val)
+print(lower_bound)
+print(upper_bound)
+print(outliers)
+
+(b)
+df <- data.frame(emails = emails)
+
+ggplot(df, aes(y = emails)) +
+  geom_boxplot() +
+  labs(title = "Boxplot of Complaint Emails", y = "Number of Emails")
+
+```
+The median is a better description of a typical day because the dataset contains a high outlier (58) that skews the mean upward.
+
+Question 11.
+```{r}
+(a) 
+
+wheel <- 1:4
+
+die <- 1:6
+
+sample_space <- expand.grid(
+
+  Wheel = wheel,
+
+  Die = die
+
+)
+
+# Calculate the sum
+
+sample_space$Sum <- sample_space$Wheel + sample_space$Die
+
+# Display sample space
+
+print(sample_space)
+
+# Confirm the number of outcomes
+
+total_outcomes <- nrow(sample_space)
+
+cat("Total outcomes =", total_outcomes, "\n")
+
+# Find winning outcomes (sum >= 8)
+
+winning <- sample_space[sample_space$Sum >= 8, ]
+
+cat("Winning outcomes:\n")
+
+print(winning)
+
+# Probability of winning
+
+P_win <- nrow(winning) / total_outcomes
+
+# Probability of not winning
+
+P_not_win <- 1 - P_win
+
+cat("Probability of winning =", P_win, "\n")
+
+cat("Probability of not winning =", P_not_win, "\n")
+
+# (b) Probability that the two numbers are equal
+
+equal_numbers <- sample_space[
+
+  sample_space$Wheel == sample_space$Die, ]
+
+cat("Equal outcomes:\n")
+
+print(equal_numbers)
+
+P_equal <- nrow(equal_numbers) / total_outcomes
+
+cat("Probability of equal numbers =", P_equal, "\n")
+```
+Question 12.
+```{r}
+# Given data
+
+total_customers <- 200
+
+cash <- 46
+
+credit_card <- 38
+
+mobile_pay <- 92
+
+gift_card <- 24
+
+(a) 
+P_mobile <- mobile_pay / total_customers
+
+# Probability of not paying by cash
+
+P_not_cash <- (total_customers - cash) / total_customers
+
+cat("(a) Probability of mobile pay =", P_mobile, "\n")
+
+cat("Probability of not paying by cash =", P_not_cash, "\n")
+
+(b) 
+P_credit_or_mobile <- (credit_card + mobile_pay) / total_customers
+
+cat("(b) Probability of credit card or mobile pay =",
+
+    P_credit_or_mobile, "\n")
+
+# Check whether the two events are mutually exclusive
+
+mutually_exclusive <- TRUE
+
+cat("Are these events mutually exclusive?",
+
+    mutually_exclusive, "\n")
+```
+Question 13.
+```{r}
+total_orders <- 300
+member_orders <- 180
+member_returned <- 18
+non_member_orders <- 120
+non_member_returned <- 24
+
+(a)
+p_returned <- (member_returned + non_member_returned) / total_orders
+p_returned_given_member <- member_returned / member_orders
+
+print(p_returned)
+print(p_returned_given_member)
+
+(b)
+p_returned_given_non_member <- non_member_returned / non_member_orders
+
+print("p_returned_given_non_member, membership and returning an order are NOT independent because P(returned | member) = 0.10, P(returned | non-member) = 0.20, and P(returned) = 0.14. Since these probabilities are not equal, customer type affects the likelihood of a return.")
+```
+Question 14.
+```{r}
+(a)
+p_on_time <- 0.94
+p_late <- 0.06
+
+p_all_3_on_time <- p_on_time^3
+p_all_3_late <- p_late^3
+
+p_all_3_on_time
+p_all_3_late
+
+(b)
+p_at_least_1_late_of_8 <- 1 - (p_on_time^8)
+p_at_least_1_late_of_8
+```
+Question 15.
+```{r}
+(a)
+ways_distinct_prizes <- factorial(10) / factorial(10 - 3)
+ways_identical_prizes <- choose(10, 3)
+
+print(ways_distinct_prizes)
+print(ways_identical_prizes)
+
+(b)
+total_power_banks <- 25
+defective <- 5
+non_defective <- 20
+selected <- 4
+
+p_none_defective <- choose(non_defective, selected) / choose(total_power_banks, selected)
+p_at_least_1_defective <- 1 - p_none_defective
+
+print(p_none_defective)
+print(p_at_least_1_defective)
+```

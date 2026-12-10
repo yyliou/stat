@@ -60,34 +60,34 @@ Chapter 3 shows the statistical methods used to **summarize data** — measures 
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Summarize data, using measures of central tendency, such as the mean, median, mode, and midrange.
-2. Describe data, using measures of variation, such as the range, variance, and standard deviation.
-3. Identify the position of a data value in a data set, using various measures of position, such as percentiles, deciles, and quartiles.
-4. Use the techniques of exploratory data analysis, including boxplots and five-number summaries, to discover various aspects of data.
+1. Find and compare the mean, median, mode and midrange of a data set.
+2. Measure spread with the range, variance and standard deviation.
+3. Locate a value within a data set with $z$ scores, percentiles, deciles and quartiles.
+4. Explore data with the five-number summary and the boxplot.
 :::
 
 # Section 3-1: Measures of Central Tendency {background-color="#2c4a6e"}
 
 ## Statistics and Parameters
 
-Loosely stated, the **average** means the center of the distribution or the most typical case. Measures of average are also called **measures of central tendency** and include the mean, median, mode, and midrange.
+An **average** describes the centre of a data set, or its most typical value. Averages are also called **measures of central tendency**; this section covers the mean, median, mode and midrange.
 
 :::{.callout-note}
 ## Statistic and Parameter
 
-- A **statistic** is a characteristic or measure obtained by using the data values from a **sample**.
-- A **parameter** is a characteristic or measure obtained by using all the data values from a specific **population**.
+- A **statistic** is a number computed from **sample** data, such as a sample mean.
+- A **parameter** is the corresponding number for the whole **population**, computed (in principle) from all of its values.
 :::
 
 :::{.callout-important}
 ## General Rounding Rule
 
-Rounding should **not** be done until the final answer is calculated. Rounding in intermediate steps tends to increase the difference between that answer and the exact one.
+Round **only the final answer**. Rounding intermediate results makes the final answer drift away from the exact value.
 :::
 
 ## The Mean
 
-The **mean**, also known as the arithmetic average, is found by adding the values of the data and dividing by the total number of values.
+The **mean** (arithmetic average) is the most widely used average.
 
 :::{.callout-note}
 ## The Mean
@@ -183,7 +183,7 @@ The mean annual export value over the 5-year period is **NT\$547 million**.
 
 ## The Mean for Grouped Data
 
-The procedure for finding the mean for grouped data assumes that the mean of all the raw data values in each class is equal to the **midpoint** of the class.
+With grouped data the individual values are unknown, so each value is replaced by its **class midpoint**: we assume the values in a class average out to the midpoint.
 
 :::{.callout-important}
 ## Procedure — Finding the Mean for Grouped Data
@@ -258,7 +258,7 @@ The mean monthly revenue is **NT\$188,000** per stall.
 
 ## The Median
 
-An article reported that the median income for college professors was \$82,974: one-half of all professors surveyed earned more than that, and one-half earned less.
+Suppose the median monthly rent of studios near a university is NT\$9,500: half of the rents surveyed are higher than that and half are lower. *(hypothetical data)*
 
 :::{.callout-note}
 ## Data Array and Median
@@ -352,23 +352,23 @@ The median throughput is **143 thousand TEU**.
 
 ## The Mode
 
-The third measure of average is the **mode** — sometimes said to be the most typical case.
+The third average, the **mode**, describes the most typical value.
 
 :::{.callout-note}
 ## Mode
 
-The value that occurs most often in a data set is called the **mode**.
+The **mode** is the value that occurs most often.
 
-- **Unimodal** — only one value occurs with the greatest frequency.
-- **Bimodal** — two values occur with the same greatest frequency; both are modes.
-- **Multimodal** — more than two values occur with the same greatest frequency.
-- **No mode** — no data value occurs more than once.
+- **Unimodal** — a single value has the highest frequency.
+- **Bimodal** — two values tie for the highest frequency; both are modes.
+- **Multimodal** — three or more values tie for the highest frequency.
+- **No mode** — every value occurs only once.
 :::
 
 :::{.callout-warning}
 ## Caution
 
-When no value occurs more than once, do **not** say that the mode is zero. That would be incorrect, because in some data, such as temperature, zero can be an actual value.
+If no value repeats, write "no mode", **not** "the mode is 0": zero can be a real data value (a temperature of 0$^\circ$C, zero complaints).
 :::
 
 ## Example 3-6 {#example-3-6}
@@ -478,7 +478,7 @@ Since each value occurs only once, there is **no mode**.
 :::{.callout-note}
 ## Modal Class
 
-The mode for grouped data is the **modal class** — the class with the largest frequency.
+For grouped data, the **modal class** is the class with the highest frequency.
 :::
 
 ## Example 3-9 {#example-3-9}
@@ -508,7 +508,7 @@ Since the class 9.5–14.5 has the largest frequency, 8, it is the **modal class
 
 ## The Mode for Nominal Data
 
-The mode is the only measure of central tendency that can be used in finding the most typical case when the data are **nominal or categorical**.
+For **nominal (categorical)** data, the mode is the only average that makes sense: categories cannot be added or put in order.
 
 ## Example 3-10 {#example-3-10}
 
@@ -539,32 +539,32 @@ Bank transfer        11
 **Solve**
 
 ```{r e3-10-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-data.frame(method = c("Credit card", "Mobile payment", "Cash",
-                      "Store credit", "Bank transfer"),
-           number = c(214, 168, 95, 32, 11))
+payment_count <- c(214, 168, 95, 32, 11)
+
+max(payment_count)
 ```
 
-Since the credit card category has the largest frequency, 214, the most typical payment method was the **credit card**.
+The largest frequency, 214, belongs to the credit card, so the mode is the **credit card**.
 :::
 
 ## Outliers and the Mean
 
-An extremely high or extremely low data value in a data set can have a striking effect on the mean. These extreme values are called **outliers**. A method for identifying outliers is given in Section 3-3.
+A single value that is far larger or far smaller than the rest, an **outlier**, can move the mean a long way. Section 3-3 shows how to identify outliers.
 
 ## Example 3-11 {#example-3-11}
 
 :::{.callout-warning}
-## Salaries at a Trading Firm
+## Rents in One Building
 
-A small trading firm consists of the owner, the manager, a sales representative, and two clerks, whose monthly salaries in NT dollars are listed here. (Assume that this is the entire population.) Find the mean, median, and mode.
+A small building has five apartments: four ordinary units and a rooftop penthouse. Their monthly rents in NT dollars are listed here. (The five apartments are the whole building, so treat the data as a population.) Find the mean, median, and mode.
 
 ```
-Position            Salary
-Owner              180,000
-Manager             72,000
-Sales rep           48,000
-Clerk               35,000
-Clerk               35,000
+Unit                Rent
+2F                 18,000
+3F                 18,000
+4F                 21,000
+5F                 24,000
+Penthouse          65,000
 ```
 
 *(hypothetical data)*
@@ -580,16 +580,16 @@ Clerk               35,000
 **Solve**
 
 ```{r e3-11-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-salary <- c(180000, 72000, 48000, 35000, 35000)
+rent <- c(18000, 18000, 21000, 24000, 65000)
 
-mean(salary)
-median(salary)
-table(salary)
+mean(rent)
+median(rent)
+table(rent)
 ```
 
-$$\mu = \frac{\Sigma X}{N} = \frac{370{,}000}{5} = 74{,}000$$
+$$\mu = \frac{\Sigma X}{N} = \frac{146{,}000}{5} = 29{,}200$$
 
-The mean is **NT\$74,000**, the median is **NT\$48,000**, and the mode is **NT\$35,000**.
+The mean is **NT\$29,200**, the median is **NT\$21,000**, and the mode is **NT\$18,000**.
 :::
 
 ---
@@ -601,7 +601,7 @@ The mean is **NT\$74,000**, the median is **NT\$48,000**, and the mode is **NT\$
 
 **Interpretation**
 
-The mean is much higher than the median or the mode, because the extremely high salary of the owner tends to raise the value of the mean. In this and similar situations, the **median** should be used as the measure of central tendency.
+The mean is higher than four of the five rents, because the penthouse's very high rent pulls it up. When one or two extreme values are present, the **median** describes the typical rent better than the mean does.
 :::
 
 ## The Midrange
@@ -609,12 +609,12 @@ The mean is much higher than the median or the mode, because the extremely high 
 :::{.callout-note}
 ## Midrange
 
-The **midrange** is defined as the sum of the lowest and highest values in the data set, divided by 2. The symbol $MR$ is used for the midrange.
+The **midrange** $MR$ is the point halfway between the lowest and the highest value.
 
 $$MR = \frac{\text{lowest value} + \text{highest value}}{2}$$
 :::
 
-The midrange is a very rough estimate of the average and can be affected by one extremely high or low value.
+Because it uses only the two extreme values, the midrange is a rough average, and a single outlier can move it a lot.
 
 ## Example 3-12 {#example-3-12}
 
@@ -690,12 +690,12 @@ The midrange is **585 thousand containers**.
 
 ## The Weighted Mean
 
-Sometimes you must find the mean of a data set in which not all values are equally represented.
+When some values count more than others, each value gets a **weight**.
 
 :::{.callout-note}
 ## Weighted Mean
 
-Find the **weighted mean** of a variable $X$ by multiplying each value by its corresponding weight and dividing the sum of the products by the sum of the weights.
+The **weighted mean** multiplies each value by its weight, adds the products, and divides by the total weight.
 
 $$\bar{X} = \frac{w_1 X_1 + w_2 X_2 + \cdots + w_n X_n}{w_1 + w_2 + \cdots + w_n} = \frac{\Sigma wX}{\Sigma w}$$
 
@@ -705,9 +705,9 @@ where $w_1, w_2, \ldots, w_n$ are the weights and $X_1, X_2, \ldots, X_n$ are th
 ## Example 3-14 {#example-3-14}
 
 :::{.callout-warning}
-## Grade Point Average
+## Average Price per Cup
 
-An ETP student received an A in International Trade Practice (4 credits), a B in Business Statistics (3 credits), a C in Managerial Accounting (3 credits), and a B in Business English Presentation (2 credits). Assuming A = 4 grade points, B = 3, C = 2, D = 1, and F = 0, find the student's grade point average.
+A coffee kiosk sold 120 small lattes at NT\$80, 200 medium lattes at NT\$100, and 80 large lattes at NT\$120 last week. Find the mean price per latte sold, using the number of cups as the weights. *(hypothetical data)*
 :::
 
 ---
@@ -720,37 +720,37 @@ An ETP student received an A in International Trade Practice (4 credits), a B in
 **Solve**
 
 ```{r e3-14-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-credits      <- c(4, 3, 3, 2)
-grade_points <- c(4, 3, 2, 3)
+cups  <- c(120, 200, 80)
+price <- c(80, 100, 120)
 
-sum(credits * grade_points) / sum(credits)
+sum(cups * price) / sum(cups)
 ```
 
-$$\bar{X} = \frac{\Sigma wX}{\Sigma w} = \frac{4 \cdot 4 + 3 \cdot 3 + 3 \cdot 2 + 2 \cdot 3}{4+3+3+2} = \frac{37}{12} \approx 3.1$$
+$$\bar{X} = \frac{\Sigma wX}{\Sigma w} = \frac{120 \cdot 80 + 200 \cdot 100 + 80 \cdot 120}{120 + 200 + 80} = \frac{39{,}200}{400} = 98$$
 
-The grade point average is **3.1**.
+The mean price per latte sold is **NT\$98.0**. The simple mean of the three prices, NT\$100, ignores that medium cups sold most.
 :::
 
 ## Table 3-1: Summary of Measures of Central Tendency
 
 | Measure | Definition | Symbol(s) |
 |---------|------------|-----------|
-| Mean | Sum of values, divided by total number of values | $\mu$, $\bar{X}$ |
-| Median | Middle point in data set that has been ordered | $MD$ |
-| Mode | Most frequent data value | None |
-| Midrange | Lowest value plus highest value, divided by 2 | $MR$ |
+| Mean | Total of the values $\div$ number of values | $\mu$, $\bar{X}$ |
+| Median | Middle of the sorted values | $MD$ |
+| Mode | Value that occurs most often | None |
+| Midrange | Halfway between the lowest and highest value | $MR$ |
 
 ## Properties and Uses of the Mean and Median
 
 :::{.callout-important}
 ## The Mean
 
-1. The mean is found by using **all** the values of the data.
-2. The mean **varies less** than the median or mode when samples are taken from the same population.
-3. The mean is used in computing other statistics, such as the variance.
-4. The mean for the data set is **unique** and not necessarily one of the data values.
-5. The mean **cannot** be computed for a frequency distribution that has an **open-ended class**.
-6. The mean is **affected by outliers** and may not be the appropriate average in these situations.
+1. It uses **every** value in the data set.
+2. From sample to sample it **varies less** than the median or the mode.
+3. Other statistics, such as the variance, are built on it.
+4. A data set has **exactly one** mean, which need not equal any data value.
+5. It **cannot** be computed when a class is **open-ended**.
+6. **Outliers pull it** toward themselves, so it can mislead for skewed data.
 :::
 
 ---
@@ -760,10 +760,10 @@ The grade point average is **3.1**.
 :::{.callout-important}
 ## The Median
 
-1. The median is used to find the center or middle value of a data set.
-2. The median is used when it is necessary to find out whether the data values fall into the **upper half or lower half** of the distribution.
-3. The median is used for an **open-ended** distribution.
-4. The median is **affected less** than the mean by extremely high or extremely low values.
+1. It gives the middle value of the data set.
+2. It tells whether a value lies in the **upper half or lower half** of the data.
+3. It can be found even when a class is **open-ended**.
+4. Extreme values affect it **much less** than they affect the mean.
 :::
 
 ## Properties and Uses of the Mode and Midrange
@@ -771,40 +771,40 @@ The grade point average is **3.1**.
 :::{.callout-important}
 ## The Mode
 
-1. The mode is used when the **most typical case** is desired.
-2. The mode is the **easiest** average to compute.
-3. The mode can be used when the data are **nominal or categorical**, such as religious preference, gender, or political affiliation.
-4. The mode is **not always unique**. A data set can have more than one mode, or the mode may not exist.
+1. It gives the **most typical** value.
+2. It is the **easiest** average to find.
+3. It works for **nominal (categorical)** data, such as payment method or blood type.
+4. It is **not always unique**: there may be several modes, or none.
 :::
 
 :::{.callout-important}
 ## The Midrange
 
-1. The midrange is easy to compute.
-2. The midrange gives the midpoint.
-3. The midrange is affected by extremely high or low values in a data set.
+1. It is quick to compute.
+2. It gives the point halfway between the extremes.
+3. A single very high or very low value changes it a lot.
 :::
 
 ## Distribution Shapes
 
-Frequency distributions can assume many shapes. The three most important shapes are **positively skewed**, **symmetric**, and **negatively skewed** (Figure 3-1).
+Of the many possible shapes, three matter most here: **positively skewed**, **symmetric** and **negatively skewed** (Figure 3-1).
 
 :::{.callout-note}
 ## Three Distribution Shapes
 
-- **Positively skewed (right-skewed)** — the majority of the data values fall to the **left** of the mean and cluster at the lower end; the tail is to the right. The **mean is to the right of the median**, and the **mode is to the left of the median**.
-- **Symmetric** — the data values are evenly distributed on both sides of the mean. When the distribution is unimodal, the **mean, median, and mode are the same** and lie at the center.
-- **Negatively skewed (left-skewed)** — the majority of the data values fall to the **right** of the mean and cluster at the upper end; the tail is to the left. The **mean is to the left of the median**, and the **mode is to the right of the median**.
+- **Positively skewed (right-skewed)** — most values are low and a **long tail stretches to the right**. The tail pulls the mean up: usually **mode $<$ median $<$ mean**.
+- **Symmetric** — the two halves mirror each other. For a single-peaked symmetric distribution the **mean, median and mode coincide** at the centre.
+- **Negatively skewed (left-skewed)** — most values are high and a **long tail stretches to the left**. Usually **mean $<$ median $<$ mode**.
 :::
 
 ## Skewness and the Choice of Average
 
-Incomes in the United States are positively skewed: most incomes cluster at the low end, and the few high incomes form a tail on the right. If most students score very high on an examination, the distribution of scores is negatively skewed.
+Household incomes are positively skewed: most households earn moderate amounts, and a few very high incomes form a long right tail. Scores on a very easy exam are negatively skewed: most students score high, and a few low scores form a left tail.
 
 :::{.callout-warning}
 ## Caution
 
-When a distribution is **extremely skewed**, the value of the mean is pulled toward the tail, so the **median** rather than the mean is the more appropriate measure of central tendency. An extremely skewed distribution can also affect other statistics.
+In a **strongly skewed** distribution the mean is dragged toward the tail and no longer describes a typical value, so report the **median** instead. Strong skew also affects other statistics, such as the standard deviation.
 :::
 
 ---
@@ -841,16 +841,16 @@ In the skewed panels the mean is pulled toward the long tail, while the median s
 
 ## Why Variation Matters
 
-Knowing the average of a data set is not enough to describe it entirely. A shoe store owner who knows that the average size of a man's shoe is size 10 would not be in business very long if she ordered only size 10 shoes.
+An average alone does not describe a data set. A convenience store that sells 40 rice balls on an average day would run out on busy days and throw food away on quiet days if it always stocked exactly 40.
 
-In addition to knowing the average, you must know how the data values are **dispersed**. The measures that determine the spread of the data values are called **measures of variation**, or **measures of dispersion**: the range, variance, and standard deviation.
+We also need to know how **spread out** the values are. The **measures of variation** (or **dispersion**) in this section are the range, the variance and the standard deviation.
 
 ## Example 3-15 {#example-3-15}
 
 :::{.callout-warning}
 ## Comparison of Two Suppliers
 
-A buyer wants to compare two overseas suppliers of packaging film on how long each takes to deliver an order. Six shipments were placed with each supplier. Since only six shipments are involved and no further shipments will be placed under the current contracts, these two groups constitute two small **populations**. The lead times (in days) are shown. Find the mean of each group.
+A buyer compares two overseas suppliers of packaging film by how long each takes to deliver. Each supplier received six orders under a contract that has now ended, so the six lead times of each supplier are all the data there will be: treat them as two small **populations**. The lead times (in days) are shown. Find the mean of each group.
 
 ```
 Supplier A    Supplier B
@@ -907,7 +907,7 @@ lead_times <- data.frame(supplier = rep(c("(a) Supplier A", "(b) Supplier B"), e
 ggplot(lead_times, aes(days, supplier)) +
   geom_point() +
   geom_vline(xintercept = 12) +
-  labs(title = "Figure 3-2: Examining Data Sets Graphically",
+  labs(title = "Lead times of the two suppliers (line at the mean, 12)",
        x = "Lead time (in days)", y = NULL)
 ```
 
@@ -919,12 +919,12 @@ Even though the means are the same, the **spread** is quite different: supplier 
 :::{.callout-note}
 ## Range
 
-The **range** is the highest value minus the lowest value. The symbol $R$ is used for the range.
+The **range** $R$ is the highest value minus the lowest value.
 
 $$R = \text{highest value} - \text{lowest value}$$
 :::
 
-Make sure the range is given as a **single number**.
+Report the range as **one number** (18), not as two values ("3 to 21").
 
 ## Example 3-16 {#example-3-16}
 
@@ -984,17 +984,17 @@ max(parcels) - min(parcels)
 
 $$R = 62 - 19 = 43 \text{ (ten thousand parcels)}$$
 
-One extremely high or one extremely low data value can affect the range markedly, so statisticians use the **variance** and **standard deviation** for a more meaningful measure of variability.
+The range uses only the two most extreme values, so one outlier can change it a lot. The **variance** and **standard deviation** use every value and are better measures of spread.
 :::
 
 ## Population Variance and Standard Deviation
 
-Data variation is based on the difference or distance each data value is from the mean; this distance is called a **deviation**, $X - \mu$. The sum of the deviations about the mean is always zero, so the deviations are **squared**.
+Spread can be measured by how far each value lies from the mean. This distance, $X - \mu$, is the value's **deviation**. Positive and negative deviations always add up to zero, so we **square** them before adding.
 
 :::{.callout-note}
 ## Population Variance and Standard Deviation
 
-The **population variance** is the average of the squares of the distance each value is from the mean:
+The **population variance** is the mean of the squared deviations:
 
 $$\sigma^2 = \frac{\Sigma(X - \mu)^2}{N}$$
 
@@ -1124,7 +1124,7 @@ With equal means, a larger $\sigma$ means more spread: supplier A ($6.5$) exceed
 
 ## Sample Variance and Standard Deviation
 
-Dividing by $n$ usually **underestimates** the population variance, so the sum of squares is divided by $n - 1$, giving a slightly larger value and an **unbiased estimate** of the population variance.
+A sample's values sit closer to their own mean $\bar{X}$ than to $\mu$, so dividing by $n$ would **underestimate** the population variance on average. Dividing by $n - 1$ corrects this and gives an **unbiased estimate**.
 
 :::{.callout-note}
 ## Sample Variance and Standard Deviation
@@ -1193,7 +1193,7 @@ $$s^2 = \frac{720}{5 - 1} = 180 \qquad s = \sqrt{180} \approx 13.4$$
 
 $$s^2 = \frac{n(\Sigma X^2) - (\Sigma X)^2}{n(n-1)} \qquad s = \sqrt{\frac{n(\Sigma X^2) - (\Sigma X)^2}{n(n-1)}}$$
 
-These are mathematically equivalent to the previous formulas and do not involve using the mean. Note that $\Sigma X^2$ is **not** the same as $(\Sigma X)^2$: $\Sigma X^2$ means square the values first, then sum; $(\Sigma X)^2$ means sum the values first, then square the sum.
+They give exactly the same result as the definitions, without computing the deviations first. Note that $\Sigma X^2$ is **not** the same as $(\Sigma X)^2$: $\Sigma X^2$ means square the values first, then sum; $(\Sigma X)^2$ means sum the values first, then square the sum.
 :::
 
 ## Example 3-21 {#example-3-21}
@@ -1308,8 +1308,8 @@ $$s^2 = \frac{20(9515) - 405^2}{20(19)} = \frac{26{,}275}{380} \approx 69.1 \qqu
 
 | Measure | Definition | Symbol(s) |
 |---------|------------|-----------|
-| Range | Distance between highest value and lowest value | $R$ |
-| Variance | Average of the squares of the distance that each value is from the mean | $\sigma^2$, $s^2$ |
+| Range | Highest value minus lowest value | $R$ |
+| Variance | Mean of the squared deviations from the mean | $\sigma^2$, $s^2$ |
 | Standard deviation | Square root of the variance | $\sigma$, $s$ |
 
 ## Uses of the Variance and Standard Deviation
@@ -1317,20 +1317,20 @@ $$s^2 = \frac{20(9515) - 405^2}{20(19)} = \frac{26{,}275}{380} \approx 69.1 \qqu
 :::{.callout-important}
 ## Four Uses
 
-1. They determine the **spread** of the data, and are useful in comparing two or more data sets to determine which is more variable.
-2. They determine the **consistency** of a variable. In the manufacture of nuts and bolts, the variation in diameters must be small or the parts will not fit together.
-3. They determine the **number of data values that fall within a specified interval** in a distribution — for example, Chebyshev's theorem shows that at least 75% of the data values fall within 2 standard deviations of the mean.
-4. They are used quite often in **inferential statistics**.
+1. They measure **spread**, so two data sets can be compared for variability.
+2. They measure **consistency**: a factory filling 500 ml bottles needs a small standard deviation, or many bottles will be under- or over-filled.
+3. They tell **how many values lie within a given distance of the mean** (Chebyshev's theorem and the empirical rule, below).
+4. They appear throughout **inferential statistics** (Chapters 7–12).
 :::
 
 ## Coefficient of Variation
 
-When two samples have the same units of measure, their standard deviations can be compared directly. To compare the standard deviations of **two different variables**, use the coefficient of variation.
+Standard deviations can be compared directly only when the data have the **same units and similar means**. Otherwise, compare the spread **relative to the mean** with the coefficient of variation.
 
 :::{.callout-note}
 ## Coefficient of Variation
 
-The **coefficient of variation**, denoted by $\text{CVar}$, is the standard deviation divided by the mean. The result is expressed as a percentage.
+The **coefficient of variation** $\text{CVar}$ is the standard deviation divided by the mean, written as a percentage.
 
 $$\text{CVar} = \frac{s}{\bar{X}} \cdot 100\% \quad \text{(samples)} \qquad \text{CVar} = \frac{\sigma}{\mu} \cdot 100\% \quad \text{(populations)}$$
 :::
@@ -1404,13 +1404,13 @@ A rough estimate of the standard deviation is
 
 $$s \approx \frac{\text{range}}{4}$$
 
-The rule can also estimate the extreme data values: the smallest data value is approximately $\bar{X} - 2s$ and the largest is approximately $\bar{X} + 2s$.
+Turned around, it also estimates the extremes: the smallest value is about $\bar{X} - 2s$ and the largest about $\bar{X} + 2s$.
 :::
 
 :::{.callout-warning}
 ## Caution
 
-The range rule of thumb is **only an approximation** and should be used when the distribution of data values is **unimodal and roughly symmetric**.
+The rule is **only a rough approximation**, and only for data that are **single-peaked and roughly symmetric**.
 :::
 
 ---
@@ -1434,12 +1434,12 @@ The actual standard deviation is 3.7 and the range is $22 - 10 = 12$, so the ran
 :::{.callout-important}
 ## Chebyshev's Theorem
 
-The proportion of values from a data set that will fall within $k$ standard deviations of the mean will be **at least** $1 - \dfrac{1}{k^2}$, where $k$ is a number greater than 1 ($k$ is not necessarily an integer).
+For **any** data set and any number $k > 1$ (not necessarily a whole number), **at least** $1 - \dfrac{1}{k^2}$ of the values lie within $k$ standard deviations of the mean.
 
 - At least three-fourths, or **75%**, of all data values fall within **2** standard deviations of the mean.
 - At least eight-ninths, or **89%**, of all data values fall within **3** standard deviations of the mean.
 
-This theorem can be applied to **any** distribution, regardless of its shape.
+The theorem holds whatever the **shape** of the distribution.
 :::
 
 ## Example 3-25 {#example-3-25}
@@ -1477,7 +1477,7 @@ At least 75% of the studios near campus will be listed between **NT\$9,000 and N
 :::{.callout-warning}
 ## Fuel Cost per Delivery
 
-A survey of delivery riders found that the mean fuel cost per order was NT\$8.00, with a standard deviation of NT\$1.20. Using Chebyshev's theorem, find the minimum percentage of the orders whose fuel cost falls between NT\$5.00 and NT\$11.00.
+A survey of delivery riders found that the mean fuel cost per order was NT\$8.00, with a standard deviation of NT\$1.20. Using Chebyshev's theorem, find the minimum percentage of the orders whose fuel cost falls between NT\$6.20 and NT\$9.80.
 
 *(hypothetical data)*
 :::
@@ -1492,16 +1492,16 @@ A survey of delivery riders found that the mean fuel cost per order was NT\$8.00
 **Solve**
 
 ```{r e3-26-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-k <- (11.00 - 8.00) / 1.20
+k <- (9.80 - 8.00) / 1.20
 k
 (1 - 1 / k^2) * 100
 ```
 
-**Step 1.** $11.00 - 8.00 = 3.00$.  **Step 2.** $k = \dfrac{3.00}{1.20} = 2.5$.
+**Step 1.** $9.80 - 8.00 = 1.80$.  **Step 2.** $k = \dfrac{1.80}{1.20} = 1.5$.
 
-**Step 3.** $1 - \dfrac{1}{2.5^2} = 1 - \dfrac{1}{6.25} = 1 - 0.16 = 0.84$.
+**Step 3.** $1 - \dfrac{1}{1.5^2} = 1 - \dfrac{1}{2.25} = 1 - 0.444 = 0.556$.
 
-Hence, at least **84%** of the orders have a fuel cost between NT\$5.00 and NT\$11.00.
+Hence, at least **55.6%** of the orders have a fuel cost between NT\$6.20 and NT\$9.80.
 :::
 
 ## The Empirical (Normal) Rule
@@ -1515,7 +1515,7 @@ When a distribution is **bell-shaped (normal)**:
 - Approximately **95%** of the data values will fall within **2** standard deviations of the mean.
 - Approximately **99.7%** of the data values will fall within **3** standard deviations of the mean.
 
-Because the empirical rule requires the distribution to be approximately bell-shaped, its results are **more accurate** than those of Chebyshev's theorem, which applies to all distributions.
+The empirical rule gives **sharper** answers than Chebyshev's theorem (68% instead of "at least 0%" for one standard deviation, 95% instead of "at least 75%" for two), but only for **bell-shaped** data.
 :::
 
 ---
@@ -1549,18 +1549,18 @@ Approximately 68% of the stores take between 160 and 200, approximately 95% betw
 
 ## Linear Transformation of Data
 
-Sometimes it is necessary to transform data values into other data values — for example, converting Celsius temperatures collected in Canada into Fahrenheit for a study used in the United States. This change is called the **linear transformation** of the data.
+Data are often converted to other units: prices from US dollars to NT dollars, hours to minutes, or every wage raised by the same amount. Adding a constant to, or multiplying by a constant, every value is a **linear transformation** of the data.
 
 :::{.callout-note}
 ## Adding a Constant
 
-When a **constant is added to** each data value, the **mean increases by that constant** and the **standard deviation does not change**.
+**Adding a constant** $c$ to every value **adds $c$ to the mean** and leaves the **standard deviation unchanged**: every value moves by the same amount, so the spread stays the same.
 :::
 
 :::{.callout-note}
 ## Multiplying by a Constant
 
-When each data value is **multiplied by a constant**, the **mean** of the new data set equals the constant times the old mean, and the **standard deviation** of the new data set equals the **absolute value** of the constant times the old standard deviation.
+**Multiplying** every value by a constant $c$ multiplies the **mean by $c$** and the **standard deviation by $|c|$**.
 :::
 
 ---
@@ -1601,18 +1601,18 @@ The mean is multiplied by 60, from 18 hours to 1080 minutes, and the standard de
 
 ## Locating a Value Within a Distribution
 
-In addition to measures of central tendency and measures of variation, there are **measures of position** or location. These measures include **standard scores, percentiles, deciles, and quartiles**. They are used to locate the relative position of a data value in the data set.
+**Measures of position** tell where one value stands relative to the rest of the data: **standard scores, percentiles, deciles and quartiles**.
 
-If a value is located at the 80th percentile, 80% of the values fall below it and 20% fall above it. The **median** is the value that corresponds to the 50th percentile.
+A value at the 80th percentile is higher than 80% of the values and lower than 20%. The **median** is the 50th percentile.
 
 ## Standard Scores
 
-A direct comparison of a score of 90 on a music test and 45 on an English exam is impossible, since the exams might not be equivalent in number of questions or value of each question. A comparison of a relative standard can be made using the mean and standard deviation.
+A score of 82 on a statistics quiz and 64 on an accounting quiz cannot be compared directly: the quizzes differ in length and difficulty. Each score can, however, be compared with its own class, using that class's mean and standard deviation.
 
 :::{.callout-note}
 ## z Score (Standard Score)
 
-A **z score** or **standard score** for a value is obtained by subtracting the mean from the value and dividing the result by the standard deviation:
+The **z score** (**standard score**) of a value is its distance from the mean, measured in standard deviations:
 
 $$z = \frac{\text{value} - \text{mean}}{\text{standard deviation}}$$
 
@@ -1694,7 +1694,7 @@ When all data for a variable are transformed into $z$ scores, the resulting dist
 :::{.callout-warning}
 ## Caution
 
-Percentiles are **not** the same as percentages. If a student gets 72 correct answers out of 100, she obtains a percentage score of 72, which says nothing about her position relative to the class. If a raw score of 72 corresponds to the 64th percentile, then she did better than 64% of the students in her class.
+A percentile is **not** a percentage. Answering 81 of 100 questions correctly is a percentage score of 81, which says nothing about how the rest of the class did. If a score of 81 is the 58th percentile, the student did better than 58% of the class.
 :::
 
 ## Table 3-3: Percentile Ranks on the Business English Placement Test
@@ -2005,12 +2005,19 @@ sorted
 median(sorted)
 median(sorted[1:4])
 median(sorted[6:9])
-quantile(deliveries, c(0.25, 0.50, 0.75))
 ```
 
 $$Q_2 = 25 \qquad Q_1 = \frac{22 + 22}{2} = 22 \qquad Q_3 = \frac{27 + 27}{2} = 27$$
 
-Hence, $Q_1 = 22$, $Q_2 = 25$, and $Q_3 = 27$. The built-in `quantile()` returns the same three values, so the rest of the chapter simply uses `quantile()`.
+Hence, $Q_1 = 22$, $Q_2 = 25$, and $Q_3 = 27$.
+:::
+
+## Quartiles in R
+
+:::{.callout-warning}
+## Caution
+
+R's `quantile()` and `IQR()` use a different rule from the procedure above, so they often give slightly different quartiles (for the data of Example 3-34 they happen to agree). In this course, find quartiles by the procedure: sort the data, then take the median of each half with `median()`.
 :::
 
 ## The Interquartile Range
@@ -2043,8 +2050,7 @@ Find the interquartile range for the data in [Example 3-34](#example-3-34).
 **Solve**
 
 ```{r e3-35-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-quantile(deliveries, c(0.25, 0.75))
-IQR(deliveries)
+27 - 22
 ```
 
 $$\text{IQR} = Q_3 - Q_1 = 27 - 22 = 5$$
@@ -2056,23 +2062,23 @@ The interquartile range is **5 orders per hour**.
 
 | Measure | Definition | Symbol |
 |---------|------------|--------|
-| Standard score, or $z$ score | Standard deviations a value lies above or below the mean | $z$ |
-| Percentile | Position of a value in hundredths of the distribution | $P_n$ |
-| Decile | Position of a value in tenths of the distribution | $D_n$ |
-| Quartile | Position of a value in fourths of the distribution | $Q_n$ |
+| Standard score, or $z$ score | How many standard deviations a value is from the mean | $z$ |
+| Percentile | Cuts the sorted data into 100 parts | $P_n$ |
+| Decile | Cuts the sorted data into 10 parts | $D_n$ |
+| Quartile | Cuts the sorted data into 4 parts | $Q_n$ |
 
 ## Outliers
 
 :::{.callout-note}
 ## Outlier
 
-An **outlier** is an extremely high or an extremely low data value when compared with the rest of the data values.
+An **outlier** is a value that is unusually high or unusually low compared with the rest of the data.
 :::
 
 :::{.callout-note}
 ## Resistant and Nonresistant Statistics
 
-The mean and standard deviation are affected by outliers, so they are called **nonresistant statistics**. The median and interquartile range are less affected by outliers, so they are called **resistant statistics**.
+Outliers move the mean and the standard deviation a lot, so these are **nonresistant statistics**. The median and the interquartile range barely move, so they are **resistant statistics**.
 :::
 
 ## Identifying Outliers
@@ -2090,7 +2096,7 @@ The mean and standard deviation are affected by outliers, so they are called **n
 :::{.callout-warning}
 ## Caution
 
-There are **no hard-and-fast rules** on what to do with outliers, nor complete agreement among statisticians on ways to identify them. When a distribution is normal or bell-shaped, data values beyond 3 standard deviations of the mean can be considered suspected outliers.
+There is **no single agreed rule** for identifying or handling outliers. For bell-shaped data, a value more than 3 standard deviations from the mean is also treated as a suspected outlier. Check an outlier before removing it: it may be a recording error, or a real and important value.
 :::
 
 ## Example 3-36 {#example-3-36}
@@ -2118,31 +2124,30 @@ The numbers of complaint tickets received by a customer service team on 8 random
 
 ```{r e3-36-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 tickets <- c(8, 4, 18, 12, 57, 8, 14, 18)
-Q1 <- quantile(tickets, 0.25)
-Q3 <- quantile(tickets, 0.75)
+sorted <- sort(tickets)
 
-Q1
-Q3
-IQR(tickets)
-Q1 - 1.5 * IQR(tickets)
-Q3 + 1.5 * IQR(tickets)
+sorted
+median(sorted[1:4])
+median(sorted[5:8])
+8 - 1.5 * 10
+18 + 1.5 * 10
 ```
 
-Here $Q_1 = 8$, $Q_3 = 18$, $\text{IQR} = 10$ and $1.5(10) = 15$, so the fences are $-7$ and $33$. The data value **57** is greater than 33; hence, it can be considered an outlier.
+Here $Q_1 = 8$ (median of the lower four values), $Q_3 = 18$ (median of the upper four), $\text{IQR} = 10$ and $1.5(10) = 15$, so the fences are $-7$ and $33$. The data value **57** is greater than 33; hence, it can be considered an outlier.
 :::
 
 # Section 3-4: Exploratory Data Analysis {background-color="#2c4a6e"}
 
 ## Exploratory Data Analysis
 
-The purpose of **traditional analysis** is to confirm various conjectures about the nature of the data. The purpose of **exploratory data analysis** is to examine data to find out what information can be discovered about the data, such as the center and the spread.
+**Traditional analysis** starts from a question or claim and uses the data to check it. **Exploratory data analysis** starts from the data and looks for what they reveal, such as their centre, spread and shape.
 
 :::{.callout-note}
 ## Exploratory Data Analysis (EDA)
 
-In **exploratory data analysis (EDA)**, data can be organized using a stem and leaf plot. The measure of central tendency used in EDA is the **median**; the measure of variation is the **interquartile range** $Q_3 - Q_1$; and the data are represented graphically using a **boxplot** (sometimes called a box and whisker plot).
+**Exploratory data analysis (EDA)** organizes data with stem and leaf plots, measures the centre with the **median** and the spread with the **interquartile range** $Q_3 - Q_1$, and draws the data as a **boxplot** (box and whisker plot).
 
-EDA was developed by **John Tukey** and presented in his book *Exploratory Data Analysis* (Addison-Wesley, 1977).
+EDA was introduced by **John Tukey** in his book *Exploratory Data Analysis* (1977).
 :::
 
 ## The Five-Number Summary and Boxplots
@@ -2162,7 +2167,7 @@ A boxplot involves five specific values, called the **five-number summary** of t
 :::{.callout-note}
 ## Boxplot
 
-A **boxplot** is a graph of a data set obtained by drawing a horizontal line from the minimum data value to $Q_1$, drawing a horizontal line from $Q_3$ to the maximum data value, and drawing a box whose vertical sides pass through $Q_1$ and $Q_3$ with a vertical line inside the box passing through the median or $Q_2$.
+A **boxplot** draws the five-number summary: a **box** from $Q_1$ to $Q_3$ with a line at the **median**, and two **whiskers** from the box out to the minimum and the maximum.
 :::
 
 ## Constructing a Boxplot
@@ -2171,8 +2176,9 @@ A **boxplot** is a graph of a data set obtained by drawing a horizontal line fro
 ## Procedure — Constructing a Boxplot
 
 1. Find the five-number summary for the data.
-2. Draw a horizontal axis and place the scale on the axis. The scale should start on or below the minimum data value and end on or above the maximum data value.
-3. Locate the lowest data value, $Q_1$, the median, $Q_3$, and the highest data value; draw a box whose vertical sides go through $Q_1$ and $Q_3$; draw a vertical line through the median; draw a line from the minimum data value to the left side of the box and from the maximum data value to the right side of the box.
+2. Draw a horizontal scale that covers the minimum and the maximum.
+3. Draw a box from $Q_1$ to $Q_3$ and a vertical line through the median inside it.
+4. Draw a whisker from the minimum to the box and another from the box to the maximum.
 :::
 
 ## Example 3-37 {#example-3-37}
@@ -2200,9 +2206,12 @@ The daily revenue, in NT\$1,000, of a beverage stand on 10 randomly selected day
 
 ```{r e3-37-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 daily_revenue <- c(14, 9, 26, 6, 16, 12, 8, 20, 16, 9)
+sorted <- sort(daily_revenue)
 
-sort(daily_revenue)
-quantile(daily_revenue)
+sorted
+median(sorted)
+median(sorted[1:5])
+median(sorted[6:10])
 ```
 
 The five-number summary is minimum 6, $Q_1 = 9$, median 13, $Q_3 = 16$, maximum 26.
@@ -2232,14 +2241,14 @@ The right whisker is much longer than the left, so the distribution is **positiv
 :::{.callout-important}
 ## Reading a Boxplot
 
-1. **The median inside the box**
-   a. If the median is near the **center** of the box, the distribution is approximately **symmetric**.
-   b. If the median falls to the **left** of the center, the distribution is **positively skewed**.
-   c. If the median falls to the **right** of the center, the distribution is **negatively skewed**.
-2. **The lines (whiskers)**
-   a. If the lines are about the **same length**, the distribution is approximately **symmetric**.
-   b. If the **right** line is larger, the distribution is **positively skewed**.
-   c. If the **left** line is larger, the distribution is **negatively skewed**.
+1. **Where is the median inside the box?**
+   a. Near the **middle**: roughly **symmetric**.
+   b. Closer to the **left** end: **positively skewed**.
+   c. Closer to the **right** end: **negatively skewed**.
+2. **How long are the whiskers?**
+   a. About **equal**: roughly **symmetric**.
+   b. **Right** whisker longer: **positively skewed**.
+   c. **Left** whisker longer: **negatively skewed**.
 :::
 
 ## Example 3-38 {#example-3-38}
@@ -2268,11 +2277,15 @@ The data shown are the customs clearance times, in hours, for a sample of export
 **Prepare data**
 
 ```{r e3-38-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-port_a <- c(22, 26, 20, 18, 24, 28, 20, 26)
-port_b <- c(32, 56, 24, 16, 48, 64, 56, 24)
+port_a <- sort(c(22, 26, 20, 18, 24, 28, 20, 26))
+port_b <- sort(c(32, 56, 24, 16, 48, 64, 56, 24))
 
-quantile(port_a, c(0.25, 0.50, 0.75))
-quantile(port_b, c(0.25, 0.50, 0.75))
+median(port_a[1:4])
+median(port_a)
+median(port_a[5:8])
+median(port_b[1:4])
+median(port_b)
+median(port_b[5:8])
 ```
 
 For port A, $Q_1 = 20$, $MD = 23$, $Q_3 = 26$; for port B, $Q_1 = 24$, $MD = 40$, $Q_3 = 56$.
@@ -2305,9 +2318,9 @@ The **median** clearance time at port B is much higher, and both the **interquar
 :::{.callout-warning}
 ## Caution
 
-In exploratory data analysis, **hinges** are used instead of quartiles to construct boxplots. When the data set consists of an **even** number of values, hinges are the same as quartiles; hinges for a data set with an **odd** number of values differ somewhat from quartiles. Since most calculators and computer programs use quartiles, quartiles are used in this textbook.
+Tukey's original boxplot uses **hinges**, which equal the quartiles when $n$ is even and differ slightly when $n$ is odd. This course uses **quartiles**.
 
-A **modified boxplot** can be drawn to check for outliers: the whiskers extend only to the highest and lowest values within $1.5(\text{IQR})$ of the box.
+`geom_boxplot()` draws a **modified boxplot**: the whiskers stop at the most extreme values within $1.5(\text{IQR})$ of the box, and any value beyond that is drawn as a separate dot (a possible outlier). It also uses R's own quartile rule, so its box can differ slightly from hand-computed quartiles.
 :::
 
 ## Table 3-5: Traditional versus EDA Techniques

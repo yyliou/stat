@@ -60,16 +60,16 @@ Chapter 11 uses the **chi-square distribution** to test hypotheses about **frequ
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Test a distribution for goodness of fit, using chi-square.
-2. Test two variables for independence, using chi-square.
-3. Test proportions for homogeneity, using chi-square.
+1. Use the chi-square goodness-of-fit test to check whether observed counts match a claimed distribution.
+2. Use a contingency table to test whether two categorical variables are independent.
+3. Test whether several populations have the same proportions (homogeneity of proportions).
 :::
 
 ---
 
 ## Introduction
 
-The chi-square distribution was used in Chapters 7 and 8 to find a confidence interval for a variance or standard deviation and to test a hypothesis about a single variance or standard deviation. It can also be used for tests concerning **frequency distributions**.
+Chapters 7 and 8 used the chi-square distribution for a single variance or standard deviation. This chapter uses it for **counts**, that is, how many observations fall into each category.
 
 - *If shoppers are given a choice of payment methods, will each method be used with the same frequency?* — a **goodness-of-fit** question.
 - *Is the type of complaint a customer files independent of the store format?* — a question of **independence** of two variables.
@@ -81,15 +81,15 @@ All three tests are based on $\chi^2 = \sum \dfrac{(O-E)^2}{E}$ and all three ar
 
 ## Testing Whether a Distribution Fits a Pattern
 
-In addition to being used to test a single variance, the chi-square statistic can be used to see whether a frequency distribution fits a specific pattern. A retailer may wish to see whether shoppers show a preference for a specific way of paying; a logistics planner may wish to see whether parcels are collected more often on some days than on others; a call centre may want to see whether it receives more calls at certain times of the day than at others.
+A goodness-of-fit test asks whether the counts in a set of categories follow a stated pattern. A retailer may ask whether shoppers favour some ways of paying; a logistics planner, whether parcels are collected more on some weekdays; a call centre, whether calls bunch at certain hours.
 
 :::{.callout-note}
 ## Characteristics of the Chi-Square Distribution
 
-1. The chi-square distribution is a family of curves based on the degrees of freedom.
-2. The chi-square distributions are positively skewed.
-3. All chi-square values are greater than or equal to zero.
-4. The total area under each chi-square distribution is equal to 1.
+1. Each number of degrees of freedom gives a different chi-square curve.
+2. Every chi-square curve is skewed to the right.
+3. Chi-square values are never negative.
+4. The area under each curve equals 1.
 :::
 
 ---
@@ -99,10 +99,10 @@ In addition to being used to test a single variance, the chi-square statistic ca
 :::{.callout-note}
 ## Chi-Square Goodness-of-Fit Test
 
-The **chi-square goodness-of-fit test** is used to test the claim that an observed frequency distribution fits some given expected frequency distribution.
+The **chi-square goodness-of-fit test** checks whether the counts observed in $k$ categories are consistent with a claimed distribution over those categories.
 :::
 
-Suppose you wanted to see whether shoppers at a convenience-store chain split evenly across four ways of paying. A random sample of 200 transactions showed the following distribution *(hypothetical data)*.
+Do shoppers at a convenience-store chain use four ways of paying equally often? A random sample of 200 transactions gave these counts *(hypothetical data)*.
 
 | Payment method | Cash | Stored value | Mobile pay | Credit card |
 |----------------|------|--------------|------------|-------------|
@@ -115,14 +115,14 @@ Suppose you wanted to see whether shoppers at a convenience-store chain split ev
 :::{.callout-note}
 ## Observed and Expected Frequency
 
-Since the frequencies for each payment method were obtained from a sample, these actual frequencies are called the **observed frequencies**. The frequencies obtained by calculation (as if there were no preference) are called the **expected frequencies**.
+The counts actually recorded in the sample are the **observed frequencies** $O$. The counts we would expect if $H_0$ were true (here, no preference among the payment methods) are the **expected frequencies** $E$.
 :::
 
 :::{.callout-important}
 ## Two Rules for Computing the Expected Frequencies
 
-1. If all the expected frequencies are **equal**, the expected frequency $E$ can be calculated by $E = n/k$, where $n$ is the total number of observations and $k$ is the number of categories.
-2. If all the expected frequencies are **not equal**, the expected frequency $E$ can be calculated by $E = n \cdot p$, where $n$ is the total number of observations and $p$ is the probability for that category.
+1. **Equal shares** under $H_0$: $E = n/k$, where $n$ is the sample size and $k$ the number of categories.
+2. **Unequal shares** under $H_0$: $E = n \cdot p$, where $p$ is the proportion that $H_0$ gives that category.
 :::
 
 ---
@@ -136,7 +136,7 @@ If there were no difference, you would expect $200 \div 4 = 50$ transactions in 
 | Observed | 40 | 62 | 42 | 56 |
 | Expected | 50 | 50 | 50 | 50 |
 
-Because of **sampling error**, observed frequencies almost always differ from expected ones. Is the difference **significant**, or due to chance? State $H_0$ as no difference:
+Samples vary, so observed counts almost never match the expected counts exactly (**sampling error**). The question is whether the gaps are too large to blame on chance. $H_0$ states that there is no difference:
 
 - $H_0$: There is no difference in the transactions for each payment method.
 - $H_1$: There is a difference in the transactions for each payment method.
@@ -150,15 +150,15 @@ Because of **sampling error**, observed frequencies almost always differ from ex
 
 $$\chi^2 = \sum \frac{(O - E)^2}{E}$$
 
-with degrees of freedom equal to the **number of categories minus 1**, and where
+with $\text{d.f.} = k - 1$ (the **number of categories minus 1**), where
 
 - $O$ = observed frequency
 - $E$ = expected frequency
 
-When there is perfect agreement between the observed and the expected values, $\chi^2 = 0$; also $\chi^2$ can never be negative. The test is **right-tailed** because "$H_0$: Good fit" and "$H_1$: Not a good fit" mean that $\chi^2$ will be small in the first case and large in the second case.
+$\chi^2 = 0$ only when every $O$ equals its $E$, and it can never be negative. Large gaps between $O$ and $E$ make $\chi^2$ large, so evidence of a poor fit always lies in the **right tail**.
 :::
 
-In the payment example there are four categories, so $\text{d.f.} = 4 - 1 = 3$: the number of transactions in each of the first three categories is free to vary, but for the sum to be 200 the number in the last category is fixed.
+In the payment example $k = 4$, so $\text{d.f.} = 4 - 1 = 3$: once three of the counts are known, the fourth is fixed, because the four counts must add up to 200.
 
 ---
 
@@ -174,7 +174,7 @@ In the payment example there are four categories, so $\text{d.f.} = 4 - 1 = 3$: 
 :::{.callout-warning}
 ## Caution
 
-Statisticians require expected frequencies of at least 5 because the chi-square distribution is continuous whereas the goodness-of-fit test is discrete. The continuous distribution is a good approximation only when the expected value for each class is at least 5. **If an expected frequency of a class is less than 5, that class can be combined with another class** so that the expected frequency is 5 or more.
+The chi-square distribution is continuous, but counts are discrete, and the approximation is good only when every expected frequency is at least 5. **If a category has $E < 5$, combine it with a neighbouring category** until every $E$ is 5 or more.
 :::
 
 ---
@@ -294,7 +294,7 @@ ggplot(payments, aes(method, observed)) +
        x = "Payment method", y = "Frequency")
 ```
 
-The bars are the observed frequencies and the horizontal line is the expected frequency, 50. When the observed and expected values are **close together**, the test statistic is small and $H_0$ is not rejected — "a good fit". When they are **far apart**, the test statistic is large and $H_0$ is rejected — "not a good fit".
+The bars are the observed counts and the horizontal line is the expected count, 50. Bars **close to the line** give a small $\chi^2$: a good fit, so $H_0$ is not rejected. Bars **far from the line** give a large $\chi^2$: a poor fit, so $H_0$ is rejected.
 
 ---
 
@@ -424,17 +424,17 @@ qchisq(0.90, df = 2)
 
 ## Test of Normality (Optional)
 
-The chi-square goodness-of-fit test can be used to test a variable to see if it is **normally distributed**. The null and alternative hypotheses are
+The goodness-of-fit test can also check whether a variable is **normally distributed**:
 
 - $H_0$: The variable is normally distributed.
 - $H_1$: The variable is not normally distributed.
 
-The procedure is somewhat complicated. It involves finding the expected frequencies for each class of a frequency distribution by using the **standard normal distribution**; the observed frequencies are then compared with those expected frequencies using the chi-square goodness-of-fit test.
+The expected frequency of each class comes from the **normal distribution**: convert the class boundaries to $z$ scores, find each class's area in Table A-4, and multiply by $n$. Then compare $O$ with $E$ as usual.
 
 :::{.callout-important}
 ## Degrees of Freedom for the Test of Normality
 
-The degrees of freedom equal the **number of categories minus 3**, since 1 degree of freedom is lost for each parameter that is estimated. Here both the **mean** and the **standard deviation** are estimated from the data, so 2 additional degrees of freedom are needed.
+$\text{d.f.} =$ **number of categories minus 3**. Besides the usual 1, one more degree of freedom is lost for each parameter estimated from the data, here the **mean** and the **standard deviation**.
 :::
 
 ---
@@ -444,17 +444,17 @@ The degrees of freedom equal the **number of categories minus 3**, since 1 degre
 :::{.callout-warning}
 ## Customs Clearance Times
 
-A freight forwarder records the time, in minutes, needed to clear each of 200 randomly selected import declarations. Use chi-square to determine whether the variable shown in the frequency distribution is normally distributed. Use $\alpha = 0.05$ *(hypothetical data)*.
+A freight forwarder records the time, in minutes, needed to clear each of 300 randomly selected import declarations. Use chi-square to determine whether the variable shown in the frequency distribution is normally distributed. Use $\alpha = 0.05$ *(hypothetical data)*.
 
 | Boundaries (minutes) | Frequency |
 |----------------------|-----------|
-| 24.5–39.5 | 18 |
-| 39.5–54.5 | 62 |
-| 54.5–69.5 | 72 |
-| 69.5–84.5 | 30 |
-| 84.5–99.5 | 14 |
-| 99.5–114.5 | 4 |
-| **Total** | **200** |
+| 9.5–19.5 | 42 |
+| 19.5–29.5 | 96 |
+| 29.5–39.5 | 106 |
+| 39.5–49.5 | 37 |
+| 49.5–59.5 | 16 |
+| 59.5–69.5 | 3 |
+| **Total** | **300** |
 :::
 
 ---
@@ -466,18 +466,18 @@ A freight forwarder records the time, in minutes, needed to clear each of 200 ra
 
 **Step 1.** $H_0$: The variable is normally distributed. $H_1$: The variable is not normally distributed.
 
-**Step 2 — find the mean and standard deviation.** Each observation is represented by its class midpoint $X_m$ (32, 47, 62, 77, 92, 107), so the grouped mean and standard deviation are just `mean()` and `sd()` of the repeated midpoints ($s$ approximates $\sigma$).
+**Step 2 — find the mean and standard deviation.** Each observation is represented by its class midpoint $X_m$ (14.5, 24.5, 34.5, 44.5, 54.5, 64.5), so the grouped mean and standard deviation are `mean()` and `sd()` of the repeated midpoints ($s$ approximates $\sigma$).
 
 ```{r e11-4-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-f  <- c(18, 62, 72, 30, 14, 4)
-Xm <- c(32, 47, 62, 77, 92, 107)
+f  <- c(42, 96, 106, 37, 16, 3)
+Xm <- c(14.5, 24.5, 34.5, 44.5, 54.5, 64.5)
 times <- rep(Xm, f)
 
 mean(times)
 sd(times)
 ```
 
-The mean is 59.9 minutes and the standard deviation is 16.88 minutes.
+The mean is 31.1 minutes and the standard deviation is 10.93 minutes.
 :::
 
 ---
@@ -487,14 +487,13 @@ The mean is 59.9 minutes and the standard deviation is 16.88 minutes.
 :::{.callout-tip}
 ## Solution
 
-**Step 3 — find the areas and the expected frequencies.** Each boundary is converted to a $z$ score and the corresponding normal area is multiplied by $n = 200$; the first and last classes are left open. Table A-4 gives the same areas by hand.
+**Step 3 — find the areas and the expected frequencies.** Convert each boundary to $z = (X - 31.1)/10.93$, round to two decimals, and read the cumulative areas from Table A-4. `pnorm()` of the rounded $z$ values returns the same areas. The first and last classes are left open.
 
 ```{r e11-4-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-boundaries <- c(-Inf, 39.5, 54.5, 69.5, 84.5, 99.5, Inf)
-area <- diff(pnorm(boundaries, mean(times), sd(times)))
+z <- (c(19.5, 29.5, 39.5, 49.5, 59.5) - 31.1) / 10.93
 
-area
-area * 200
+z
+pnorm(c(-1.06, -0.15, 0.77, 1.68, 2.60))
 ```
 :::
 
@@ -505,18 +504,18 @@ area * 200
 :::{.callout-tip}
 ## Solution
 
-The areas and expected frequencies are
+Each class area is the difference between neighbouring cumulative areas, for example $0.4404 - 0.1446 = 0.2958$.
 
-| Class | $z$ scores | Area | $E = \text{area} \times 200$ |
+| Class | $z$ scores | Area | $E = \text{area} \times 300$ |
 |-------|------------|------|------------------------------|
-| below 39.5 | $z < -1.21$ | 0.1135 | 22.7 |
-| 39.5–54.5 | $-1.21 < z < -0.32$ | 0.2611 | 52.2 |
-| 54.5–69.5 | $-0.32 < z < 0.57$ | 0.3407 | 68.1 |
-| 69.5–84.5 | $0.57 < z < 1.46$ | 0.2123 | 42.5 |
-| 84.5–99.5 | $1.46 < z < 2.35$ | 0.0630 | 12.6 |
-| above 99.5 | $z > 2.35$ | 0.0095 | 1.9 |
+| below 19.5 | $z < -1.06$ | 0.1446 | 43.38 |
+| 19.5–29.5 | $-1.06 < z < -0.15$ | 0.2958 | 88.74 |
+| 29.5–39.5 | $-0.15 < z < 0.77$ | 0.3390 | 101.70 |
+| 39.5–49.5 | $0.77 < z < 1.68$ | 0.1741 | 52.23 |
+| 49.5–59.5 | $1.68 < z < 2.60$ | 0.0418 | 12.54 |
+| above 59.5 | $z > 2.60$ | 0.0047 | 1.41 |
 
-Since the expected frequency for the last category is less than 5, it is **combined with the previous category**: $O = 18$ and $E = 14.5$.
+The last class has $E < 5$, so it is **combined with the previous class**: $O = 16 + 3 = 19$ and $E = 12.54 + 1.41 = 13.95$.
 :::
 
 ---
@@ -528,20 +527,21 @@ Since the expected frequency for the last category is less than 5, it is **combi
 
 **Step 3 — compute the test statistic.** The table now has five categories.
 
-| $O$ | 18 | 62 | 72 | 30 | 18 |
+| $O$ | 42 | 96 | 106 | 37 | 19 |
 |-----|----|----|----|----|----|
-| $E$ | 22.7 | 52.2 | 68.1 | 42.5 | 14.5 |
+| $E$ | 43.38 | 88.74 | 101.70 | 52.23 | 13.95 |
 
 ```{r e11-4-3, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-observed <- c(18, 62, 72, 30, 18)
-expected <- c(area[1:4], area[5] + area[6]) * 200
+observed <- c(42, 96, 106, 37, 19)
+expected <- c(0.1446, 0.2958, 0.3390, 0.1741, 0.0465) * 300
 chi_sq   <- sum((observed - expected)^2 / expected)
 
+expected
 chi_sq
 1 - pchisq(chi_sq, df = 2)
 ```
 
-Summing the five $\dfrac{(O-E)^2}{E}$ terms gives $\chi^2 = 7.516$ with $P = 0.0233$.
+Summing the five $\dfrac{(O-E)^2}{E}$ terms gives $\chi^2 = 0.044 + 0.594 + 0.182 + 4.441 + 1.828 = 7.089$, with $P = 0.0289$.
 :::
 
 ---
@@ -551,49 +551,49 @@ Summing the five $\dfrac{(O-E)^2}{E}$ terms gives $\chi^2 = 7.516$ with $P = 0.0
 :::{.callout-tip}
 ## Solution
 
-**Steps 4 and 5.** The critical value with $\text{d.f.} = 5 - 3 = 2$ and $\alpha = 0.05$ is **5.991**, so the null hypothesis is **rejected**. Hence the clearance times can be considered **not normally distributed**.
+**Steps 4 and 5.** With $\text{d.f.} = 5 - 3 = 2$ and $\alpha = 0.05$ the critical value is **5.991**. Since $7.089 > 5.991$, **reject** $H_0$: the clearance times do not appear to be normally distributed.
 
 ```{r e11-4-4, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 qchisq(c(0.95, 0.99), df = 2)
 ```
 
-**Note.** At $\alpha = 0.01$ the critical value is 9.210 and the null hypothesis would **not** be rejected; the variable could then be considered normally distributed. It is therefore important to decide which level of significance to use **before** conducting the test.
+**Note.** At $\alpha = 0.01$ the critical value is 9.210, and since $7.089 < 9.210$ the null hypothesis would **not** be rejected. The conclusion depends on $\alpha$, so choose $\alpha$ **before** looking at the data.
 :::
 
 ---
 
 ## Flavour Preference in R
 
-A beverage chain asks 100 randomly selected customers which of five flavours they prefer, and tests the claim that customers show **no preference**, at $\alpha = 0.05$ *(hypothetical data)*.
+A beverage chain asks 150 randomly selected customers which of five flavours they prefer, and tests the claim that customers show **no preference**, at $\alpha = 0.05$ *(hypothetical data)*.
 
 | Frequency | Pearl milk | Brown sugar | Matcha | Taro | Fruit tea |
 |-----------|------------|-------------|--------|------|-----------|
-| Observed | 34 | 26 | 18 | 12 | 10 |
-| Expected | 20 | 20 | 20 | 20 | 20 |
+| Observed | 46 | 34 | 27 | 25 | 18 |
+| Expected | 30 | 30 | 30 | 30 | 30 |
 
 ```{r s11-1-3, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-observed <- c(34, 26, 18, 12, 10)
+observed <- c(46, 34, 27, 25, 18)
 
 chisq.test(observed)
 ```
 
-Since the P-value $0.0004994 < 0.05$, reject $H_0$: there is enough evidence to reject the claim that customers show no preference among the five flavours.
+Since the P-value $0.0047 < 0.05$, reject $H_0$: there is enough evidence to reject the claim that customers show no preference among the five flavours.
 
 # Section 11-2: Tests Using Contingency Tables {background-color="#2c4a6e"}
 
 ## Two Tests That Use Contingency Tables
 
-When data can be tabulated in table form in terms of frequencies, several types of hypotheses can be tested by using the chi-square test. Two such tests are the **independence of variables test** and the **homogeneity of proportions test**.
+When counts are cross-classified by two categorical variables, chi-square can test two kinds of hypotheses: **independence of variables** and **homogeneity of proportions**.
 
 :::{.callout-note}
 ## The Two Tests
 
-The **test of independence of variables** is used to determine whether two variables are independent of or related to each other **when a single sample is selected**.
+The **test of independence of variables** uses **one sample**, classified by two variables, to decide whether the variables are related.
 
-The **test of homogeneity of proportions** is used to determine whether the proportions for a variable are equal **when several samples are selected from different populations**.
+The **test of homogeneity of proportions** uses **several samples**, one from each population, to decide whether the populations have the same proportions.
 :::
 
-Both tests use the chi-square distribution and a contingency table, and the test statistic is found in the same way.
+Both use a contingency table and compute the test statistic in the same way.
 
 ---
 
@@ -602,7 +602,7 @@ Both tests use the chi-square distribution and a contingency table, and the test
 :::{.callout-note}
 ## Chi-Square Independence Test
 
-The **chi-square independence test** is used to test whether two variables are independent of each other.
+The **chi-square independence test** checks whether two categorical variables recorded on the same subjects are independent.
 :::
 
 :::{.callout-important}
@@ -610,7 +610,7 @@ The **chi-square independence test** is used to test whether two variables are i
 
 $$\chi^2 = \sum \frac{(O - E)^2}{E}$$
 
-with degrees of freedom equal to (number of rows minus 1)(number of columns minus 1), and where $O$ is the observed frequency and $E$ is the expected frequency.
+with $\text{d.f.} = (R - 1)(C - 1)$, where $R$ and $C$ are the numbers of rows and columns, $O$ is the observed frequency and $E$ is the expected frequency.
 :::
 
 ---
@@ -624,7 +624,7 @@ with degrees of freedom equal to (number of rows minus 1)(number of columns minu
 2. The **expected value in each cell must be 5 or more**. If the expected values are not 5 or more, combine categories.
 :::
 
-The null hypotheses for the chi-square independence test are generally, with some variations, stated as follows:
+The hypotheses usually read:
 
 - $H_0$: The variables are independent of each other.
 - $H_1$: The variables are dependent upon each other.
@@ -638,9 +638,9 @@ Rejecting $H_0$ means the variables are **related**; it does not say which group
 :::{.callout-note}
 ## Contingency Table and Cell Value
 
-The data for the two variables are placed in a **contingency table**. One variable is called the **row variable** and the other is called the **column variable**. The table is called an $R \times C$ table, where $R$ is the number of rows and $C$ is the number of columns.
+A **contingency table** cross-classifies the counts: one variable (the **row variable**) defines the rows and the other (the **column variable**) defines the columns. With $R$ rows and $C$ columns it is an $R \times C$ table.
 
-Each value in the table is called a **cell value**. For example, the cell value $C_{2,3}$ is in the second row and the third column.
+Each count in the table is a **cell value**; $C_{2,3}$ is the count in row 2, column 3.
 :::
 
 A $2 \times 3$ contingency table looks like this.
@@ -656,7 +656,7 @@ For a $2 \times 3$ table the degrees of freedom are $(2-1)(3-1) = 2$.
 
 ## Computing the Expected Values
 
-The observed values are obtained from the sample data. The expected values are computed from the observed values and are based on the assumption that the two variables are **independent**.
+Observed values come from the sample. Expected values are what the cells would hold, with the same row and column totals, if the two variables were **independent**.
 
 :::{.callout-important}
 ## Formula for the Expected Value of Each Cell
@@ -666,60 +666,60 @@ $$\text{Expected value} = \frac{(\text{row sum})(\text{column sum})}{\text{grand
 The degrees of freedom are $\text{d.f.} = (R - 1)(C - 1)$, and the test is always **right-tailed**.
 :::
 
-If there is little difference between the observed and expected values, the test statistic is small and $H_0$ is not rejected, so the variables are independent of each other. If there are large differences, the test statistic is large and $H_0$ is rejected, so the variables are dependent on or related to each other.
+Small gaps between $O$ and $E$ give a small $\chi^2$, so $H_0$ is not rejected. Large gaps give a large $\chi^2$, so $H_0$ is rejected and the variables are judged to be related.
 
 ---
 
-## Illustration: A New Booking System
+## Illustration: A Proposed Bus Lane
 
-A freight forwarder asks 200 sales staff and 200 operations staff about a proposed new online booking system. The question is not whether the two departments like the system, but whether there is a **difference of opinion** between them *(hypothetical data)*.
+A city asks 150 scooter riders and 250 car drivers whether they support a proposed bus-only lane. The question is not whether people like the lane, but whether riders and drivers **differ in opinion** *(hypothetical data)*.
 
-| Department | Prefer new system | Prefer current system | No preference | Total |
-|------------|-------------------|-----------------------|---------------|-------|
-| Sales | 104 | 70 | 26 | 200 |
-| Operations | 56 | 110 | 34 | 200 |
-| **Total** | **160** | **180** | **60** | **400** |
+| Road user | Support | Oppose | Undecided | Total |
+|-----------|---------|--------|-----------|-------|
+| Scooter riders | 84 | 44 | 22 | 150 |
+| Car drivers | 96 | 116 | 38 | 250 |
+| **Total** | **180** | **160** | **60** | **400** |
 
-- $H_0$: The opinion about the booking system is independent of the department.
-- $H_1$: The opinion about the booking system is dependent on the department.
-
----
-
-## Illustration: A New Booking System
-
-For example $E_{1,2} = \dfrac{(200)(180)}{400} = 90$, and $E_{1,1} = \dfrac{(200)(160)}{400} = 80$. The rationale uses proportions: 160 out of 400 staff prefer the new system, and since there are 200 sales staff you would expect $(160/400)(200) = 80$ of them to favour it.
+- $H_0$: Opinion on the bus lane is independent of the type of road user.
+- $H_1$: Opinion on the bus lane depends on the type of road user.
 
 ---
 
-## Illustration: A New Booking System
+## Illustration: A Proposed Bus Lane
+
+For example $E_{1,1} = \dfrac{(150)(180)}{400} = 67.5$ and $E_{1,2} = \dfrac{(150)(160)}{400} = 60$. The logic uses proportions: 180 of the 400 respondents support the lane, so if opinion did not depend on the group, you would expect $(180/400)(150) = 67.5$ of the 150 riders to support it.
+
+---
+
+## Illustration: A Proposed Bus Lane
 
 The expected values are shown in parentheses beside the observed values.
 
-| Department | Prefer new system | Prefer current system | No preference | Total |
-|------------|-------------------|-----------------------|---------------|-------|
-| Sales | 104 (80) | 70 (90) | 26 (30) | 200 |
-| Operations | 56 (80) | 110 (90) | 34 (30) | 200 |
-| **Total** | **160** | **180** | **60** | **400** |
+| Road user | Support | Oppose | Undecided | Total |
+|-----------|---------|--------|-----------|-------|
+| Scooter riders | 84 (67.5) | 44 (60) | 22 (22.5) | 150 |
+| Car drivers | 96 (112.5) | 116 (100) | 38 (37.5) | 250 |
+| **Total** | **180** | **160** | **60** | **400** |
 
 ```{r s11-2-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-booking_survey <- matrix(c(104,  70, 26,
-                            56, 110, 34),
-                         nrow = 2, byrow = TRUE)
-test <- chisq.test(booking_survey)
+lane_survey <- matrix(c(84,  44, 22,
+                        96, 116, 38),
+                      nrow = 2, byrow = TRUE)
+test <- chisq.test(lane_survey)
 
 test$expected
 ```
 
 ---
 
-## Illustration: A New Booking System
+## Illustration: A Proposed Bus Lane
 
 ```{r s11-2-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 test
 qchisq(0.95, df = 2)
 ```
 
-Since $24.356 > 5.991$, reject $H_0$: opinion is related to (dependent on) department. From Table A-6 the P-value is less than 0.005.
+Since $13.298 > 5.991$, reject $H_0$: opinion on the bus lane depends on the type of road user. From Table A-6 the P-value is less than 0.005.
 
 ---
 
@@ -903,12 +903,12 @@ $$\chi^2 = 0.198 + 0.049 + 0.355 + 0.221 + 0.055 + 0.397 = 1.275$$
 :::{.callout-note}
 ## Test of Homogeneity of Proportions
 
-The **test of homogeneity of proportions** is used to test the claim that different populations have the same proportion of subjects who have a certain attitude or characteristic.
+The **test of homogeneity of proportions** tests the claim that several populations have the same proportion of members with some characteristic.
 :::
 
-Samples are selected from several different populations, and the researcher determines whether the proportions of elements that have a common characteristic are the same for each population. The **sample sizes are specified in advance**, making either the row totals or the column totals in the contingency table known **before** the samples are selected.
+A separate sample is drawn from each population. Because the **sample sizes are chosen in advance**, one set of totals (the row totals or the column totals) is fixed **before** any data are collected. This is what separates it from the independence test.
 
-For example, a researcher may select 50 first-year students, 50 sophomores, 50 juniors and 50 seniors and find the proportion in each level who hold a part-time job.
+For example, a bank may sample 80 customers from each of three age groups and record the share in each group that uses mobile banking.
 
 ---
 
@@ -923,10 +923,10 @@ $$H_0:\ p_1 = p_2 = p_3 = p_4 \qquad H_1:\ \text{At least one proportion is diff
 
 For the independence test the hypotheses are stated in terms of **two variables** being independent or dependent.
 
-The **assumptions** for the test of homogeneity of proportions are the same as the assumptions for the chi-square test of independence, and the **procedure is the same**: the same expected-value formula, the same test statistic and the same $\text{d.f.} = (R-1)(C-1)$.
+Everything else is shared with the independence test: the **assumptions**, the expected-value formula, the test statistic and $\text{d.f.} = (R-1)(C-1)$.
 :::
 
-If the null hypothesis is not rejected, the proportions are assumed equal and the differences are due to chance; when it is rejected, the proportions are not all equal.
+Not rejecting $H_0$ means the differences among the sample proportions can be explained by chance. Rejecting it means at least one population proportion differs.
 
 ---
 
@@ -1008,11 +1008,11 @@ qchisq(0.95, df = 3)
 :::{.callout-warning}
 ## Caution
 
-When the degrees of freedom for a contingency table are equal to 1 — that is, when the table is a $2 \times 2$ table — some statisticians suggest using the **Yates correction for continuity**:
+For a $2 \times 2$ table ($\text{d.f.} = 1$), some statisticians apply the **Yates correction for continuity**:
 
 $$\chi^2 = \sum \frac{(|O - E| - 0.5)^2}{E}$$
 
-Since the chi-square test is already conservative, most statisticians agree that the Yates correction is **not necessary**. R applies it by default for $2 \times 2$ tables, so use `chisq.test(M, correct = FALSE)` to obtain the uncorrected value.
+Most statisticians regard the correction as **unnecessary**, because the chi-square test is already conservative. R applies it by default to $2 \times 2$ tables; use `chisq.test(M, correct = FALSE)` to get the uncorrected value.
 :::
 
 ---
@@ -1044,7 +1044,7 @@ where $O$ is the observed frequency and $E$ is the expected frequency.
 ## Key Takeaways
 
 :::{.callout-important}
-- The **chi-square goodness-of-fit test** tests the claim that an observed frequency distribution fits some given expected frequency distribution; it is always **right-tailed** and uses $\text{d.f.} = k - 1$
+- The **chi-square goodness-of-fit test** checks whether observed category counts are consistent with a claimed distribution; it is always **right-tailed** and uses $\text{d.f.} = k - 1$
 - Expected frequencies are computed by $E = n/k$ when all categories are expected to be equal, and by $E = n \cdot p$ when they are not
 - Both chi-square tests in this chapter assume a **random sample** and an **expected frequency of 5 or more** in every category or cell; classes with $E < 5$ are combined
 - The **test of independence** uses a **single sample** and asks whether two variables are independent or related; $H_0$ says the variables are independent

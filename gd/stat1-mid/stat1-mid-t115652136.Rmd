@@ -1,0 +1,374 @@
+---
+title: "stat1-mid-t115952136"
+author: "T115952136"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+print(uuid::UUIDgenerate())
+```
+
+## Question 1
+
+a. The order number : qualitative
+The payment method : qualitative 
+The customer's rating of the delivery : qualitative
+The number of books in the order : quantitative and discrete
+The delivery time in hours : quantitative and continuous 
+The outdoor temperature at delivery in °C : quantitative adn continuous. 
+
+b. The order number :nominal 
+The payment method : nominal 
+The customer's rating of the delivery : ordinal 
+The number of books in the order : ratio 
+The delivery time in hours :ratio
+The outdoor temperature at delivery in °C : interval
+
+## Question 2
+
+part a : 
+```{r}
+set.seed(2026)
+student_sample <- sample(1:600, 12)
+student_sample
+```
+part b :
+This study is an observational one, due to the fact thart the reserchers here are only overserving the customers' habits without any kind of intervention. A confounding variable in this case could be the customers age, as younger ones are more likemy to use mobile apps. 
+
+## Question 3
+
+```{r}
+reason <- c("Late", "Photo", "Size", "Late", "Size", "Photo",
+            "Photo", "Quality", "Size", "Quality", "Late", "Size",
+            "Size", "Quality", "Size", "Size", "Size", "Size",
+            "Size", "Quality", "Size", "Size", "Quality", "Size",
+            "Quality", "Other", "Late", "Photo", "Other", "Photo",
+            "Size", "Photo", "Size", "Size", "Photo", "Quality",
+            "Other", "Photo", "Size", "Size")
+ 
+freq <- table(reason) 
+percent <- prop.table(freq) * 100
+
+summary_table <- data.frame(Frequency = as.integer(freq), Percentage = round(percent, 2))
+rownames(summary_table) <- names(freq)
+summary_table
+```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+reason_counts <- as.data.frame(table(reason))
+names(reason_counts) <- c("reason", "freq")
+
+ggplot(reason_counts, aes(x = reorder(reason, -freq), y = freq)) +
+  geom_col(fill = "steelblue", color = "white") +
+  labs(
+    title = "Pareto Chart: Reasons for Returned Items",
+    x = "Reason for Return",
+    y = "Frequency"
+  ) +
+  theme_minimal()
+```
+
+## Question 4 
+ 
+```{r}
+
+library(ggplot2)
+wait <- c(35, 19, 26, 11, 15, 20, 45, 31, 29, 49,
+          14,  9,  6, 47, 42, 24, 21, 13, 33, 21,
+          28, 22, 16, 25, 18, 23, 12, 37, 39, 17)
+boundaries <- c(5.5, 13.5, 21.5, 29.5, 37.5, 45.5, 53.5)
+freq <- table(cut(wait, boundaries)) 
+freq 
+cumsum(freq) 
+sum(freq)
+
+ggplot(data.frame(wait), aes(wait)) +
+  geom_histogram(breaks = boundaries, color = "white") +
+  labs(title = "Waiting Times at a Hot-Pot Restaurant",
+       x = "Waiting time (minutes)", y = "Frequency")
+
+```
+ Solution: The data is skewed to the right, with a peak in the 13.5–21.5 minute class and a longer tail on the right side.
+
+## Question 5
+
+a)
+```{r}
+library(ggplot2)
+
+banks <- data.frame(
+  bank = c("Bank A", "Bank B", "Bank C"),
+  rate = c(1.85, 1.75, 1.70)
+)
+
+ggplot(banks, aes(bank, rate)) +
+  geom_col() +
+  coord_cartesian(ylim = c(1.6, 1.9)) +
+  labs(title = "Savings rates by bank",
+       x = "Bank", y = "Rate (%)")
+
+ggplot(banks, aes(bank, rate)) +
+  geom_col() +
+  coord_cartesian(ylim = c(0, 2)) +
+  labs(title = "Savings rates by bank (axis from 0)",
+       x = "Bank", y = "Rate (%)")
+
+
+```
+b)  Solution: The first graph makes the gap between the banks look larger. Starting the y-axis at 1.6 cuts off the bottom of the bars and makes Bank A look several times higher than Bank C, even though their rates are almost the same.
+
+## Question 6 
+
+###a Find the mean, median, mode, and midrange of the salaries.
+```{r}
+salary <- c(32000, 35000, 35000, 38000, 41000, 46000, 158000)
+mean(salary)
+median(salary)
+table(salary)
+(min(salary)+ max(salary))/2
+
+```
+###b Which measure best describes a typical salary in the studio? Explain why.
+The median is the best measure. Because of the 158 000 NT of salaries (this is an outlier), the mean is pulled upward (up to 55000 NT) by this extreme value, so the median (of 38000) is more relevant than the mean. 
+
+## Question 7 
+
+###a For each supplier, find the mean, the range, the variance with var(), and the standard deviation with sd().
+```{r}
+supplier_a <- c(8, 14, 5, 11, 17, 5)
+supplier_b <- c(10, 9, 11, 10, 12, 8)
+####supplier_a 
+mean(supplier_a)
+range_a <- (max(supplier_a)- min(supplier_a))
+range_a
+var(supplier_a)
+sd(supplier_a)
+####supplier_b
+mean(supplier_b)
+range_b <- (max(supplier_b)- min(supplier_b))
+range_b
+var(supplier_b)
+sd(supplier_b)
+
+```
+###b 
+This is supplier b that is the most consistent, even if the mean is the same for both of suppliers. For supplier b the standard deviation is 1.41 against 4.90 for the supplier a, there is less variablity around the mean for supplier b, this prove that he is more consistent than supplier a.
+
+## Question 8 : 
+
+Given: 
+- Mean (mu) = 32 minutes 
+- Standard deviation (sigma) = 4 minutes
+
+(a) Chebyshev’s Theorem
+
+1. For at least 75% of the delivery times:
+
+1 - (1 / kˆ2) = 0.75 => 1 / kˆ2 = 0.25 => kˆ2 = 4 => k = 2 Interval (mu +/- 2*sigma): 
+[32 - 2(4),32 + 2(4)] = [24, 40] minutes.
+
+At least 75% of the delivery times are contained within the interval [24, 40] minutes.
+
+2. For at least 88.9% of the delivery times:
+
+1 - (1 / kˆ2) = 0.889 => 1 / kˆ2 = 0.111 => kˆ2 approx. 9 => k = 3 Interval (mu +/- 3*sigma): [32- 3(4), 32 + 3(4)] = [20, 44] minutes.
+
+At least 88.9% of the delivery times are contained within the interval [20, 44] minutes.
+
+(b) Empirical Rule (Bell-Shaped Distribution)
+
+1. Between 28 and 36 minutes:
+
+28 = 32 - 4 = mu - 1sigma 36 = 32 + 4 = mu + 1sigma
+
+According to the empirical rule, approximately 68% of delivery times lie within mu +/- 1*sigma, which corresponds to the interval between 28 and 36 minutes.
+
+2. Between 24 and 40 minutes:24 = 32 - 2(4) = mu - 2sigma 40 = 32 + 2(4) = mu + 2sigma
+
+Approximately 95% of delivery times lie within mu +/- 2*sigma, which corresponds to the interval between24 and 40 minutes.
+
+## Question 9 
+
+(a) Bank Waiting Time Comparison
+
+Formula: z = (x - mu) / sigma
+
+•Taipei Branch: mu = 5.2, sigma = 0.8, x = 6.8 z_Taipei = (6.8 - 5.2) / 0.8 = 1.6 / 0.8 = 2.0
+
+•Kaohsiung Branch: mu = 6.0, sigma = 1.2, x = 7.5 z_Kaohsiung = (7.5 - 6.0) / 1.2 = 1.5 / 1.2 = 1.25
+
+Conclusion: The customer in Taipei had a relatively longer wait because their z score (2.0) is higher than the customer's z score in Kaohsiung (1.25), indicating that the wait time in Taipei was further above its branch average.
+
+(b)
+```{r}
+sales <- c(42, 38, 51, 47, 35, 56, 44, 39)
+
+# Compute z scores
+z_scores <- (sales - mean(sales)) / sd(sales)
+# Alternatively: z_scores <- scale(sales)
+
+z_scores
+```
+
+Calculated Values:
+- sales mean = 44
+- sales standard deviation = 7.051
+- z scores: [-0.284, -0.851, 0.993, 0.425, -1.276, 1.702, 0.000, -0.709]
+Answers:
+- Highest z score: Day 6 (sales value of 56) has the highest z score (z = 1.702).
+- Meaning of a negative z score: A negative z score means that the observed value is below the average (mean) daily sales.
+
+## Question 10 : 
+
+##A 
+```{r}
+emails <- c(14, 9, 22, 17, 11, 26, 16, 12, 15, 58, 13, 18)
+
+Q1 <- quantile(emails, 0.25)
+Q3 <- quantile(emails, 0.75)
+iqr_val <- IQR(emails)
+fences <- c(Q1, Q3) + c(-1.5, 1.5) * iqr_val
+
+Q1; Q3; iqr_val; fences
+emails[emails < fences[1] | emails > fences[2]]
+
+```
+##B 
+```{r}
+emails <- c(14, 9, 22, 17, 11, 26, 16, 12, 15, 58, 13, 18)
+
+library(ggplot2)
+
+ggplot(data.frame(emails), aes(x = emails)) +
+  geom_boxplot(fill = "lightblue", color = "darkblue") +
+  labs(title = "Boxplot of Complaint Emails",
+       x = "Number of emails") +
+  theme_minimal()
+
+```
+
+## Question 11 
+
+
+```{r}
+outcome <- expand.grid(wheel = 1:4, die = 1:6)
+nrow(outcome)
+nrow(outcome[outcome$die == outcome$wheel,])
+nrow(outcome[outcome$die + outcome$wheel >= 8,])
+
+nrow(outcome[outcome$die == outcome$wheel,])/nrow(outcome)
+```
+
+## Question 12
+
+##A ) Empirical probability of paying by mobile pay and probability of not paying by cash.
+```{r}
+n_total <- 200
+cash <- 46
+credit_card <- 38
+mobile_pay <- 92
+gift_card <- 24
+
+prob_mobile <- mobile_pay / n_total
+prob_not_cash <- 1 - (cash / n_total) # or (n_total - cash) / n_total
+
+cat("P(Mobile pay) =", prob_mobile, "\n")
+cat("P(Not by cash) =", prob_not_cash, "\n")
+
+```
+
+## B) Probability that a customer pay by credit card or mobile card
+```{r}
+prob_cc_or_mobile <- (credit_card / n_total) + (mobile_pay / n_total)
+cat("P(Credit card or Mobile pay) =", prob_cc_or_mobile, "\n")
+```
+These events are exclusive because as we can see a customer uses a single primary payment method per transaction; it means these events cannot occur at the same time (Indeed, they have no outcomes in common).
+
+## Question 13 
+
+Data 
+```{r}
+total_orders <- 300
+members <- 180
+non_members <- 120
+
+returned_members <- 18
+returned_non_members <- 24
+total_returned <- returned_members + returned_non_members
+
+```
+
+A) 
+```{r}
+prob_returned <- total_returned / total_orders
+prob_returned_given_member <- returned_members / members
+
+cat("P(returned) =", prob_returned, "\n")
+cat("P(returned | member) =", prob_returned_given_member, "\n")
+
+```
+
+B) 
+```{r}
+prob_returned_given_non_member <- returned_non_members / non_members
+cat("P(returned | non-member) =", prob_returned_given_non_member, "\n")
+```
+
+Test for independence : 
+```{r}
+is_independent <- (prob_returned_given_member == prob_returned)
+cat("Are the events independent?", is_independent, "\n")
+```
+Indeed the answer is no. As a reminder, two events are independent if the conditional probability equals the marginal probability. But as we can see, being a member of the online shop lowers the probability that an order is returned (10% versus 14% overall, and 20% for non-members), which demonstrates statistical dependence between the two variables because it’s not equal.
+
+## Question 14
+
+A) 
+```{r}
+p_late <- 0.06
+p_ontime <- 1 - p_late
+p_ontime^3
+p_late^3
+```
+
+B) 
+```{r}
+1 - p_ontime^8
+```
+
+The probability that all 3 parcels arrive on time is 0.8306, and the probability that all 3 arrive late is 0.000216, which is extremely small. And for B The probability that at least one of the 8 parcels arrives late is 0.3904, or about 39%.
+
+## Question 15 
+
+A) 
+```{r}
+factorial(10) / factorial(10 - 3)
+factorial(10) / (factorial(3) * factorial(10 - 3))
+
+```
+
+B)
+```{r}
+choose(20,4)*choose(5,0)/choose(25,4)
+```
+
+Answer: A: There are 720 ways to award a first, second, and third prize, since order matters. There are 120 ways to award three identical prizes, since order does not matter. And for B:The probability that none of the 4 power banks is defective is 0.3830, and the probability that at least 1 is defective is 0.6170, or about 62% 
+
+
+
+## Names and student ID :
+Romane Hautot T115952139 : Exercices 1, 2 and 3
+Rafael Rivas T115952134 : Exercises 4 and 5
+Matteo Pesser T115952133 : Exercices 6 and 7
+Agit Agirman T115952132 : Exercices 8 and 9
+Louis Vimpere T115952129 : Exercices 10 and 11
+Louna Raveneau T115952139 : Exercices 12 and 13
+Blanka Csofcsis A115290507: Exercises 14 and 15

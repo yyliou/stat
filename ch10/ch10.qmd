@@ -69,29 +69,29 @@ Chapter 10 is about **correlation and regression** — whether two variables are
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Draw a scatter plot for a set of ordered pairs.
-2. Compute the correlation coefficient.
-3. Test the hypothesis $H_0: \rho = 0$.
-4. Compute the equation of the regression line.
-5. Compute the coefficient of determination.
+1. Draw and read a scatter plot of paired data.
+2. Compute and interpret the correlation coefficient $r$.
+3. Test whether a correlation is significant ($H_0: \rho = 0$).
+4. Find the equation of the least-squares regression line and use it to predict.
+5. Compute and interpret the coefficient of determination $r^2$.
 6. Compute the standard error of the estimate.
-7. Find a prediction interval.
-8. Be familiar with the concept of multiple regression.
+7. Build a prediction interval for $y$.
+8. Read the output of a multiple regression with two independent variables.
 :::
 
 ---
 
 ## Four Questions This Chapter Answers
 
-Correlation and regression analysis are part of **inferential statistics**: they decide whether a relationship exists between two or more numerical variables and describe it.
+Does spending more on advertising bring more orders? Do later deliveries earn lower ratings? Correlation and regression use sample data to study such questions about two (or more) numerical variables.
 
 :::{.callout-important}
 ## The Purpose of the Chapter
 
-1. Are two or more variables linearly related?
-2. If so, what is the strength of the relationship?
-3. What type of relationship exists?
-4. What kind of predictions can be made from the relationship?
+1. Is there a linear relationship between the variables?
+2. How strong is it?
+3. Is it positive or negative?
+4. How well can one variable be predicted from the other?
 :::
 
 # Section 10-1: Scatter Plots and Correlation {background-color="#2c4a6e"}
@@ -103,12 +103,12 @@ In simple correlation and regression studies, the researcher collects data on **
 :::{.callout-note}
 ## Independent and Dependent Variables
 
-The **independent variable** is the variable in regression that can be controlled or manipulated; it is designated $x$ and is also called the **explanatory variable**.
+The **independent (explanatory) variable** $x$ is the one used to explain or predict; often it can be set or controlled, such as an advertising budget.
 
-The **dependent variable** is the variable in regression that cannot be controlled or manipulated; it is designated $y$ and is also called the **response variable**.
+The **dependent (response) variable** $y$ is the outcome being explained or predicted, such as the number of orders.
 :::
 
-The choice of $x$ and $y$ is not always clear-cut. Age can reasonably be taken to affect blood pressure, but for the attitudes of husbands and wives on the same issue the researcher may assign the roles arbitrarily.
+The roles are not always obvious. Delivery delay plausibly affects a customer's rating, so delay is $x$. For two exam scores of the same students, either one could be called $x$.
 
 ---
 
@@ -117,24 +117,24 @@ The choice of $x$ and $y$ is not always clear-cut. Age can reasonably be taken t
 :::{.callout-note}
 ## Scatter Plot
 
-A **scatter plot** is a graph of the ordered pairs $(x, y)$ of numbers consisting of the independent variable $x$ and the dependent variable $y$.
+A **scatter plot** shows each pair of values $(x, y)$ as one point.
 :::
 
-The independent variable $x$ is plotted on the horizontal axis and the dependent variable $y$ on the vertical axis. The scales of the two variables may differ; the coordinates of the axes are set by the smallest and largest data values.
+Put $x$ on the horizontal axis and $y$ on the vertical axis. Each axis gets its own scale, chosen to cover the range of its data.
 
 ---
 
 ## Types of Relationships
 
-Researchers look for patterns in a scatter plot (Figure 10-1).
+A scatter plot usually shows one of four patterns.
 
 :::{.callout-important}
 ## Four Patterns
 
-- **Positive linear relationship** — as $x$ increases, $y$ increases; the points form roughly a straight line rising from left to right.
-- **Negative linear relationship** — as $x$ increases, $y$ decreases; the points form roughly a straight line falling from left to right.
-- **Curvilinear (nonlinear) relationship** — the points follow a curve.
-- **No relationship** — no line or curve can be seen in the points.
+- **Positive linear** — the points rise from left to right along a rough straight line: larger $x$, larger $y$.
+- **Negative linear** — the points fall from left to right along a rough straight line: larger $x$, smaller $y$.
+- **Curvilinear (nonlinear)** — the points bend along a curve.
+- **No relationship** — the points show neither a line nor a curve.
 :::
 
 ---
@@ -144,11 +144,11 @@ Researchers look for patterns in a scatter plot (Figure 10-1).
 :::{.callout-important}
 ## Drawing a Scatter Plot
 
-**Step 1** Draw and label the $x$ and $y$ axes.
+**Step 1** Draw the axes and label them with the variable names.
 
-**Step 2** Plot each point on the graph.
+**Step 2** Plot one point for each pair $(x, y)$.
 
-**Step 3** Determine the type of relationship (if any) that exists for the variables.
+**Step 3** Describe the pattern: positive, negative, curved, or none.
 :::
 
 ---
@@ -177,7 +177,7 @@ Back to [Example 10-4](#example-10-4)
 :::{.callout-tip}
 ## Solution
 
-**Step 1 — draw and label the axes; Step 2 — plot each point (Figure 10-2)**
+**Step 1 — draw and label the axes; Step 2 — plot each point**
 
 ```{r e10-1-1, echo=T, warning=FALSE, out.width="80%", fig.align='center', fig.height=2.6}
 ad_spend <- c(20, 30, 40, 50, 60, 70)
@@ -219,7 +219,7 @@ Back to [Example 10-5](#example-10-5)
 :::{.callout-tip}
 ## Solution
 
-**Step 1 — draw and label the axes; Step 2 — plot each point (Figure 10-3)**
+**Step 1 — draw and label the axes; Step 2 — plot each point**
 
 ```{r e10-2-1, echo=T, warning=FALSE, out.width="80%", fig.align='center', fig.height=2.6}
 days_late <- c(1, 2, 3, 4, 5, 6, 7)
@@ -261,7 +261,7 @@ Back to [Example 10-6](#example-10-6)
 :::{.callout-tip}
 ## Solution
 
-**Step 1 — draw and label the axes; Step 2 — plot each point (Figure 10-4)**
+**Step 1 — draw and label the axes; Step 2 — plot each point**
 
 ```{r e10-3-1, echo=T, warning=FALSE, out.width="80%", fig.align='center', fig.height=2.6}
 years_operating <- c(2, 4, 6, 8, 10, 12, 14)
@@ -281,24 +281,24 @@ ggplot(data.frame(years_operating, growth_rate),
 
 ## Correlation
 
-Statisticians use a measure called the **correlation coefficient** to determine the strength of the linear relationship between two variables. There are several types of correlation coefficients.
+A scatter plot shows a pattern; the **correlation coefficient** puts a number on it.
 
 :::{.callout-note}
 ## Population and Sample Correlation Coefficients
 
-The **population correlation coefficient**, denoted by the Greek letter $\rho$, is the correlation computed by using all possible pairs of data values $(x, y)$ taken from a population.
+The **sample correlation coefficient** $r$ measures the direction and strength of the linear relationship between two quantitative variables in a sample.
 
-The **linear correlation coefficient** computed from the sample data measures the strength and direction of a linear relationship between two quantitative variables. The symbol for the sample correlation coefficient is $r$.
+The **population correlation coefficient** $\rho$ (Greek rho) is the same measure computed from every pair in the population. $r$ is used to estimate and test $\rho$.
 :::
 
-The correlation coefficient of this section is the **Pearson product moment correlation coefficient (PPMC)**, named after Karl Pearson.
+The version used here is the **Pearson product moment correlation coefficient (PPMC)**, named after Karl Pearson.
 
 ---
 
 ## Range of Values for $r$
 
 :::{.callout-important}
-## Interpreting the Value of $r$ (Figure 10-5)
+## Interpreting the Value of $r$
 
 The range of the linear correlation coefficient is from $-1$ to $+1$.
 
@@ -316,11 +316,11 @@ A value of $r$ equal to or close to $0$ implies only that there is **no linear**
 :::{.callout-important}
 ## Five Properties
 
-1. The correlation coefficient is a **unitless** measure.
-2. The value of $r$ will always be between $-1$ and $+1$ inclusively, that is, $-1 \leq r \leq 1$.
-3. If the values of $x$ and $y$ are **interchanged**, the value of $r$ will be unchanged.
-4. If the values of $x$ and/or $y$ are converted to a **different scale**, the value of $r$ will be unchanged.
-5. The value of $r$ is **sensitive to outliers** and can change dramatically if they are present in the data.
+1. $r$ has **no units**.
+2. $r$ always lies between $-1$ and $+1$: $-1 \leq r \leq 1$.
+3. **Swapping** $x$ and $y$ does not change $r$.
+4. **Changing units** (NT\$ to thousands of NT\$, km to miles) does not change $r$.
+5. $r$ is **sensitive to outliers**: a single unusual point can change it a lot.
 :::
 
 ---
@@ -330,12 +330,12 @@ A value of $r$ equal to or close to $0$ implies only that there is **no linear**
 :::{.callout-important}
 ## Three Assumptions
 
-1. The sample is a **random sample**.
-2. The data pairs fall **approximately on a straight line** and are measured at the **interval or ratio** level.
-3. The variables have a **bivariate normal distribution**: given any specific value of $x$, the $y$ values are normally distributed; and given any specific value of $y$, the $x$ values are normally distributed.
+1. The pairs are a **random sample**.
+2. Both variables are measured on an **interval or ratio** scale, and the points lie **roughly along a straight line**.
+3. The pairs follow a **bivariate normal distribution**: for each fixed $x$ the $y$ values are normal, and for each fixed $y$ the $x$ values are normal.
 :::
 
-In this book the assumptions are assumed to be met in the exercises; in other situations you must check them before proceeding.
+The examples assume these conditions; with real data, check them first.
 
 ---
 
@@ -358,11 +358,11 @@ where $n$ is the number of data pairs.
 :::{.callout-important}
 ## Finding the Value of the Linear Correlation Coefficient
 
-**Step 1** Make a table with columns $x$, $y$, $xy$, $x^2$, $y^2$.
+**Step 1** Set up a table with columns $x$, $y$, $xy$, $x^2$, $y^2$.
 
-**Step 2** Place the values of $x$ and $y$ in the first two columns. Multiply each $x$ value by the corresponding $y$ value and place the products in the $xy$ column. Square each $x$ value and each $y$ value and place them in the $x^2$ and $y^2$ columns. Find the sum of each column.
+**Step 2** Fill in each row and add up every column.
 
-**Step 3** Substitute in the formula and find the value for $r$.
+**Step 3** Put the five sums and $n$ into the formula for $r$.
 :::
 
 ---
@@ -408,7 +408,7 @@ Back to [Example 10-9](#example-10-9)
 
 $$r = \frac{6(72{,}750) - (270)(1500)}{\sqrt{[6(13{,}900) - 270^2][6(393{,}250) - 1500^2]}} = \frac{31{,}500}{33{,}907.96} = 0.929$$
 
-The value of $r$ suggests a **strong positive linear relationship** between advertising spend and the number of orders: the more a product line spends on advertising, the more orders it takes.
+The value of $r$ indicates a **strong positive linear relationship**: product lines with larger advertising budgets tend to receive more orders.
 :::
 
 ---
@@ -474,7 +474,7 @@ $$r = \frac{7(2128) - (28)(560)}{\sqrt{[7(140) - 28^2][7(45{,}296) - 560^2]}} = 
 cor(days_late, rating)
 ```
 
-The value of $r$ suggests a **strong negative linear relationship**: the later a shipment arrives, the lower the rating the customer gives.
+The value of $r$ indicates a **strong negative linear relationship**: shipments that arrive later tend to receive lower ratings.
 :::
 
 ---
@@ -532,7 +532,7 @@ The value of $r$ indicates a **very weak positive linear relationship** between 
 
 ## The Significance of the Correlation Coefficient
 
-Since $r$ is computed from sample data, there are two possibilities when $r$ is not zero: either $r$ is high enough to conclude that a **significant** linear relationship exists, or the value of $r$ is **due to chance**.
+Even when $\rho = 0$, a sample $r$ is rarely exactly zero. A test decides whether the sample $r$ is far enough from 0 to signal a real (**significant**) linear relationship, or small enough to be **chance**.
 
 :::{.callout-important}
 ## Traditional Method — Five Steps
@@ -555,10 +555,10 @@ Since $r$ is computed from sample data, there are two possibilities when $r$ is 
 :::{.callout-important}
 ## Four Assumptions
 
-1. The data are **quantitative** and are obtained from a **simple random sample**.
-2. The scatter plot shows that the data are **approximately linearly related**.
-3. There are **no outliers** in the data.
-4. The variables $x$ and $y$ must come from **normally distributed populations**.
+1. The pairs are **quantitative** data from a **simple random sample**.
+2. The scatter plot looks **roughly linear**.
+3. There are **no outliers**.
+4. Both $x$ and $y$ come from **normal populations**.
 :::
 
 ---
@@ -570,12 +570,12 @@ Since $r$ is computed from sample data, there are two possibilities when $r$ is 
 
 $$H_0: \rho = 0 \qquad H_1: \rho \neq 0$$
 
-$H_0$ means that there is **no correlation** between the $x$ and $y$ variables in the population. $H_1$ means that there is a **significant correlation** between the variables in the population.
+$H_0$: there is **no linear correlation** between $x$ and $y$ in the population. $H_1$: there **is** a linear correlation.
 
-You do not have to identify the claim here, since the question will always be whether there is a significant linear relationship between the variables.
+No claim needs to be marked: the question is always whether the linear relationship is significant.
 :::
 
-When $H_0$ is rejected, $r$ differs significantly from $0$; when $H_0$ is not rejected, $r$ is probably due to chance.
+Rejecting $H_0$ means $r$ is significantly different from 0; not rejecting it means the observed $r$ could easily be chance.
 
 ---
 
@@ -586,10 +586,10 @@ When $H_0$ is rejected, $r$ differs significantly from $0$; when $H_0$ is not re
 
 $$t = r \sqrt{\frac{n-2}{1-r^2}}$$
 
-with degrees of freedom equal to $n - 2$, where $n$ is the number of ordered pairs $(x, y)$.
+with $\text{d.f.} = n - 2$, where $n$ is the number of pairs $(x, y)$.
 :::
 
-The **two-tailed** critical values are used; they are found in **Table A-5**. Both variables $x$ and $y$ must come from normally distributed populations.
+Compare $t$ with the **two-tailed** critical values of **Table A-5**.
 
 ---
 
@@ -610,13 +610,13 @@ Test the significance of the correlation coefficient found in [Example 10-4](#ex
 
 **Step 1** State the hypotheses: $H_0: \rho = 0$ and $H_1: \rho \neq 0$.
 
-**Step 2** Find the critical values. Since $\alpha = 0.05$ and there are $6 - 2 = 4$ degrees of freedom, the critical values from Table A-5 are $\pm 2.776$ (Figure 10-7).
+**Step 2** Find the critical values. Since $\alpha = 0.05$ and there are $6 - 2 = 4$ degrees of freedom, the critical values from Table A-5 are $\pm 2.776$.
 
 **Step 3** Compute the test statistic.
 
 $$t = r \sqrt{\frac{n-2}{1-r^2}} = 0.929\sqrt{\frac{6-2}{1-(0.929)^2}} = 5.02$$
 
-**Step 4** Make the decision: **reject the null hypothesis**, since the test statistic falls in the critical region (Figure 10-8).
+**Step 4** Make the decision: **reject the null hypothesis**, since the test statistic falls in the critical region.
 
 **Step 5** Summarize the results: there is a **significant relationship** between advertising spend and the number of orders.
 :::
@@ -665,9 +665,9 @@ For the test in [Example 10-7](#example-10-7), $t = 5.02$ with $\text{d.f.} = 4$
 :::{.callout-important}
 ## Critical Values for the PPMC
 
-**Table A-8** gives the values of the correlation coefficient that are significant for a specific $\alpha$ level and a specific number of degrees of freedom. For $\text{d.f.} = 7$ and $\alpha = 0.05$ the table gives $0.666$: any value of $r$ greater than $+0.666$ or less than $-0.666$ is significant, and $H_0$ is rejected (Figure 10-9).
+**Table A-8** lists, for each d.f. and $\alpha$, the smallest $|r|$ that is significant. With $\text{d.f.} = 10$ and $\alpha = 0.05$ the entry is $0.576$, so $H_0$ is rejected when $r > 0.576$ or $r < -0.576$.
 
-When Table A-8 is used, **you need not compute the $t$ test statistic**. Table A-8 is for **two-tailed tests only**.
+Table A-8 replaces the $t$ statistic: **compare $r$ itself** with the table value. It is for **two-tailed** tests.
 :::
 
 ---
@@ -689,7 +689,7 @@ Using Table A-8, test the significance at $\alpha = 0.05$ of the correlation coe
 
 $$H_0: \rho = 0 \qquad H_1: \rho \neq 0$$
 
-The critical values from Table A-8 at $\alpha = 0.05$ with $5$ degrees of freedom are $\pm 0.754$. Since $0.135 < 0.754$, the decision is **do not reject the null hypothesis** (Figure 10-10).
+The critical values from Table A-8 at $\alpha = 0.05$ with $5$ degrees of freedom are $\pm 0.754$. Since $0.135 < 0.754$, the decision is **do not reject the null hypothesis**.
 
 Hence, there is **not enough evidence** to say that there is a significant relationship between the number of years a company has been in operation and its order growth. *(Note: the P-value is $0.7734$.)*
 :::
@@ -723,7 +723,7 @@ and for a hypothesized **negative** linear relationship,
 
 $$H_0: \rho = 0 \qquad H_1: \rho < 0$$
 
-In these cases the $t$ test and the P-value test are one-tailed, and one-tailed versions of Table A-8 exist. In this book the examples and exercises involve two-tailed tests.
+The $t$ test then uses one tail, and one-tailed versions of Table A-8 exist. The examples in these slides are all two-tailed.
 :::
 
 ---
@@ -733,13 +733,13 @@ In these cases the $t$ test and the P-value test are one-tailed, and one-tailed 
 :::{.callout-important}
 ## Possible Relationships Between Variables
 
-When $H_0$ has been rejected for a specific $\alpha$ value, any of the following **five** possibilities can exist.
+A significant correlation can arise in **five** ways.
 
-1. There is a **direct cause-and-effect** relationship: $x$ causes $y$ (water causes plants to grow, heat causes ice to melt).
-2. There is a **reverse cause-and-effect** relationship: $y$ causes $x$ (an extremely nervous person may crave coffee, rather than coffee causing nervousness).
-3. The relationship may be caused by a **third variable** (drowning deaths and soft-drink sales are both related to heat and humidity).
-4. There may be a **complexity of interrelationships** among many variables (high school and college grades are also tied to IQ, hours of study, motivation, age, instructors).
-5. The relationship may be **coincidental** (the rise in the number of people exercising and the rise in the number of people committing crimes).
+1. **Direct cause and effect**: $x$ causes $y$ (running the air conditioner longer raises the electricity bill).
+2. **Reverse cause and effect**: $y$ causes $x$ (busier stores hire more staff; the sales came first, not the staff).
+3. **A third variable** drives both (ice-cream sales and sunburn cases both rise in hot weather).
+4. **Many variables intertwined**, with no single cause (a household's income and its electricity use are linked through house size, family size and appliances, which also affect one another).
+5. **Coincidence** (over a decade, the number of bubble-tea shops and the number of electric-scooter registrations both grew).
 :::
 
 ---
@@ -749,37 +749,35 @@ When $H_0$ has been rejected for a specific $\alpha$ value, any of the following
 :::{.callout-warning}
 ## Caution
 
-A third variable that is unknown to the researcher or not accounted for in the study is called a **lurking variable**. The researcher should try to identify such variables and control their influence.
+A third variable that the study did not measure, but that affects both $x$ and $y$, is a **lurking variable**. Look for such variables and control for them where possible.
 
-Even if the correlation between two variables is high, it **does not necessarily mean causation**.
+A high correlation, on its own, **does not establish causation**.
 
-Be cautious when the data for one or both variables are **averages** rather than individual data. Using averages is not wrong, but the results cannot be generalized to individuals, since averaging smooths out the variability among individual values and can produce a **higher correlation than actually exists**.
+Be careful with **averages**: a correlation between, say, city-average income and city-average spending says little about individuals. Averaging removes person-to-person variation, so correlations based on averages are usually **stronger than those for individuals**.
 :::
 
 # Section 10-2: Regression {background-color="#2c4a6e"}
 
 ## Line of Best Fit
 
-If the value of the correlation coefficient is significant, the next step is to determine the equation of the **regression line**, the data's *line of best fit*.
+Once a correlation is significant, the next step is to find the straight line that describes the relationship, the **regression line**.
 
 :::{.callout-note}
 ## Best Fit, Residuals and Least Squares
 
-**Best fit** means that the sum of the squares of the vertical distances from each point to the line is at a minimum.
+For each point, the vertical gap between the observed $y$ and the value $y'$ on the line is a **residual** (prediction error).
 
-The difference between the actual value $y$ and the predicted value $y'$ (the vertical distance) is called a **residual** or a *predicted error*.
-
-The method used for making the residuals as small as possible is the **method of least squares**; the regression line is therefore also called the **least squares regression line**.
+The **least squares** line is the line that makes the sum of the squared residuals as small as possible. It is the line of **best fit**, also called the **least squares regression line**.
 :::
 
-Determining the regression line when $r$ is **not** significant, and then making predictions with it, is meaningless.
+If $r$ is **not** significant, a regression line is not worth using for prediction.
 
 ---
 
 ## Determination of the Regression Line Equation
 
 :::{.callout-note}
-## Algebra Versus Statistics (Figure 10-13)
+## Algebra Versus Statistics
 
 In algebra the equation of a line is written $y = mx + b$, where $m$ is the slope and $b$ is the $y$ intercept.
 
@@ -815,11 +813,11 @@ where $a$ is the $y'$ intercept and $b$ is the slope of the line.
 :::{.callout-important}
 ## Finding the Regression Line Equation
 
-**Step 1** Make a table with columns $x$, $y$, $xy$, $x^2$, $y^2$.
+**Step 1** Set up the same table as for $r$: $x$, $y$, $xy$, $x^2$, $y^2$, with column sums.
 
-**Step 2** Find the values of $xy$, $x^2$ and $y^2$, place them in the appropriate columns and sum each column.
+**Step 2** Check that $r$ is significant.
 
-**Step 3** When $r$ is significant, substitute in the formulas to find the values of $a$ and $b$ for the regression line equation $y' = a + bx$.
+**Step 3** Put the sums into the formulas for $a$ and $b$ and write $y' = a + bx$.
 :::
 
 ---
@@ -874,7 +872,7 @@ coef(lm(orders ~ ad_spend))
 :::{.callout-tip}
 ## Solution
 
-**Output figure (Figure 10-14)**
+**Output figure**
 
 ```{r e10-9-2, echo=T, warning=FALSE, out.width="80%", fig.align='center', fig.height=2.9}
 ggplot(data.frame(ad_spend, orders), aes(ad_spend, orders)) +
@@ -922,7 +920,7 @@ $$y' = 96 - 4x$$
 :::{.callout-tip}
 ## Solution
 
-**Compute in R and output the figure (Figure 10-15)**
+**Compute in R and output the figure**
 
 ```{r e10-10-1, echo=T, warning=FALSE, out.width="80%", fig.align='center', fig.height=2.6}
 model_rating <- lm(rating ~ days_late)
@@ -943,9 +941,9 @@ ggplot(data.frame(days_late, rating), aes(days_late, rating)) +
 :::{.callout-note}
 ## Two Properties
 
-The sign of the correlation coefficient and the sign of the slope of the regression line are **always the same**: if $r$ is positive, $b$ is positive; if $r$ is negative, $b$ is negative. The numerators of the two formulas are identical and the denominators are always positive.
+$r$ and $b$ **always have the same sign**: their formulas share the numerator, and both denominators are positive.
 
-The regression line **always passes through the point $(\bar{x}, \bar{y})$**, whose coordinates are the mean of the $x$ values and the mean of the $y$ values.
+The regression line **always passes through $(\bar{x}, \bar{y})$**, the point made of the two sample means.
 :::
 
 ---
@@ -955,10 +953,10 @@ The regression line **always passes through the point $(\bar{x}, \bar{y})$**, wh
 :::{.callout-important}
 ## Use These Guidelines
 
-1. The points of the scatter plot fit the linear regression line reasonably well.
-2. The value of $r$ is **significant**.
-3. The value of a specific $x$ is **not much beyond the observed $x$ values** in the original data.
-4. If $r$ is **not** significant, then the best predicted value for a specific $x$ value is the **mean of the $y$ values** in the original data.
+1. The points lie reasonably close to the line.
+2. $r$ is **significant**.
+3. The new $x$ is **inside, or close to, the range of the observed $x$ values**.
+4. If $r$ is **not** significant, predict with $\bar{y}$, the mean of the observed $y$ values, whatever the $x$.
 :::
 
 ---
@@ -966,11 +964,11 @@ The regression line **always passes through the point $(\bar{x}, \bar{y})$**, wh
 ## Assumptions for Valid Predictions in Regression
 
 :::{.callout-important}
-## Three Assumptions (Figure 10-16)
+## Three Assumptions
 
-1. The sample is a **random sample**.
-2. For any specific value of the independent variable $x$, the value of the dependent variable $y$ must be **normally distributed about the regression line**.
-3. The **standard deviation of each of the dependent variables must be the same** for each value of the independent variable, that is, $\sigma_1 = \sigma_2 = \cdots = \sigma_n$.
+1. The data are a **random sample**.
+2. For each value of $x$, the $y$ values are **normally distributed around the regression line**.
+3. That spread is **the same for every $x$**: $\sigma_1 = \sigma_2 = \cdots = \sigma_n$.
 :::
 
 ---
@@ -998,7 +996,7 @@ $$y' = 96 - 4(2) = 88$$
 predict(model_rating, data.frame(days_late = 2))
 ```
 
-Hence, an order that arrives 2 days late is predicted to receive a customer rating of about **88**. This is a **point prediction**: no degree of accuracy or confidence can be attached to it (see Section 10-3).
+An order that arrives 2 days late is predicted to receive a rating of about **88**. This single number is a **point prediction**; it says nothing about how accurate the prediction is (Section 10-3 adds an interval).
 :::
 
 ---
@@ -1008,7 +1006,7 @@ Hence, an order that arrives 2 days late is predicted to receive a customer rati
 :::{.callout-note}
 ## Marginal Change
 
-The magnitude of the change in one variable when the other variable changes **exactly 1 unit** is called a **marginal change**. The value of the slope $b$ of the regression line equation represents the marginal change.
+The **marginal change** is how much the predicted $y$ changes when $x$ increases by **one unit**. It equals the slope $b$.
 
 In [Example 10-10](#example-10-10), $b = -4$: for each additional day a shipment is late, the predicted customer rating falls by $4$ points, on average.
 :::
@@ -1024,7 +1022,7 @@ In [Example 10-10](#example-10-10), $b = -4$: for each additional day a shipment
 
 Suppose the regression of monthly revenue on store floor area is fitted from branches of 8 to 18 ping. Using that line to predict the revenue of a 60-ping flagship store assumes the same straight-line relationship holds far outside the range that was measured. It usually does not: a store that large draws on a different catchment, carries a different product mix, and faces costs the sample never saw.
 
-Predictions are based on present conditions or on the premise that present trends will continue. That assumption may or may not prove true in the future.
+Predicting the future also assumes that today's relationship will continue, which may not happen.
 :::
 
 ---
@@ -1034,18 +1032,18 @@ Predictions are based on present conditions or on the premise that present trend
 :::{.callout-note}
 ## Influential Points
 
-A scatter plot should be checked for **outliers**: points that seem out of place compared with the other points. Outliers that affect the equation of the regression line are called **influential points** (or *influential observations*).
+Check the scatter plot for **outliers**, points far from the overall pattern. An outlier that noticeably changes the regression line is an **influential point** (*influential observation*).
 
-An influential point tends to "pull" the regression line toward itself. To check, graph the regression line **with** the point and then **without** it; if the position of the line changes considerably, the point is influential. Points that are outliers in the $x$ direction tend to be influential.
+To check, fit the line **with** and **without** the point. If the line moves a lot, the point is influential; it pulls the line toward itself. Points far out in the $x$ direction are the most likely to be influential.
 :::
 
-Researchers use their judgment about whether to include influential observations, or collect additional data near that $x$ value.
+Whether to keep an influential point is a judgement call; often the best remedy is to collect more data near that $x$.
 
 # Section 10-3: Coefficient of Determination and Standard Error of the Estimate {background-color="#2c4a6e"}
 
 ## Types of Variation for the Regression Model
 
-Consider a small set of five observations (hypothetical data): $x$ is the number of staff on duty at a night-market stall and $y$ is the number of set meals sold per hour. Its regression equation is $y' = 8 + 4x$ and $r = 0.933$.
+Consider a small set of five observations *(hypothetical data)*: $x$ is the number of staff on duty at a night-market stall and $y$ is the number of set meals sold per hour. Its regression equation is $y' = 8 + 4x$ and $r = 0.933$.
 
 ```
 x     1     2     3     4     5
@@ -1055,11 +1053,11 @@ y    14    16    16    24    30
 :::{.callout-note}
 ## Three Types of Variation
 
-The **total variation** $\sum(y - \bar{y})^2$ is the sum of the squares of the vertical distances each point is from the mean. It divides into two parts.
+**Total variation** $\sum(y - \bar{y})^2$: how far the $y$ values spread around their mean.
 
-The **explained variation** $\sum(y' - \bar{y})^2$ is the variation obtained from the relationship, that is, from the predicted $y'$ values.
+**Explained variation** $\sum(y' - \bar{y})^2$: the part of that spread reproduced by the line, through the predicted values $y'$.
 
-The **unexplained variation** $\sum(y - y')^2$ is the variation due to chance; it cannot be attributed to the relationship.
+**Unexplained variation** $\sum(y - y')^2$: what is left over, the scatter of the points around the line.
 
 $$\sum(y - \bar{y})^2 = \sum(y' - \bar{y})^2 + \sum(y - y')^2$$
 :::
@@ -1087,10 +1085,10 @@ Total variation $= 184$, explained variation $= 160$, unexplained variation $= 2
 :::{.callout-note}
 ## Residual Plot
 
-The values $y - y'$ are called **residuals** (sometimes the *prediction errors*). These values can be plotted against the $x$ values, and the plot, called a **residual plot**, can be used to determine how well the regression line can be used to make predictions.
+A **residual plot** graphs the residuals $y - y'$ against $x$. It shows whether a straight line is a good description of the data, and so whether it is safe to use for prediction.
 :::
 
-The $x$ values are plotted on the horizontal axis and the residuals on the vertical axis. Since the **mean of the residuals is always zero**, a horizontal line at $0$ is drawn on the plot.
+The residuals of a least squares line always **average zero**, so the plot includes a horizontal reference line at $0$.
 
 ```
 x            1      2      3      4      5
@@ -1114,15 +1112,15 @@ ggplot(data.frame(staff_on_duty, residual = resid(model_stall)),
 ## Interpreting a Residual Plot
 
 :::{.callout-important}
-## Four Patterns (Figure 10-19)
+## What to Look For
 
-- **(a)** The residual values are more or less **evenly distributed about the line**: the relationship between $x$ and $y$ is linear and the regression line can be used to make predictions. This is the **homoscedasticity assumption** — the standard deviations of each of the dependent variables are the same for each value of the independent variable.
-- **(b)** The **variance of the residuals increases** as $x$ increases: the regression line is not suitable for predictions.
-- **(c)** A **curvilinear relationship** between the $x$ values and the residual values: the regression line is not suitable for predictions.
-- **(d)** As $x$ increases, the residuals **increase and become more dispersed**: the regression line is not suitable for predictions.
+- **A patternless horizontal band** around 0: the line fits, and the spread is the same at every $x$ (**homoscedasticity**). The line can be used for prediction.
+- **A funnel**, residuals spreading out as $x$ grows: the spread is not constant, so predictions are less reliable at large $x$.
+- **A curve** (a U or an arch): the relationship is not linear, so a straight line is the wrong model.
+- **A trend**, residuals rising or falling with $x$: something systematic is missing from the model.
 :::
 
-The residual plot for $y' = 8 + 4x$ makes that line somewhat questionable for predictions, due to the small sample size.
+The stall residuals 2, 0, $-4$, 0, 2 form a slight U, a hint of curvature. With only five points this is weak evidence, but the line should be used for prediction with care.
 
 ---
 
@@ -1131,11 +1129,9 @@ The residual plot for $y' = 8 + 4x$ makes that line somewhat questionable for pr
 :::{.callout-note}
 ## Coefficient of Determination
 
-The **coefficient of determination** is the ratio of the explained variation to the total variation, denoted by $r^2$:
+The **coefficient of determination** $r^2$ is the share of the total variation in $y$ that the regression line explains:
 
-$$r^2 = \frac{\text{explained variation}}{\text{total variation}}$$
-
-It measures the variation of the dependent variable that is explained by the regression line and the independent variable, and $0 \leq r^2 \leq 1$.
+$$r^2 = \frac{\text{explained variation}}{\text{total variation}} \qquad 0 \leq r^2 \leq 1$$
 :::
 
 For the stall data, $r^2 = 160 / 184 = 0.870$: $87.0\%$ of the total variation is explained by the regression line. Squaring $r = 0.933$ gives the same value.
@@ -1149,9 +1145,9 @@ For the stall data, $r^2 = 160 / 184 = 0.870$: $87.0\%$ of the total variation i
 
 $$1.00 - r^2$$
 
-If $r = 0.90$, then $r^2 = 0.81$, so $81\%$ of the variation in the dependent variable is accounted for by the variation in the independent variable, and the remaining $0.19$, or $19\%$, is unexplained.
+It is the share of the variation in $y$ that the line does **not** explain. If $r = 0.80$, then $r^2 = 0.64$: the line explains 64% of the variation and $1 - 0.64 = 0.36$, or 36%, is unexplained.
 
-As $r$ approaches $0$, $r^2$ decreases more rapidly: if $r = 0.6$, then $r^2 = 0.36$, so only $36\%$ of the variation is attributable to the independent variable.
+$r^2$ shrinks faster than $r$: with $r = 0.5$, the line explains only $r^2 = 0.25$, or 25%.
 :::
 
 ---
@@ -1172,19 +1168,19 @@ In [Example 10-5](#example-10-5), $r = -0.950$, so $r^2 = 0.903$: about $90.3\%$
 
 ## Prediction Interval and Standard Error of the Estimate
 
-A point prediction gives no information about how accurate it is. The interval estimate used in regression is the **prediction interval**.
+A point prediction gives no sense of its accuracy. Regression adds a **prediction interval**.
 
 :::{.callout-note}
 ## Two Definitions
 
-A **prediction interval** is an interval estimate of a predicted value of $y$ when the regression equation is used and a specific value of $x$ is given.
+A **prediction interval** is a range that, at a stated confidence level, should contain the value of $y$ for a given $x$.
 
-The **standard error of the estimate**, denoted by $s_{est}$, is the standard deviation of the observed $y$ values about the predicted $y'$ values:
+The **standard error of the estimate** $s_{est}$ measures how far the observed $y$ values typically fall from the line:
 
 $$s_{est} = \sqrt{\frac{\sum(y - y')^2}{n-2}}$$
 :::
 
-$s_{est}$ is the square root of the unexplained variation divided by $n - 2$: the closer the observed values are to the predicted values, the smaller it is.
+It is the unexplained variation divided by $n - 2$, then square-rooted: the closer the points lie to the line, the smaller $s_{est}$.
 
 ---
 
@@ -1193,17 +1189,17 @@ $s_{est}$ is the square root of the unexplained variation divided by $n - 2$: th
 :::{.callout-important}
 ## Finding the Standard Error of the Estimate
 
-**Step 1** Make a table with columns $x$, $y$, $y'$, $y - y'$, $(y - y')^2$.
+**Step 1** Set up columns $x$, $y$, $y'$, $y - y'$, $(y - y')^2$.
 
-**Step 2** Find the predicted values $y'$ for each $x$ value and place them under $y'$.
+**Step 2** For each $x$, compute $y'$ from the regression equation.
 
-**Step 3** Subtract each $y'$ value from each $y$ value and place the answers in the $y - y'$ column.
+**Step 3** Compute each residual $y - y'$.
 
-**Step 4** Square each of the values in Step 3 and place them in the $(y - y')^2$ column.
+**Step 4** Square the residuals.
 
-**Step 5** Find the sum of the values in the $(y - y')^2$ column.
+**Step 5** Add the squared residuals.
 
-**Step 6** Substitute in the formula and find $s_{est}$.
+**Step 6** Divide by $n - 2$ and take the square root.
 :::
 
 ---
@@ -1213,7 +1209,7 @@ $s_{est}$ is the square root of the unexplained variation divided by $n - 2$: th
 :::{.callout-warning}
 ## Store Floor Area and Monthly Revenue
 
-A retail analyst collects the following data for six branches of a bubble-tea chain and determines that there is a significant relationship between a store's floor area and its average monthly revenue. The regression equation is $y' = 25 + 5x$. Find the standard error of the estimate.
+For six branches of a bubble-tea chain, floor area and average monthly revenue have a significant linear relationship, with regression line $y' = 25 + 5x$. How far do the branches' revenues typically fall from this line? Find the standard error of the estimate.
 
 ```
 Branch                              A      B      C      D      E      F
@@ -1278,13 +1274,11 @@ The standard deviation of the observed values about the predicted values is **5*
 
 $$s_{est} = \sqrt{\frac{\sum y^2 - a\sum y - b\sum xy}{n-2}}$$
 
-**Step 1** Make a table with columns $x$, $y$, $xy$, $y^2$.
+**Step 1** Set up columns $x$, $y$, $xy$, $y^2$.
 
-**Step 2** Place the $x$ and $y$ values in the first two columns, the products $xy$ in the third and the squares $y^2$ in the fourth.
+**Step 2** Add up the $y$, $xy$ and $y^2$ columns.
 
-**Step 3** Find the sum of the values in the $y$, $xy$ and $y^2$ columns.
-
-**Step 4** Identify $a$ and $b$ from the regression equation, substitute in the formula and evaluate.
+**Step 3** Take $a$ and $b$ from the regression equation and substitute into the formula.
 :::
 
 ---
@@ -1306,7 +1300,7 @@ Back to [Example 10-14](#example-10-14)
 :::{.callout-tip}
 ## Solution
 
-**Steps 1 to 3 — build the table**
+**Steps 1 and 2 — build the table and the sums**
 
 | $x$ | $y$ | $xy$ | $y^2$ |
 |---|---|---|---|
@@ -1326,7 +1320,7 @@ Back to [Example 10-14](#example-10-14)
 :::{.callout-tip}
 ## Solution
 
-**Step 4 — substitute and solve**
+**Step 3 — substitute and solve**
 
 $$s_{est} = \sqrt{\frac{50{,}450 - (25)(540) - (5)(7370)}{6-2}} = \sqrt{\frac{100}{4}} = 5$$
 
@@ -1393,8 +1387,9 @@ $$\mathbf{69.91 < y < 100.09}$$
 **Compute in R**
 
 ```{r e10-14-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-margin <- qt(0.975, df = 4) * 5 *
-  sqrt(1 + 1 / 6 + 6 * (12 - 13)^2 / (6 * 1084 - 78^2))
+qt(0.975, df = 4)
+sqrt(1 + 1 / 6 + 6 * (12 - 13)^2 / (6 * 1084 - 78^2))
+margin <- 2.776 * 5 * 1.087
 
 margin
 85 - margin
@@ -1416,14 +1411,14 @@ predict(model_store, data.frame(floor_area = 12),
         interval = "prediction", level = 0.95)
 ```
 
-`predict()` returns the same interval, $69.91 < y < 100.09$. You can be **95% confident** that a branch with 12 ping of floor space has an average monthly revenue between $69.91$ and $100.09$ (in units of ten thousand NT dollars). The range is wide because $n = 6$ is small.
+`predict()` returns the same interval, $69.91 < y < 100.09$. We are **95% confident** that a branch with 12 ping of floor space has an average monthly revenue between 69.91 and 100.09 (in units of NT\$10,000). The interval is wide because $n = 6$ is small.
 :::
 
 # Section 10-4: Multiple Regression (Optional) {background-color="#2c4a6e"}
 
 ## From Simple to Multiple Regression
 
-In simple linear regression the equation contains one independent variable $x$ and one dependent variable $y'$, written $y' = a + bx$. In **multiple regression** there are several independent variables and one dependent variable.
+Simple linear regression predicts $y$ from one variable $x$: $y' = a + bx$. **Multiple regression** predicts $y$ from several independent variables at once.
 
 :::{.callout-important}
 ## General Form of the Multiple Regression Equation
@@ -1435,7 +1430,7 @@ $$y' = a + b_1x_1 + b_2x_2 + \cdots + b_kx_k$$
 With two independent variables it is $y' = a + b_1x_1 + b_2x_2$; with three, $y' = a + b_1x_1 + b_2x_2 + b_3x_3$.
 :::
 
-Multiple regression is used when a statistician thinks several independent variables contribute to the variation of the dependent variable; it increases the accuracy of predictions over one independent variable alone.
+When several factors affect $y$, such as both the distance and the weight of a parcel affecting its shipping cost, using them together usually predicts $y$ more accurately than any one of them alone.
 
 ---
 
@@ -1481,9 +1476,9 @@ The predicted shipping cost is **6877** NT dollars.
 :::{.callout-note}
 ## Partial Regression Coefficients
 
-In $y' = a + b_1x_1 + b_2x_2 + \cdots + b_kx_k$, the $x$'s are the independent variables and $a$ is more or less an intercept — with two independent variables the equation describes a **plane** rather than a line.
+In $y' = a + b_1x_1 + \cdots + b_kx_k$, $a$ plays the role of an intercept; with two independent variables the equation describes a **plane**, not a line.
 
-The $b$'s are called **partial regression coefficients**. Each $b$ represents the amount of change in $y'$ for **one unit of change in the corresponding $x$ value when the other $x$ values are held constant**.
+Each $b$ is a **partial regression coefficient**: the change in $y'$ when its own $x$ rises by **one unit while every other $x$ stays the same**.
 :::
 
 For $y' = 844.016 + 205.440x_1 + 142.098x_2$: each additional 100 km of distance raises the predicted shipping cost by $205.440$ NT dollars with weight held constant, and each additional kilogram raises it by $142.098$ NT dollars with distance held constant.
@@ -1495,11 +1490,11 @@ For $y' = 844.016 + 205.440x_1 + 142.098x_2$: each additional 100 km of distance
 :::{.callout-important}
 ## Five Assumptions
 
-1. For any specific value of the independent variable, the values of the $y$ variable are **normally distributed** (the *normality* assumption).
-2. The variances (or standard deviations) for the $y$ variables are the **same for each value** of the independent variable (the *equal-variance* assumption).
-3. There is a **linear relationship** between the dependent variable and the independent variables (the *linearity* assumption).
-4. The independent variables are **not correlated** (the *nonmulticollinearity* assumption).
-5. The values for the $y$ variables are **independent** (the *independence* assumption).
+1. **Normality**: for each set of $x$ values, the $y$ values are normally distributed.
+2. **Equal variance**: that spread is the same for every set of $x$ values.
+3. **Linearity**: $y$ is linearly related to the independent variables.
+4. **No multicollinearity**: the independent variables are not strongly correlated with each other.
+5. **Independence**: the observations of $y$ are independent of one another.
 :::
 
 ---
@@ -1509,9 +1504,9 @@ For $y' = 844.016 + 205.440x_1 + 142.098x_2$: each additional 100 km of distance
 :::{.callout-note}
 ## Multiple Correlation Coefficient
 
-The strength of the relationship between the independent variables and the dependent variable is measured by the **multiple correlation coefficient**, symbolized by $R$.
+The **multiple correlation coefficient** $R$ measures how strongly $y$ is related to all the independent variables together.
 
-The value of $R$ can range from $0$ to $+1$ and **can never be negative**. The closer to $+1$, the stronger the relationship. $R$ takes into account all the independent variables and is **always higher than the individual correlation coefficients**.
+$R$ runs from 0 to $+1$ and **is never negative**; values near 1 mean a strong relationship. Because it uses every $x$, $R$ is **at least as large as the largest individual** $|r|$ between $y$ and one $x$.
 :::
 
 ---
@@ -1533,7 +1528,7 @@ where $r_{yx_1}$ is the correlation coefficient for $y$ and $x_1$, $r_{yx_2}$ is
 :::{.callout-warning}
 ## Shipping Costs
 
-For the data on the five international shipments, find the value of $R$. The values of the correlation coefficients are $r_{yx_1} = 0.744$, $r_{yx_2} = 0.890$ and $r_{x_1x_2} = 0.381$.
+For the data on the five international shipments, find the value of $R$. The correlation coefficients, kept to four decimal places because they feed a further calculation, are $r_{yx_1} = 0.7437$, $r_{yx_2} = 0.8898$ and $r_{x_1x_2} = 0.3812$.
 
 Back to [Example 10-16](#example-10-16) and [Example 10-17](#example-10-17)
 :::
@@ -1545,16 +1540,16 @@ Back to [Example 10-16](#example-10-16) and [Example 10-17](#example-10-17)
 :::{.callout-tip}
 ## Solution
 
-$$R = \sqrt{\frac{(0.744)^2 + (0.890)^2 - 2(0.744)(0.890)(0.381)}{1 - 0.381^2}} = \sqrt{\frac{0.841070}{0.854839}} = \sqrt{0.983893} = 0.992$$
+$$R = \sqrt{\frac{(0.7437)^2 + (0.8898)^2 - 2(0.7437)(0.8898)(0.3812)}{1 - 0.3812^2}} = \sqrt{\frac{0.84032}{0.85469}} = \sqrt{0.9832} = 0.992$$
 
 ```{r e10-15-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 cor(shipping_cost, distance)
 cor(shipping_cost, weight)
 cor(distance, weight)
-sqrt((0.744^2 + 0.890^2 - 2 * 0.744 * 0.890 * 0.381) / (1 - 0.381^2))
+sqrt((0.7437^2 + 0.8898^2 - 2 * 0.7437 * 0.8898 * 0.3812) / (1 - 0.3812^2))
 ```
 
-The correlation between the distance and weight of a parcel and its shipping cost is **0.992**: a strong relationship, since $R$ is close to $1.00$. It is higher than either individual coefficient, $0.744$ and $0.890$.
+Distance and weight together are very strongly related to shipping cost: $R = 0.992$, close to 1 and higher than either single correlation (0.7437 and 0.8898).
 :::
 
 ---
@@ -1564,12 +1559,10 @@ The correlation between the distance and weight of a parcel and its shipping cos
 :::{.callout-note}
 ## $R^2$ and the Residual Variation
 
-As with simple regression, $R^2$ is the **coefficient of multiple determination**: the amount of variation explained by the regression model.
-
-The expression $1 - R^2$ represents the amount of unexplained variation, called the **error** or **residual variation**.
+$R^2$, the **coefficient of multiple determination**, is the share of the variation in $y$ explained by the model; $1 - R^2$ is the unexplained share, the **error** or **residual variation**.
 :::
 
-In [Example 10-15](#example-10-15), $R = 0.992$ and, to four decimal places, $R^2 = 0.9832$, so $1 - R^2 = 0.0168$.
+In [Example 10-15](#example-10-15), $R^2 = 0.9832$ (to four decimal places), so the model explains 98.32% of the variation and $1 - R^2 = 0.0168$.
 
 ---
 
@@ -1584,7 +1577,7 @@ $$F = \frac{R^2 / k}{(1 - R^2)/(n - k - 1)}$$
 
 where $n$ is the number of data groups $(x_1, x_2, \ldots, y)$ and $k$ is the number of independent variables.
 
-The degrees of freedom are $\text{d.f.N.} = n - k$ and $\text{d.f.D.} = n - k - 1$.
+The degrees of freedom are $\text{d.f.N.} = k$ and $\text{d.f.D.} = n - k - 1$. (Some textbooks print $\text{d.f.N.} = n - k$, but the numerator of $F$ is $R^2/k$, so its degrees of freedom are $k$.)
 :::
 
 ---
@@ -1606,11 +1599,11 @@ Test the significance of the $R$ obtained in [Example 10-15](#example-10-15) at 
 
 Here $k = 2$ and $n - k - 1 = 2$, so the two divisors cancel and
 
-$$F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{R^2}{1-R^2} = 58.6$$
+$$F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{R^2}{1-R^2} = \frac{0.9832}{0.0168} = 58.5$$
 
-The critical value obtained from Table A-7 with $\alpha = 0.05$, $\text{d.f.N.} = n - k = 3$ and $\text{d.f.D.} = n - k - 1 = 2$ is $19.16$.
+From Table A-7 with $\alpha = 0.05$, $\text{d.f.N.} = k = 2$ and $\text{d.f.D.} = n - k - 1 = 2$, the critical value is $19.00$.
 
-Hence, the decision is to **reject the null hypothesis** and conclude that there is a **significant relationship** among the distance a parcel travels, its weight and its shipping cost.
+Since $58.5 > 19.00$, **reject $H_0$**: distance and weight together are significantly related to shipping cost.
 :::
 
 ---
@@ -1623,14 +1616,12 @@ Hence, the decision is to **reject the null hypothesis** and conclude that there
 **Compute in R**
 
 ```{r e10-16-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-r_squared <- summary(model_shipping)$r.squared
-
-r_squared
-(r_squared / 2) / ((1 - r_squared) / (5 - 2 - 1))
-qf(0.95, df1 = 3, df2 = 2)
+summary(model_shipping)$r.squared
+0.9832 / (1 - 0.9832)
+qf(0.95, df1 = 2, df2 = 2)
 ```
 
-$F = 58.6 > 19.16$, so reject $H_0$.
+$F = 58.5 > 19.00$, so reject $H_0$.
 :::
 
 ---
@@ -1640,7 +1631,7 @@ $F = 58.6 > 19.16$, so reject $H_0$.
 :::{.callout-note}
 ## Why Adjust $R^2$
 
-Since the value of $R^2$ depends on $n$ (the number of data pairs) and $k$ (the number of variables), statisticians also calculate an **adjusted $R^2$**, denoted $R^2_{adj}$, which is based on the number of degrees of freedom.
+Adding variables never lowers $R^2$, even useless ones, and with few observations $R^2$ looks better than it should. The **adjusted $R^2$**, $R^2_{adj}$, corrects for $n$ and $k$ through the degrees of freedom.
 :::
 
 :::{.callout-important}
@@ -1649,7 +1640,7 @@ Since the value of $R^2$ depends on $n$ (the number of data pairs) and $k$ (the 
 $$R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1}$$
 :::
 
-The adjusted $R^2$ is **smaller than $R^2$** and takes into account that when $n$ and $k$ are approximately equal, $R$ may be artificially high because of sampling error rather than a true relationship. Both $R^2$ and $R^2_{adj}$ are usually reported.
+$R^2_{adj}$ is **smaller than $R^2$**, and the gap is largest when $n$ is not much bigger than $k$. Reports usually give both.
 
 ---
 
@@ -1675,7 +1666,7 @@ $$R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1} = 1 - \frac{(1 - 0.9832)(5-1)}{5-2-
 summary(model_shipping)$adj.r.squared
 ```
 
-When the number of data groups and the number of independent variables are accounted for, the adjusted multiple coefficient of determination is **0.966**.
+After adjusting for only five shipments and two variables, $R^2_{adj} = $ **0.966**, still very high.
 :::
 
 ## Important Terms
@@ -1719,7 +1710,7 @@ The prediction interval for a value $y'$, $\text{d.f.} = n - 2$:
 
 $$y' \pm t_{\alpha/2}\, s_{est} \sqrt{1 + \frac{1}{n} + \frac{n(x - \bar{x})^2}{n\sum x^2 - (\sum x)^2}}$$
 
-The multiple correlation coefficient, the $F$ test for $R$ with $\text{d.f.N.} = n - k$ and $\text{d.f.D.} = n - k - 1$, and the adjusted $R^2$:
+The multiple correlation coefficient, the $F$ test for $R$ with $\text{d.f.N.} = k$ and $\text{d.f.D.} = n - k - 1$, and the adjusted $R^2$:
 
 $$R = \sqrt{\frac{r_{yx_1}^2 + r_{yx_2}^2 - 2r_{yx_1} r_{yx_2} r_{x_1x_2}}{1 - r_{x_1x_2}^2}} \qquad F = \frac{R^2/k}{(1-R^2)/(n-k-1)} \qquad R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1}$$
 :::
@@ -1740,7 +1731,7 @@ $$R = \sqrt{\frac{r_{yx_1}^2 + r_{yx_2}^2 - 2r_{yx_1} r_{yx_2} r_{x_1x_2}}{1 - r
 - The slope $b$ is the **marginal change** in $y$ per one-unit change in $x$; **extrapolation** beyond the observed $x$ values is unreliable, and influential points can pull the line toward themselves
 - Total variation $=$ explained variation $+$ unexplained variation; the **residual plot** shows whether the line is suitable for predictions, and $r^2$ is the proportion of variation explained, with $1 - r^2$ the **coefficient of nondetermination**
 - The **standard error of the estimate** $s_{est}$ measures the spread of the observed $y$ values about the regression line and is used to build a **prediction interval** with $\text{d.f.} = n - 2$
-- In **multiple regression** $y' = a + b_1x_1 + \cdots + b_kx_k$ the $b$'s are partial regression coefficients; $R$ is never negative and is always higher than the individual correlation coefficients, its significance is tested with an $F$ test, and $R^2_{adj}$ corrects $R^2$ for $n$ and $k$
+- In **multiple regression** $y' = a + b_1x_1 + \cdots + b_kx_k$ the $b$'s are partial regression coefficients; $R$ is never negative and is at least as large as any single $|r|$, its significance is tested with an $F$ test ($\text{d.f.N.} = k$), and $R^2_{adj}$ corrects $R^2$ for $n$ and $k$
 :::
 
 ## Acknowledgement

@@ -1,0 +1,502 @@
+---
+title: "STAT1-MID-A114290001"
+author: "A114290005"
+date: "2026-11-11"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+print(uuid::UUIDgenerate())
+```
+
+## Q1
+
+```{r}
+#(a)
+# Definitions
+
+# Qualitative Variables:
+# Variables that have distinct categories
+# according to some characteristic or attribute.
+
+# Quantitative Variables:
+# Variables that can be counted or measured.
+
+# Discrete Variables:
+# Quantitative variables with counted values.
+
+# Continuous Variables:
+# Quantitative variables with measured values.
+
+
+# (a) Classify each variable
+
+Variable <- c("Order number",
+              "Payment method",
+              "Delivery rating",
+              "Number of books",
+              "Delivery time",
+              "Outdoor temperature")
+
+Type <- c("Quantitative",
+          "Qualitative",
+          "Qualitative",
+          "Quantitative",
+          "Quantitative",
+          "Quantitative")
+
+Data_Type <- c("Discrete",
+               "N/A",
+               "N/A",
+               "Discrete",
+               "Continuous",
+               "Continuous")
+
+Q1_a <- data.frame(Variable, Type, Data_Type)
+
+Q1_a
+```
+
+```{r}
+#(b)
+
+Measurement <- c("Nominal",
+                 "Nominal",
+                 "Ordinal",
+                 "Ratio",
+                 "Ratio",
+                 "Interval")
+
+Q1_b <- data.frame(Variable, Measurement)
+
+Q1_b
+
+```
+
+
+## Q2
+
+```{r}
+#(a)
+set.seed(2026)
+
+sample(1:600, 12)
+```
+
+```{r}
+#(b)
+
+Study_Type <- "Observational Study"
+
+Confounding_Variable <- "Customer income"
+
+Study_Type
+Confounding_Variable
+```
+
+## Q3
+
+```{r}
+#(a)
+# Create the data
+
+reason <- c("Late", "Photo", "Size", "Late", "Size", "Photo",
+            "Photo", "Quality", "Size", "Quality", "Late", "Size",
+            "Size", "Quality", "Size", "Size", "Size", "Size",
+            "Size", "Quality", "Size", "Size", "Quality", "Size",
+            "Quality", "Other", "Late", "Photo", "Other", "Photo",
+            "Size", "Photo", "Size", "Size", "Photo", "Quality",
+            "Other", "Photo", "Size", "Size")
+
+# Question 3 (a). Frequency
+
+frequency <- table(reason)
+
+frequency
+
+# Percentage
+
+percentage <- prop.table(frequency) * 100
+
+percentage
+
+# Create a frequency table
+
+result <- data.frame(
+  Reason = names(frequency),
+  Frequency = as.vector(frequency),
+  Percentage = as.vector(percentage)
+)
+
+result
+```
+
+```{r}
+#(b)
+
+library(ggplot2)
+
+result <- result[order(-result$Frequency), ]
+
+ggplot(result, aes(x = reorder(Reason, -Frequency),
+                   y = Frequency)) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Pareto Chart of Return Reasons",
+       x = "Return Reason",
+       y = "Frequency") +
+  theme_minimal()
+```
+
+##Q4
+
+```{r}
+#(a)
+# Create data
+wait <- c(35, 19, 26, 11, 15, 20, 45, 31, 29, 49,
+          14, 9, 6, 47, 42, 24, 21, 13, 33, 21,
+          28, 22, 16, 25, 18, 23, 12, 37, 39, 17)
+
+# Set class boundaries
+breaks <- c(5.5, 13.5, 21.5, 29.5, 37.5, 45.5, 53.5)
+
+# Find frequency
+group <- cut(wait, breaks = breaks)
+freq <- table(group)
+
+# Find cumulative frequency
+cum_freq <- cumsum(freq)
+
+# Display results
+freq
+cum_freq
+```
+
+```{r}
+#(b)
+library(ggplot2)
+
+ggplot(data.frame(wait), aes(x = wait)) +
+
+  geom_histogram(
+
+    breaks = breaks,
+
+    color = "black",
+
+    fill = "skyblue"
+
+  ) +
+
+  labs(
+
+    title = "Histogram of Waiting Times",
+
+    x = "Waiting Time (minutes)",
+
+    y = "Frequency"
+
+  )
+```
+
+## Q5
+
+```{r}
+#(a)
+library(ggplot2)
+
+# Create data
+bank <- data.frame(
+  Bank = c("Bank A", "Bank B", "Bank C"),
+  Rate = c(1.85, 1.75, 1.70)
+)
+
+# First chart: Y-axis from 1.6 to 1.9
+ggplot(bank, aes(x = Bank, y = Rate)) +
+  geom_col(fill = "skyblue") +
+  coord_cartesian(ylim = c(1.6, 1.9)) +
+  labs(
+    title = "Annual Interest Rates (1.6 to 1.9)",
+    x = "Bank",
+    y = "Interest Rate (%)"
+  )
+
+# Second chart: Y-axis from 0 to 2
+ggplot(bank, aes(x = Bank, y = Rate)) +
+  geom_col(fill = "skyblue") +
+  coord_cartesian(ylim = c(0, 2)) +
+  labs(
+    title = "Annual Interest Rates (0 to 2)",
+    x = "Bank",
+    y = "Interest Rate (%)"
+  )
+```
+
+```{r}
+#(b)
+
+#The first chart makes the differences between the banks look larger because the y-axis starts at 1.6 instead of 0. This can be misleading because it exaggerates the small differences in interest rates.
+
+```
+
+## Q6
+
+```{r}
+#(a)
+salary <- c(32000, 35000, 35000, 38000,
+            41000, 46000, 158000)
+
+# Mean
+mean(salary)
+
+# Median
+median(salary)
+
+# Mode
+table(salary)
+
+# Midrange
+(max(salary) + min(salary)) / 2
+```
+
+```{r}
+#(b)
+#The median is the best measure because the salary of NT$158,000 is much higher than the others. It makes the mean higher than the typical salary.
+```
+
+## Q7
+
+```{r}
+#(a)
+supplier_a <- c(8, 14, 5, 11, 17, 5)
+supplier_b <- c(10, 9, 11, 10, 12, 8)
+
+# Supplier A
+mean(supplier_a)
+max(supplier_a) - min(supplier_a)
+var(supplier_a)
+sd(supplier_a)
+
+# Supplier B
+mean(supplier_b)
+max(supplier_b) - min(supplier_b)
+var(supplier_b)
+sd(supplier_b)
+```
+
+```{r}
+#(b)
+# Supplier B is more consistent because it has a smaller standard deviation
+
+```
+
+## Q8
+
+```{r}
+#(a)
+mean_time <- 32
+sd_time <- 4
+
+# At least 75%
+k1 <- 2
+lower1 <- mean_time - k1 * sd_time
+upper1 <- mean_time + k1 * sd_time
+
+c(lower1, upper1)
+
+# At least 88.9%
+k2 <- 3
+lower2 <- mean_time - k2 * sd_time
+upper2 <- mean_time + k2 * sd_time
+
+c(lower2, upper2)
+```
+
+```{r}
+#(b)
+# Between 28 and 36
+lower1 <- mean_time - sd_time
+upper1 <- mean_time + sd_time
+
+c(lower1, upper1)
+# Approximately 68%
+
+# Between 24 and 40
+lower2 <- mean_time - 2 * sd_time
+upper2 <- mean_time + 2 * sd_time
+
+c(lower2, upper2)
+# Approximately 95%
+```
+
+## Q9
+
+```{r}
+#(a)
+# Taipei
+z_taipei <- (6.8 - 5.2) / 0.8
+z_taipei
+
+# Kaohsiung
+z_kaohsiung <- (7.5 - 6.0) / 1.2
+z_kaohsiung
+
+# The Taipei customer waited relatively longer because the z score is higher.
+```
+
+```{r}
+#(b)
+sales <- c(42, 38, 51, 47, 35, 56, 44, 39)
+
+z <- scale(sales)
+z
+
+# Day 6 has the highest z score.
+# A negative z score means the value is below the mean.
+```
+
+## Q10
+
+```{r}
+#(a)
+emails <- c(14, 9, 22, 17, 11, 26, 16, 12, 15, 58, 13, 18)
+q1 <- quantile(emails, 0.25)
+q3 <- quantile(emails, 0.75)
+IQR_value <- IQR(emails)
+q1
+q3
+IQR_value
+
+lower <- q1 - 1.5 * IQR_value
+upper <- q3 + 1.5 * IQR_value
+lower
+upper
+
+emails[emails < lower | emails > upper]
+
+```
+
+```{r}
+#(b)
+library(ggplot2)
+ggplot(data.frame(emails), aes(x = "", y = emails)) +
+  geom_boxplot() +
+  labs(title = "Boxplot of Customer Complaints",
+       x = "Days",
+       y = "Number of Emails")
+#Answer is Median because 58 is Outliers and Outliers cause the mean to increase.The median is less susceptible to the influence of outliers.
+```
+
+## Q11
+
+```{r}
+#(a)
+outcome <- expand.grid(wheel = 1:4, die = 1:6)
+nrow(outcome)
+win <- outcome[outcome$wheel + outcome$die >= 8, ]
+nrow(outcome[outcome$die + outcome$wheel >= 8, ]) / nrow(outcome)
+nrow(outcome[outcome$die + outcome$wheel < 8, ]) / nrow(outcome)
+```
+
+```{r}
+#(b)
+nrow(outcome[outcome$die == outcome$wheel, ])
+nrow(outcome[outcome$die == outcome$wheel, ]) / nrow(outcome)
+```
+
+## Q12
+
+```{r}
+#(a)
+total <- 200
+cash <- 46
+credit <- 38
+mobile <- 92
+gift <- 24
+P_mobile <- mobile / total
+P_mobile
+P_not_cash <- (total - cash) / total
+P_not_cash
+```
+
+```{r}
+#(b)
+P_credit_or_mobile <- (credit + mobile) / total
+P_credit_or_mobile
+mutually_exclusive <- TRUE
+mutually_exclusive
+```
+
+## Q13
+
+```{r}
+n_all <- 300
+n_mem <- 180
+ret_mem <- 18
+n_non <- 120
+ret_non <- 24
+#(a)
+p_ret <- (ret_mem + ret_non) / n_all
+p_mem <- ret_mem / n_mem
+
+cat("(a)\n")
+cat("P(returned) =", p_ret, "\n")
+cat("P(returned | member) =", p_mem, "\n\n")
+```
+
+```{r}
+#(b)
+p_non <- ret_non / n_non
+indep <- (p_mem == p_ret)
+
+cat("(b)\n")
+cat("P(returned | non-member) =", p_non, "\n")
+cat("Independent?", indep, "\n")
+cat("Reason: P(returned | member) = 0.1 is not equal to P(returned) = 0.14, so they are not independent.\n")
+```
+
+## Q14
+
+```{r}
+p_late <- 0.06
+p_ontime <- 1 - p_late
+#(a)
+all_ontime_3 <- p_ontime^3
+all_late_3 <- p_late^3
+
+cat("(a)\n")
+cat("All 3 on time =", all_ontime_3, "\n")
+cat("All 3 late =", all_late_3, "\n\n")
+```
+
+```{r}
+#(b)
+
+at_least_1_late_8 <- 1 - (p_ontime^8)
+
+cat("At least 1 of 8 late =", at_least_1_late_8, "\n")
+```
+
+## Q15
+
+```{r}
+#(a)
+factorial(10)/factorial(7)                       # ordered prizes: 720
+choose(10, 3)                                    # identical prizes: 120
+```
+
+```{r}
+#(b)
+choose(20,4)*choose(5,0)/choose(25,4)            # none defective: 0.383004
+1 - choose(20,4)*choose(5,0)/choose(25,4)        # at least 1 defective: 0.616996
+```
+
+##Contribution 
+A114290001:1-3
+A114290002:4-6
+A114290003 :7-9
+A114290005 :10-12
+A114290023 :13-15

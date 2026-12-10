@@ -1,0 +1,61 @@
+---
+title: "Exercise 8"
+author: "A114290001"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Question 1
+
+## Part 1: P(X = 3)
+
+```{r}
+n <- 12
+p <- 0.25
+
+prob_eq_3 <- dbinom(3, size = n, prob = p)
+cat("P(X = 3):", prob_eq_3, "\n")
+
+prob_le_3 <- sum(dbinom(0:3, size = n, prob = p))
+cat("P(X <= 3):", prob_le_3, "\n")
+
+prob_ge_6 <- sum(dbinom(6:12, size = n, prob = p))
+cat("P(X >= 6):", prob_ge_6, "\n")
+```
+# Question 2
+```{r}
+q <- 1 - p
+mu <- n * p
+sigma <- sqrt(n * p * q)
+
+cat("Mean (mu):", mu, "\n")
+cat("Standard deviation (sigma):", sigma, "\n")
+lower_bound <- mu - 2 * sigma
+upper_bound <- mu + 2 * sigma
+
+cat("Lower bound (mu - 2*sigma):", lower_bound, "\n")
+cat("Upper bound (mu + 2*sigma):", upper_bound, "\n")
+cat("Unusual check: Scoring 7 or more (>= 7) by guessing is unusual because 7 is outside [", round(lower_bound, 4), ",", round(upper_bound, 4), "].\n")
+```
+
+#  Question 3
+```{r}
+lambda <- 4
+
+pois_eq_6 <- dpois(6, lambda = lambda)
+cat("P(X = 6):", pois_eq_6, "\n")
+
+pois_le_2 <- ppois(2, lambda = lambda)
+cat("P(X <= 2):", pois_le_2, "\n")
+
+pois_ge_5 <- 1 - ppois(4, lambda = lambda)
+cat("P(X >= 5):", pois_ge_5, "\n")
+
+cat("Assumption violated at lunchtime: The constant-rate (constant mean) assumption of the Poisson distribution may be violated because call volume can change during lunchtime.\n")
+```

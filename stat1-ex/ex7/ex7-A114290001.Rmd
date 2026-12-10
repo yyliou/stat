@@ -1,0 +1,74 @@
+---
+title: "ex7-A114290001"
+author: "A114290001"
+date: "`r Sys.Date()`"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Data for Questions 1 to 3
+
+```{r}
+ads <- c(2.1, 3.4, 1.8, 4.2, 2.9, 5.1, 3.7, 1.5, 4.6, 2.5)
+sales <- c(18.2, 22.6, 17.1, 29.5, 20.4, 31.8, 27.9, 15.3, 28.6, 21.7)
+```
+
+# Question 1
+
+## Part 1 & 2: Fit Model and Coefficients
+
+```{r}
+model <- lm(sales ~ ads)
+coef_vals <- coef(model)
+cat("Intercept (a):", coef_vals[1], "\n")
+cat("Slope (b):", coef_vals[2], "\n")
+```
+
+## Part 3: Regression Equation (Rounded to Two Decimal Places)
+
+```{r}
+a_round <- round(coef_vals[1], 2)
+b_round <- round(coef_vals[2], 2)
+cat("Regression equation: y' =", a_round, "+", b_round, "x\n")
+```
+
+# Question 2
+
+## Part 1: Interpreting the Slope
+
+```{r}
+cat("Slope interpretation: For each 1-unit increase in advertising expenditure (ads), predicted sales increase by an average of", b_round, "units.\n")
+```
+
+## Part 2: Interpreting the Intercept
+
+```{r}
+cat("Intercept interpretation: When advertising expenditure is 0, predicted sales are", a_round, "units. This is generally not meaningful because the observed advertising values do not reach 0, and extrapolating to zero ad spend may not reflect reality.\n")
+```
+
+# Question 3
+
+## Part 1: Predict Sales When ads = 3.0
+
+```{r}
+pred_3 <- predict(model, newdata = data.frame(ads = 3.0))
+cat("Predicted sales when ads = 3.0:", pred_3, "\n")
+```
+
+## Part 2: Predict Sales When ads = 12.0
+
+```{r}
+pred_12 <- predict(model, newdata = data.frame(ads = 12.0))
+cat("Predicted sales when ads = 12.0:", pred_12, "\n")
+```
+
+## Part 3: Why the Second Prediction Should Not Be Trusted
+
+```{r}
+cat("Explanation: The observed advertising values range from 1.5 to 5.1, so ads = 12.0 is outside the data range (extrapolation). Linear relationships observed within the sample range may not hold far beyond it.\n")
+```

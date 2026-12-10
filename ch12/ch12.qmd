@@ -52,8 +52,8 @@ Chapter 12 is about the **analysis of variance (ANOVA)** — an $F$ test that co
 
 | Section | Topics |
 |---------|--------|
-| 12-1 | One-way ANOVA; why not multiple $t$ tests; $F = s_B^2 / s_W^2$; $d.f.N. = k-1$, $d.f.D. = N-k$; summary table |
-| 12-2 | Scheffé test, $F' = (k-1)(C.V.)$; Tukey $q$ test; Bonferroni adjustment; which test to use |
+| 12-1 | One-way ANOVA; why not multiple $t$ tests; $F = s_B^2 / s_W^2$; $\text{d.f.N.} = k-1$, $\text{d.f.D.} = N-k$; summary table |
+| 12-2 | Scheffé test, $F' = (k-1)(\text{C.V.})$; Tukey $q$ test; Bonferroni adjustment; which test to use |
 | 12-3 | Two-way ANOVA; factors, levels, treatment groups; main and interaction effects; ordinal vs. disordinal |
 
 ## Chapter Objectives
@@ -61,23 +61,23 @@ Chapter 12 is about the **analysis of variance (ANOVA)** — an $F$ test that co
 :::{.callout-important}
 ## After completing this chapter, you should be able to
 
-1. Use the one-way ANOVA technique to determine if there is a significant difference among three or more means.
-2. Determine which means differ, using the Scheffé, Tukey, or Bonferroni tests if the null hypothesis is rejected in the ANOVA.
-3. Use the two-way ANOVA technique to determine if there is a significant difference in the main effects or interaction.
+1. Use a one-way ANOVA to test whether three or more population means are equal.
+2. After a significant ANOVA, find which pairs of means differ with the Scheffé, Tukey or Bonferroni test.
+3. Use a two-way ANOVA to test two main effects and their interaction.
 :::
 
 ---
 
 ## Introduction
 
-The $F$ test of Chapter 9, which compares two variances, can also be used to compare **three or more means**. This technique is called the **analysis of variance**, or **ANOVA**.
+Chapter 9 used the $F$ distribution to compare two variances. The same distribution can compare **three or more means**; the method is called **analysis of variance (ANOVA)**.
 
-The $z$ and $t$ tests should not be used when three or more means are compared. For three groups, the $F$ test can show only *whether* a difference exists among the three means; it cannot reveal *where* the difference lies — between $\bar{X}_1$ and $\bar{X}_2$, $\bar{X}_1$ and $\bar{X}_3$, or $\bar{X}_2$ and $\bar{X}_3$. Other tests, such as the Scheffé, Tukey and Bonferroni tests, are used to locate the difference.
+With three or more groups, $z$ and $t$ tests are not the right tool. ANOVA answers *whether* the means differ, but not *which* means differ; follow-up tests (Scheffé, Tukey, Bonferroni) answer that.
 
 :::{.callout-note}
 ## One-Way and Two-Way ANOVA
 
-The analysis of variance used to compare three or more means is called a **one-way analysis of variance**, since it involves only one variable. When the study involves two variables, a **two-way analysis of variance** is used (Section 12-3).
+When the groups are defined by **one** factor (such as store format), the analysis is a **one-way ANOVA**. When they are defined by **two** factors at once, it is a **two-way ANOVA** (Section 12-3).
 :::
 
 # Section 12-1: One-Way Analysis of Variance {background-color="#2c4a6e"}
@@ -87,23 +87,23 @@ The analysis of variance used to compare three or more means is called a **one-w
 :::{.callout-note}
 ## One-Way Analysis of Variance
 
-The **one-way analysis of variance test** is used to test the equality of three or more means using sample variances.
+The **one-way ANOVA** tests whether three or more population means are equal by comparing two estimates of the population variance.
 :::
 
-The procedure is called *one-way* because there is only **one independent variable** that distinguishes between the different populations in the study. The independent variable is also called a **factor**.
+*One-way* means the groups differ in a single **independent variable**, called the **factor** (for example, store format).
 
 ---
 
 ## Why Not Multiple $t$ Tests?
 
-At first glance it might seem that three or more sample means could be compared with multiple $t$ tests, two means at a time. There are three reasons why this should not be done.
+Why not simply run a $t$ test for every pair of means? Three reasons:
 
 :::{.callout-important}
 ## Three Reasons
 
-1. **The other means are ignored.** When two means are compared at a time, the rest of the means under study are ignored. With the $F$ test, all the means are compared simultaneously.
-2. **The type I error rate increases.** The more $t$ tests that are conducted, the greater the likelihood of getting significant differences by chance alone, so the probability of rejecting a true null hypothesis is increased. As the number of populations compared increases, the probability of making a type I error at a given $\alpha$ also increases.
-3. **The number of tests explodes.** Comparing 3 means two at a time requires 3 $t$ tests; 5 means require 10 tests; 10 means require 45 tests.
+1. **Each $t$ test uses only two groups.** The information in the other groups is left out; the $F$ test uses all groups at once.
+2. **False alarms pile up.** Each test has a chance $\alpha$ of a type I error, so the chance of at least one false "significant" result grows with the number of tests. With three tests at $\alpha = 0.05$ it can reach about $1 - 0.95^3 = 0.14$.
+3. **The number of tests grows fast.** $k$ means give $k(k-1)/2$ pairs: 4 means need 6 tests, 6 means need 15, and 8 means need 28.
 :::
 
 ---
@@ -113,13 +113,13 @@ At first glance it might seem that three or more sample means could be compared 
 :::{.callout-important}
 ## Recall from Chapter 9
 
-1. The values of $F$ cannot be negative, because variances are always positive or zero.
-2. The distribution is positively skewed.
-3. The mean value of $F$ is approximately equal to 1.
-4. The $F$ distribution is a family of curves based on the degrees of freedom of the variance of the numerator and the degrees of freedom of the variance of the denominator.
+1. $F$ is a ratio of two variances, so it is never negative.
+2. The distribution is skewed to the right.
+3. Its mean is close to 1.
+4. Each pair of degrees of freedom (numerator, denominator) gives a different curve.
 :::
 
-Even though three or more **means** are being compared, **variances** are used in the test.
+The test compares **means**, but it does so through two **variance** estimates.
 
 ---
 
@@ -128,17 +128,17 @@ Even though three or more **means** are being compared, **variances** are used i
 :::{.callout-note}
 ## Between-Group and Within-Group Variance
 
-The **between-group variance** is the first estimate of the population variance; it involves finding the variance of the means.
+The **between-group variance** $s_B^2$ estimates the population variance from how far the **sample means** spread around the grand mean.
 
-The **within-group variance** is the second estimate; it is made by computing the variance using all the data and is not affected by differences in the means.
+The **within-group variance** $s_W^2$ estimates it from the spread of the **values inside each group**, so differences among the means do not affect it.
 :::
 
 ---
 
 ## Two Estimates of the Population Variance (cont.)
 
-- If there is **no difference** in the means, the between-group estimate is approximately equal to the within-group estimate, the $F$ test statistic is approximately 1, and $H_0$ is not rejected.
-- When the means **differ significantly**, the between-group variance is much larger than the within-group variance, $F$ is significantly greater than 1, and $H_0$ is rejected.
+- If all population means are **equal**, both estimates measure the same variance, so $F$ is near 1 and $H_0$ is not rejected.
+- If the means **differ**, the spread of the sample means inflates $s_B^2$, so $F$ is well above 1 and $H_0$ is rejected.
 
 $$F = \frac{\text{variance between groups}}{\text{variance within groups}}$$
 
@@ -182,7 +182,7 @@ where $s_B^2$ is the between-group variance and $s_W^2$ is the within-group vari
 $$H_0: \mu_1 = \mu_2 = \cdots = \mu_k$$
 $$H_1: \text{At least one mean is different from the others}$$
 
-A significant test statistic means there is a high probability that the difference in means is not due to chance, but it does **not** indicate where the difference lies.
+A significant $F$ says the means are not all equal; it does **not** say which means differ.
 :::
 
 ---
@@ -190,9 +190,9 @@ A significant test statistic means there is a high probability that the differen
 ## Degrees of Freedom
 
 :::{.callout-important}
-## $d.f.N.$ and $d.f.D.$
+## $\text{d.f.N.}$ and $\text{d.f.D.}$
 
-$$d.f.N. = k - 1 \qquad d.f.D. = N - k$$
+$$\text{d.f.N.} = k - 1 \qquad \text{d.f.D.} = N - k$$
 
 where $k$ is the number of groups and $N = n_1 + n_2 + \cdots + n_k$ is the sum of the sample sizes.
 
@@ -226,13 +226,13 @@ $SSB$ is the **sum of squares between groups**, $SSW$ the **sum of squares withi
 :::{.callout-important}
 ## Assumptions for the $F$ Test for Comparing Three or More Means
 
-1. The populations from which the samples were obtained must be normally or approximately normally distributed.
-2. The samples must be independent of one another.
-3. The variances of the populations must be equal.
-4. The samples must be simple random samples, one from each of the populations.
+1. Each population is normal, or approximately normal.
+2. The samples are independent of one another.
+3. The populations have equal variances.
+4. Each sample is a simple random sample from its population.
 :::
 
-In this book the assumptions are stated in the exercises; in other situations you must check that they have been met before proceeding.
+The examples assume these conditions; with real data, check them first.
 
 ---
 
@@ -249,7 +249,7 @@ In this book the assumptions are stated in the exercises; in other situations yo
 
 **Step 4.** Find the within-group variance: $s_W^2 = \dfrac{\sum (n_i - 1)s_i^2}{\sum (n_i - 1)}$.
 
-**Step 5.** Find the $F$ test statistic: $F = \dfrac{s_B^2}{s_W^2}$, with $d.f.N. = k-1$ and $d.f.D. = N-k$.
+**Step 5.** Find the $F$ test statistic: $F = \dfrac{s_B^2}{s_W^2}$, with $\text{d.f.N.} = k-1$ and $\text{d.f.D.} = N-k$.
 :::
 
 ---
@@ -307,7 +307,7 @@ $$H_1: \text{At least one mean is different from the others}$$
 
 **Step 2.** Find the critical value. With $N = 12$ and $k = 3$,
 
-$$d.f.N. = k - 1 = 3 - 1 = 2 \qquad d.f.D. = N - k = 12 - 3 = 9$$
+$$\text{d.f.N.} = k - 1 = 3 - 1 = 2 \qquad \text{d.f.D.} = N - k = 12 - 3 = 9$$
 
 The critical value from Table A-7 with $\alpha = 0.05$ is **4.26**.
 
@@ -349,16 +349,16 @@ mean(c(mrt_kiosks, campus, suburban))
 
 **Step 3c-e — the two variance estimates and $F$**
 
-$$s_B^2 = \frac{4(72 - 64.083)^2 + 5(65 - 64.083)^2 + 3(52 - 64.083)^2}{3-1} = \frac{692.917}{2} = 346.458$$
+$$s_B^2 = \frac{4(72 - 64.0833)^2 + 5(65 - 64.0833)^2 + 3(52 - 64.0833)^2}{3-1} = \frac{692.917}{2} = 346.458$$
 
 $$s_W^2 = \frac{(4-1)(56.667) + (5-1)(55) + (3-1)(57)}{(4-1)+(5-1)+(3-1)} = \frac{504}{9} = 56$$
 
 $$F = \frac{s_B^2}{s_W^2} = \frac{346.458}{56} = 6.187$$
 
 ```{r e12-1-3, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-between_var <- (4 * (72 - 64.08333)^2 + 5 * (65 - 64.08333)^2 +
-                3 * (52 - 64.08333)^2) / (3 - 1)
-within_var  <- ((4 - 1) * 56.66667 + (5 - 1) * 55 + (3 - 1) * 57) /
+between_var <- (4 * (72 - 64.0833)^2 + 5 * (65 - 64.0833)^2 +
+                3 * (52 - 64.0833)^2) / (3 - 1)
+within_var  <- ((4 - 1) * 56.667 + (5 - 1) * 55 + (3 - 1) * 57) /
                ((4 - 1) + (5 - 1) + (3 - 1))
 
 between_var
@@ -405,7 +405,7 @@ summary(aov(daily_revenue ~ store_format, data = revenue))
 | Within groups (error) | 504.000 | 9 | 56.000 | |
 | Total | 1196.917 | 11 | | |
 
-In Table A-7 with $d.f.N. = 2$ and $d.f.D. = 9$, the test statistic 6.187 falls between the $F$ value 5.71 at $\alpha = 0.025$ and 8.02 at $\alpha = 0.01$. Hence $0.01 < \text{P-value} < 0.025$, and $H_0$ is rejected at $\alpha = 0.05$.
+In Table A-7 with $\text{d.f.N.} = 2$ and $\text{d.f.D.} = 9$, the test statistic 6.187 falls between the $F$ value 5.71 at $\alpha = 0.025$ and 8.02 at $\alpha = 0.01$. Hence $0.01 < \text{P-value} < 0.025$, and $H_0$ is rejected at $\alpha = 0.05$.
 
 ```{r e12-1-5, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 1 - pf(6.187, df1 = 2, df2 = 9)
@@ -468,7 +468,7 @@ $$H_1: \text{At least one mean is different from the others} \ \textit{(claim)}$
 
 **Step 2.** Find the critical value. Since $k = 3$, $N = 18$ and $\alpha = 0.05$,
 
-$$d.f.N. = k - 1 = 2 \qquad d.f.D. = N - k = 18 - 3 = 15$$
+$$\text{d.f.N.} = k - 1 = 2 \qquad \text{d.f.D.} = N - k = 18 - 3 = 15$$
 
 The critical value is **3.68**.
 
@@ -581,16 +581,16 @@ ggplot(transit, aes(carrier, transit_hours)) +
 :::{.callout-warning}
 ## Caution
 
-When the null hypothesis is rejected in ANOVA, it only means that **at least one mean is different from the others**. To locate the difference or differences among the means, it is necessary to use other tests such as the Tukey, the Scheffé or the Bonferroni test.
+Rejecting $H_0$ in ANOVA tells us only that **at least one mean differs**. Finding which means differ takes a follow-up test: Scheffé, Tukey or Bonferroni (Section 12-2).
 :::
 
 # Section 12-2: The Scheffé Test, Tukey Test, and Bonferroni Test {background-color="#2c4a6e"}
 
 ## Locating the Difference
 
-When the null hypothesis is rejected using the $F$ test, the researcher may want to know **where** the difference among the means is. Several procedures have been developed to determine where the significant differences lie after the ANOVA has been performed. Among the most commonly used are the **Scheffé test**, the **Tukey test** and the **Bonferroni test**.
+After a significant $F$, the next question is **which** means differ. Three common follow-up procedures are the **Scheffé test**, the **Tukey test** and the **Bonferroni test**.
 
-To conduct the Scheffé test, the means are compared two at a time, using all possible combinations of means. For example, if there are three means, the comparisons are
+Each compares the means two at a time, over every possible pair. With three means there are three pairs:
 
 $$\bar{X}_1 \text{ versus } \bar{X}_2 \qquad \bar{X}_1 \text{ versus } \bar{X}_3 \qquad \bar{X}_2 \text{ versus } \bar{X}_3$$
 
@@ -607,7 +607,7 @@ where $\bar{X}_i$ and $\bar{X}_j$ are the means of the samples being compared, $
 
 To find the critical value $F'$ for the Scheffé test, multiply the critical value for the $F$ test by $k - 1$:
 
-$$F' = (k - 1)(C.V.)$$
+$$F' = (k - 1)(\text{C.V.})$$
 
 There is a significant difference between the two means being compared when $F_S > F'$.
 :::
@@ -631,15 +631,15 @@ Recall $\bar{X}_1 = 72$ $(n_1 = 4)$, $\bar{X}_2 = 65$ $(n_2 = 5)$, $\bar{X}_3 = 
 :::{.callout-tip}
 ## Solution
 
-The $F$ critical value for Example 12-1 is 4.256, which Table A-7 rounds to 4.26. The critical value for the individual tests with $d.f.N. = 2$ and $d.f.D. = 9$ is
+From Table A-7 the $F$ critical value for Example 12-1 ($\text{d.f.N.} = 2$, $\text{d.f.D.} = 9$) is 4.26, so the critical value for each comparison is
 
-$$F' = (k-1)(C.V.) = (3-1)(4.256) = 8.513$$
+$$F' = (k-1)(\text{C.V.}) = (3-1)(4.26) = 8.52$$
 
-**a.** For $\bar{X}_1$ versus $\bar{X}_2$: $F_S = \dfrac{(72 - 65)^2}{56 \left( \frac{1}{4} + \frac{1}{5} \right)} = 1.944$. Since $1.944 < 8.513$, $\mu_1$ is **not** significantly different from $\mu_2$.
+**a.** For $\bar{X}_1$ versus $\bar{X}_2$: $F_S = \dfrac{(72 - 65)^2}{56 \left( \frac{1}{4} + \frac{1}{5} \right)} = 1.944$. Since $1.944 < 8.52$, $\mu_1$ is **not** significantly different from $\mu_2$.
 
-**b.** For $\bar{X}_1$ versus $\bar{X}_3$: $F_S = \dfrac{(72 - 52)^2}{56 \left( \frac{1}{4} + \frac{1}{3} \right)} = 12.245$. Since $12.245 > 8.513$, $\mu_1$ **is** significantly different from $\mu_3$.
+**b.** For $\bar{X}_1$ versus $\bar{X}_3$: $F_S = \dfrac{(72 - 52)^2}{56 \left( \frac{1}{4} + \frac{1}{3} \right)} = 12.245$. Since $12.245 > 8.52$, $\mu_1$ **is** significantly different from $\mu_3$.
 
-**c.** For $\bar{X}_2$ versus $\bar{X}_3$: $F_S = \dfrac{(65 - 52)^2}{56 \left( \frac{1}{5} + \frac{1}{3} \right)} = 5.658$. Since $5.658 < 8.513$, $\mu_2$ is **not** significantly different from $\mu_3$.
+**c.** For $\bar{X}_2$ versus $\bar{X}_3$: $F_S = \dfrac{(65 - 52)^2}{56 \left( \frac{1}{5} + \frac{1}{3} \right)} = 5.658$. Since $5.658 < 8.52$, $\mu_2$ is **not** significantly different from $\mu_3$.
 
 Hence only the mean revenue of the MRT kiosks differs significantly from the mean revenue of the suburban stores.
 :::
@@ -657,7 +657,8 @@ Hence only the mean revenue of the MRT kiosks differs significantly from the mea
 (72 - 65)^2 / (56 * (1 / 4 + 1 / 5))
 (72 - 52)^2 / (56 * (1 / 4 + 1 / 3))
 (65 - 52)^2 / (56 * (1 / 5 + 1 / 3))
-(3 - 1) * qf(0.95, df1 = 2, df2 = 9)
+qf(0.95, df1 = 2, df2 = 9)
+(3 - 1) * 4.26
 ```
 :::
 
@@ -668,14 +669,14 @@ Hence only the mean revenue of the MRT kiosks differs significantly from the mea
 :::{.callout-warning}
 ## Caution
 
-On occasion, when the $F$ test statistic is greater than the critical value, the Scheffé test may **not** show any significant differences in the pairs of means. This result occurs because the difference may actually lie in the average of two or more means when compared with the other mean. The Scheffé test can be used to make these types of comparisons, but the technique is beyond the scope of this book.
+A significant $F$ does not guarantee that any **pair** of means will differ in the Scheffé test. The difference may involve a combination, for example the average of two groups against a third. Scheffé's method can test such comparisons, but they are not covered here.
 :::
 
 ---
 
 ## The Tukey Test
 
-The Tukey test can also be used after the analysis of variance has been completed to make pairwise comparisons between means **when the groups have the same sample size**. The symbol for the test statistic in the Tukey test is $q$.
+The Tukey test also compares the means pair by pair after an ANOVA; it requires **equal sample sizes**. Its test statistic is called $q$.
 
 :::{.callout-important}
 ## Formula for the Tukey Test
@@ -714,7 +715,7 @@ Recall $\bar{X}_1 = 46$ (Carrier A), $\bar{X}_2 = 40$ (Carrier B), $\bar{X}_3 = 
 
 **c.** For $\bar{X}_2$ versus $\bar{X}_3$: $q = \dfrac{40 - 52}{\sqrt{34.267/6}} = -5.021$
 
-Since $k = 3$, $d.f. = 18 - 3 = 15$ and $\alpha = 0.05$, the critical value from Table A-9 is **3.67**. The only $q$ value greater in absolute value than the critical value is the one for the difference between $\bar{X}_2$ and $\bar{X}_3$. The conclusion is that there is a significant difference in the mean transit times of Carrier B and Carrier C.
+Since $k = 3$, $\text{d.f.} = 18 - 3 = 15$ and $\alpha = 0.05$, the critical value from Table A-9 is **3.67**. The only $q$ value greater in absolute value than the critical value is the one for the difference between $\bar{X}_2$ and $\bar{X}_3$. The conclusion is that there is a significant difference in the mean transit times of Carrier B and Carrier C.
 :::
 
 ---
@@ -768,12 +769,12 @@ plot(TukeyHSD(transit_aov))
 
 ## The Bonferroni Test
 
-The Bonferroni test uses $t$ tests, but the critical value and P-value are adjusted to overcome the problem of the increase in the significance level due to the increase in the number of tests that are being done.
+The Bonferroni test runs ordinary $t$ tests on each pair, but adjusts $\alpha$ (or the P-value) for the number of comparisons, so that running many tests does not inflate the overall chance of a type I error.
 
 :::{.callout-important}
 ## Formula for the Bonferroni Test Statistic
 
-$$t = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 \left( \dfrac{1}{n_i} + \dfrac{1}{n_j} \right)}} \qquad \text{with } d.f. = N - k$$
+$$t = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 \left( \dfrac{1}{n_i} + \dfrac{1}{n_j} \right)}} \qquad \text{with } \text{d.f.} = N - k$$
 
 where $\bar{X}_i$ and $\bar{X}_j$ are the means of the samples being compared, $n_i$ and $n_j$ are the respective sample sizes, $N$ is the total number of subjects and $k$ is the number of groups.
 :::
@@ -785,9 +786,9 @@ where $\bar{X}_i$ and $\bar{X}_j$ are the means of the samples being compared, $
 :::{.callout-important}
 ## Adjusting the Significance Level and the P-Value
 
-The critical value is adjusted by **dividing $\alpha$ by the number of pairings** $_kC_2$ of two sample means. If there are 3 means, $_3C_2 = 3$ comparisons, so $\alpha$ is divided by 3; if there are 4 means, $_4C_2 = 6$ comparisons, so $\alpha$ is divided by 6.
+**Critical-value form:** divide $\alpha$ by the number of pairs ${}_kC_2$. Three means give ${}_3C_2 = 3$ pairs, so each comparison uses $\alpha/3$; four means give 6 pairs and $\alpha/6$.
 
-For the P-value, **multiply** the P-value for a single comparison of two means by the number of pairings $_kC_2$. A P-value can never exceed 1, so any adjusted value larger than 1 is reported as 1.
+**P-value form:** multiply each pair's P-value by ${}_kC_2$ and compare with $\alpha$. An adjusted value above 1 is reported as 1.
 :::
 
 ---
@@ -799,7 +800,7 @@ For the P-value, **multiply** the P-value for a single comparison of two means b
 
 Use the Bonferroni test and $\alpha = 0.05$ to compare each pair of means in [Example 12-1](#example-12-1).
 
-Recall $\bar{X}_1 = 72$ $(n_1 = 4)$, $\bar{X}_2 = 65$ $(n_2 = 5)$, $\bar{X}_3 = 52$ $(n_3 = 3)$, $s_W^2 = 56$, $N = 12$ and $k = 3$, so $d.f. = 12 - 3 = 9$.
+Recall $\bar{X}_1 = 72$ $(n_1 = 4)$, $\bar{X}_2 = 65$ $(n_2 = 5)$, $\bar{X}_3 = 52$ $(n_3 = 3)$, $s_W^2 = 56$, $N = 12$ and $k = 3$, so $\text{d.f.} = 12 - 3 = 9$.
 :::
 
 ---
@@ -809,17 +810,17 @@ Recall $\bar{X}_1 = 72$ $(n_1 = 4)$, $\bar{X}_2 = 65$ $(n_2 = 5)$, $\bar{X}_3 = 
 :::{.callout-tip}
 ## Solution
 
-**a.** $H_0: \mu_1 = \mu_2$. $\ t = \dfrac{72 - 65}{\sqrt{56 \left( \frac{1}{4} + \frac{1}{5} \right)}} = \dfrac{7}{5.020} = 1.394$
+**a.** $H_0: \mu_1 = \mu_2$. $\ t = \dfrac{72 - 65}{\sqrt{56 \left( \frac{1}{4} + \frac{1}{5} \right)}} = \dfrac{7}{5.0200} = 1.394$
 
-The P-value for $t = 1.394$ with $d.f. = 9$ is $0.1966$. Adjusted: $0.1966 \times 3 = 0.5899$. **Do not reject** $H_0$.
+The P-value for $t = 1.394$ with $\text{d.f.} = 9$ is $0.1966$; the adjusted P-value is $3(0.1966) \approx 0.590$. **Do not reject** $H_0$.
 
-**b.** $H_0: \mu_1 = \mu_3$. $\ t = \dfrac{72 - 52}{\sqrt{56 \left( \frac{1}{4} + \frac{1}{3} \right)}} = \dfrac{20}{5.715} = 3.499$
+**b.** $H_0: \mu_1 = \mu_3$. $\ t = \dfrac{72 - 52}{\sqrt{56 \left( \frac{1}{4} + \frac{1}{3} \right)}} = \dfrac{20}{5.7155} = 3.499$
 
-The P-value is $0.0067$; adjusted $0.0067 \times 3 = 0.0202$. **Reject** $H_0$ since $0.0202 < 0.05$.
+The P-value is $0.0067$; adjusted, $3(0.0067) \approx 0.020$. **Reject** $H_0$ since $0.020 < 0.05$.
 
-**c.** $H_0: \mu_2 = \mu_3$. $\ t = \dfrac{65 - 52}{\sqrt{56 \left( \frac{1}{5} + \frac{1}{3} \right)}} = \dfrac{13}{5.465} = 2.379$
+**c.** $H_0: \mu_2 = \mu_3$. $\ t = \dfrac{65 - 52}{\sqrt{56 \left( \frac{1}{5} + \frac{1}{3} \right)}} = \dfrac{13}{5.4650} = 2.379$
 
-The P-value is $0.0413$; adjusted $0.0413 \times 3 = 0.1239$, which is not less than $\alpha = 0.05$. **Do not reject** $H_0$.
+The P-value is $0.0413$; adjusted, $3(0.0413) \approx 0.124$, which is not less than $\alpha = 0.05$. **Do not reject** $H_0$.
 :::
 
 ---
@@ -869,10 +870,10 @@ Here P-values are used because the adjusted $\alpha$ would be $0.05 \div 3 = 0.0
 :::{.callout-important}
 ## Choosing Among the Three Tests
 
-- The **Scheffé test** is the most general. It can be used when the samples are of different sizes, and it can compare, for example, the average of $\bar{X}_1$ and $\bar{X}_2$ with $\bar{X}_3$.
-- The **Tukey test** is more powerful than the Scheffé test for making pairwise comparisons of means, but it requires equal sample sizes.
-- A **rule of thumb** for pairwise comparisons: use the **Tukey test when the samples are equal in size** and the **Scheffé test when the samples differ in size**. This rule is followed in this textbook.
-- The results of the three tests may differ because of the adjustments made to the critical values and when the test statistics are close to the critical values. There is no common agreement among statisticians as to which test to use; one should use the test that is used in the academic discipline of the research study.
+- **Scheffé** is the most flexible: it allows unequal sample sizes and can also compare combinations of means, such as the average of groups 1 and 2 against group 3.
+- **Tukey** has more power than Scheffé for pairwise comparisons, but needs equal sample sizes.
+- **Rule of thumb** used in these slides: **Tukey for equal sample sizes, Scheffé for unequal ones**.
+- The three tests adjust their critical values differently, so they can disagree when a statistic is close to its critical value. There is no single agreed choice; follow the convention of your field.
 :::
 
 In Example 12-3 and Example 12-5, both the Scheffé test and the Bonferroni test found a difference between $\mu_1$ and $\mu_3$.
@@ -884,28 +885,28 @@ In Example 12-3 and Example 12-5, both the Scheffé test and the Bonferroni test
 :::{.callout-note}
 ## Two-Way ANOVA
 
-The **two-way ANOVA** is an extension of the one-way analysis of variance; it involves **two independent variables**. The independent variables are also called **factors**.
+The **two-way ANOVA** extends the one-way ANOVA to **two independent variables (factors)**.
 :::
 
-In a study that involves a two-way analysis of variance, the researcher is able to test the effects of two independent variables (or factors) on one dependent variable. In addition, the **interaction effect** of the two variables can be tested.
+It tests the effect of each factor on one dependent variable, and also whether the two factors work together, the **interaction effect**.
 
-The two-way analysis of variance is quite complicated; only a brief introduction is given here.
+The computations are long, so these slides give only an introduction.
 
 ---
 
 ## Treatment Groups
 
-Suppose a researcher wishes to test the effects of two types of plant food ($A_1$, $A_2$) and two types of soil (I, II) on plant growth. Other factors, such as water, temperature and sunlight, are held constant. Four groups of plants are set up (Figure 12-4).
+Suppose an online shop tests two page layouts ($A_1$, $A_2$) and two photo styles (I, II) to see how long visitors stay on a product page. Price and product are held fixed, and visitors are split into four groups.
 
 :::{.callout-note}
-## Figure 12-4 — Treatment Groups for the Plant Food–Soil Type Experiment
+## Treatment Groups for the Layout–Photo Experiment
 
-| Plant food | Soil type I | Soil type II |
-|------------|-------------|--------------|
-| $A_1$ | Group 1: food $A_1$, soil I | Group 2: food $A_1$, soil II |
-| $A_2$ | Group 3: food $A_2$, soil I | Group 4: food $A_2$, soil II |
+| Layout | Photo style I | Photo style II |
+|--------|---------------|----------------|
+| $A_1$ | Group 1: layout $A_1$, style I | Group 2: layout $A_1$, style II |
+| $A_2$ | Group 3: layout $A_2$, style I | Group 4: layout $A_2$, style II |
 
-The groups in a two-way ANOVA are called **treatment groups**. The plants are assigned to the groups at random. This design is called a $2 \times 2$ design, since each variable consists of two **levels**, that is, two different treatments.
+Each combination of factor levels is a **treatment group**, and visitors are assigned to the groups at random. Both factors have two **levels**, so this is a $2 \times 2$ design.
 :::
 
 ---
@@ -913,7 +914,7 @@ The groups in a two-way ANOVA are called **treatment groups**. The plants are as
 ## Other Two-Way Designs
 
 :::{.callout-note}
-## Figure 12-5 — Some Types of Two-Way ANOVA Designs
+## Some Two-Way ANOVA Designs
 
 | Design | Rows (variable A) | Columns (variable B) |
 |--------|-------------------|----------------------|
@@ -921,10 +922,10 @@ The groups in a two-way ANOVA are called **treatment groups**. The plants are as
 | $3 \times 3$ | 3 levels | 3 levels |
 | $4 \times 3$ | 4 levels | 3 levels |
 
-There are many different kinds of two-way ANOVA designs, depending on the number of levels of each variable.
+A design is named by the number of levels of each factor.
 :::
 
-The two-way ANOVA lets the researcher test the effects of the plant food and the soil type in a **single experiment** rather than in separate experiments involving the plant food alone and the soil type alone.
+Testing both factors in a **single experiment** is cheaper than two separate one-factor experiments, and it is the only way to see whether the factors interact.
 
 ---
 
@@ -933,50 +934,50 @@ The two-way ANOVA lets the researcher test the effects of the plant food and the
 :::{.callout-note}
 ## Main Effects
 
-The **effect of a factor** is the change in the response variable that results from changing the level or the type of that factor. These two effects of the independent variables are called the **main effects**.
+The **main effect** of a factor is the change in the mean response when that factor's level changes, averaged over the levels of the other factor. A two-way design has two main effects.
 :::
 
 :::{.callout-note}
 ## Interaction Effect
 
-The **interaction effect** represents the joint effect of the two factors over and above the effects of each factor considered separately — that is, the types of plant food affect the plant growth differently in different soil types.
+An **interaction effect** is present when the effect of one factor depends on the level of the other: for example, layout $A_1$ keeps visitors longer with photo style I but not with style II.
 
-When the interaction effect is statistically significant, the researcher should **not** consider the effects of the individual factors without considering the interaction effect.
+If the interaction is significant, do **not** interpret either factor's effect without taking the interaction into account.
 :::
 
 ---
 
 ## The Three Sets of Hypotheses
 
-The two-way ANOVA design has several null hypotheses: one for each independent variable and one for the interaction. For the plant food–soil type problem:
+A two-way ANOVA tests three null hypotheses: one for each factor and one for the interaction. For the layout–photo experiment:
 
 :::{.callout-note}
 ## Hypotheses
 
-**1. Plant food (factor A).**
+**1. Layout (factor A).**
 
-$H_0$: There is no difference in means of heights of plants grown using different foods.
+$H_0$: The mean time on page is the same for both layouts.
 
-$H_1$: There is a difference in means of heights of plants grown using different foods.
+$H_1$: The mean time on page differs between the layouts.
 
-**2. Soil type (factor B).**
+**2. Photo style (factor B).**
 
-$H_0$: There is no difference in means of heights of plants grown in different soil types.
+$H_0$: The mean time on page is the same for both photo styles.
 
-$H_1$: There is a difference in means of heights of plants grown in different soil types.
+$H_1$: The mean time on page differs between the photo styles.
 
 **3. Interaction.**
 
-$H_0$: There is no interaction effect between type of plant food used and type of soil used on plant growth.
+$H_0$: Layout and photo style do not interact in their effect on time on page.
 
-$H_1$: There is an interaction effect between food type and soil type on plant growth.
+$H_1$: Layout and photo style interact in their effect on time on page.
 :::
 
 ---
 
 ## Table 12-5: Two-Way ANOVA Summary Table
 
-As with the one-way ANOVA, a between-group variance estimate and a within-group variance estimate are calculated, and an $F$ test is performed for each independent variable and for the interaction.
+Each of the three hypotheses gets its own $F$ test: its mean square divided by the within-group (error) mean square.
 
 :::{.callout-important}
 ## Table 12-5 — ANOVA Summary Table
@@ -999,11 +1000,11 @@ where $a$ is the number of levels of factor A, $b$ is the number of levels of fa
 :::{.callout-important}
 ## Mean Squares and $F$ Ratios
 
-$$MS_A = \frac{SS_A}{a-1} \qquad F_A = \frac{MS_A}{MS_W}, \quad d.f.N. = a-1, \ d.f.D. = ab(n-1)$$
+$$MS_A = \frac{SS_A}{a-1} \qquad F_A = \frac{MS_A}{MS_W}, \quad \text{d.f.N.} = a-1, \ \text{d.f.D.} = ab(n-1)$$
 
-$$MS_B = \frac{SS_B}{b-1} \qquad F_B = \frac{MS_B}{MS_W}, \quad d.f.N. = b-1, \ d.f.D. = ab(n-1)$$
+$$MS_B = \frac{SS_B}{b-1} \qquad F_B = \frac{MS_B}{MS_W}, \quad \text{d.f.N.} = b-1, \ \text{d.f.D.} = ab(n-1)$$
 
-$$MS_{A \times B} = \frac{SS_{A \times B}}{(a-1)(b-1)} \qquad F_{A \times B} = \frac{MS_{A \times B}}{MS_W}, \quad d.f.N. = (a-1)(b-1), \ d.f.D. = ab(n-1)$$
+$$MS_{A \times B} = \frac{SS_{A \times B}}{(a-1)(b-1)} \qquad F_{A \times B} = \frac{MS_{A \times B}}{MS_W}, \quad \text{d.f.N.} = (a-1)(b-1), \ \text{d.f.D.} = ab(n-1)$$
 
 $$MS_W = \frac{SS_W}{ab(n-1)}$$
 :::
@@ -1015,15 +1016,15 @@ $$MS_W = \frac{SS_W}{ab(n-1)}$$
 :::{.callout-important}
 ## Assumptions
 
-1. The populations from which the samples were obtained must be normally or approximately normally distributed.
-2. The samples must be independent.
-3. The variances of the populations from which the samples were selected must be equal.
-4. **The groups must be equal in sample size.**
+1. Each population is normal, or approximately normal.
+2. The samples are independent.
+3. The populations have equal variances.
+4. **Every group has the same sample size.**
 :::
 
-The assumptions are the same as those for the one-way ANOVA **except for sample size** — the two-way ANOVA requires equal group sizes. The two-way analysis of variance follows the same five-step hypothesis-testing procedure.
+These match the one-way assumptions **except the last one**: this two-way ANOVA needs equal group sizes. The test follows the usual five steps.
 
-The computational procedure for the sums of squares is quite lengthy; it is omitted in Example 12-6 and only the two-way ANOVA summary table is shown.
+Computing the sums of squares by hand is long, so Example 12-6 starts from the sums of squares that software reports.
 
 ---
 
@@ -1032,14 +1033,16 @@ The computational procedure for the sums of squares is quite lengthy; it is omit
 :::{.callout-warning}
 ## Picking Rate by Method and Shift
 
-An operations manager at a Taoyuan fulfilment centre wishes to see whether the picking method used and the shift worked have any effect on picking productivity. Two picking methods, handheld scanner and voice picking, will be used, and two shifts, day and night, will be used with each method. There will be two pickers in each group, for a total of eight pickers. The number of cartons picked per hour is recorded. Using a two-way analysis of variance, determine if there is an interactive effect, an effect due to the picking method, and an effect due to the shift. Use $\alpha = 0.05$.
+A fulfilment centre in Taoyuan compares two picking methods (handheld scanner, voice picking) on two shifts (day, night). Three pickers are assigned at random to each method–shift combination, 12 pickers in all, and each picker's cartons per hour are recorded. At $\alpha = 0.05$, use a two-way ANOVA to test for a method effect, a shift effect and an interaction effect.
 
 ```
 Method        Day shift   Night shift
-Scanner          26.6         29.7
-                 25.4         28.3
-Voice            33.1         25.7
-                 31.9         24.3
+Scanner          58           41
+                 59           44
+                 63           47
+Voice            51           53
+                 50           57
+                 55           58
 ```
 
 *(hypothetical data)*
@@ -1056,19 +1059,19 @@ Voice            33.1         25.7
 
 | Source | Sum of squares | d.f. | Mean square | F |
 |--------|----------------|------|-------------|---|
-| Method (A) | 3.125 | | | |
-| Shift (B) | 10.125 | | | |
-| Interaction ($A \times B$) | 55.125 | | | |
-| Within (error) | 3.400 | | | |
-| Total | 71.775 | | | |
+| Method (A) | 12.000 | | | |
+| Shift (B) | 108.000 | | | |
+| Interaction ($A \times B$) | 300.000 | | | |
+| Within (error) | 60.000 | | | |
+| Total | 480.000 | | | |
 
 **Step 1.** State the hypotheses.
 
-*Picking methods.* $H_0$: There is no difference between the means of the picking rates for the two methods. $H_1$: There is a difference.
+*Method.* $H_0$: The two methods have the same mean picking rate. $H_1$: The means differ.
 
-*Shifts worked.* $H_0$: There is no difference between the means of the picking rates for the day shift and the night shift. $H_1$: There is a difference.
+*Shift.* $H_0$: The day and night shifts have the same mean picking rate. $H_1$: The means differ.
 
-*Interaction.* $H_0$: There is no interaction effect between the picking method used and the shift worked on the picking rate. $H_1$: There is an interaction effect.
+*Interaction.* $H_0$: Method and shift do not interact in their effect on the picking rate. $H_1$: They interact.
 :::
 
 ---
@@ -1080,18 +1083,18 @@ Voice            33.1         25.7
 
 **Step 2 — find the critical values for each $F$ test**
 
-Each factor has two levels, so $a = 2$, $b = 2$ and $n = 2$.
+Each factor has two levels and each group has three pickers, so $a = 2$, $b = 2$ and $n = 3$.
 
-$$\text{Factor A: } d.f.N. = a-1 = 1 \qquad \text{Factor B: } d.f.N. = b-1 = 1$$
-$$\text{Interaction: } d.f.N. = (a-1)(b-1) = 1 \qquad \text{Within (error): } d.f.D. = ab(n-1) = 2 \cdot 2(2-1) = 4$$
+$$\text{Factor A: } \text{d.f.N.} = a-1 = 1 \qquad \text{Factor B: } \text{d.f.N.} = b-1 = 1$$
+$$\text{Interaction: } \text{d.f.N.} = (a-1)(b-1) = 1 \qquad \text{Within (error): } \text{d.f.D.} = ab(n-1) = 2 \cdot 2(3-1) = 8$$
 
-With $\alpha = 0.05$, $d.f.N. = 1$ and $d.f.D. = 4$, all three critical values are **7.71**.
+With $\alpha = 0.05$, $\text{d.f.N.} = 1$ and $\text{d.f.D.} = 8$, all three critical values are **5.32**.
 
 ```{r e12-6-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
-qf(0.95, df1 = 1, df2 = 4)   # Table A-7 rounds this value to 7.71
+qf(0.95, df1 = 1, df2 = 8)   # Table A-7 rounds this value to 5.32
 ```
 
-*Note.* If the factors have different numbers of levels, the critical values will not all be the same. For a factor A with 3 levels and a factor B with 4 levels and 2 subjects per group, $d.f.N. = 2$, $3$ and $6$ respectively and $d.f.D. = 3 \cdot 4(2-1) = 12$.
+*Note.* When the factors have different numbers of levels, the three critical values differ. With 3 levels of A, 2 levels of B and 4 subjects per group, $\text{d.f.N.} = 2$, $1$ and $2$, and $\text{d.f.D.} = 3 \cdot 2(4-1) = 18$.
 :::
 
 ---
@@ -1103,10 +1106,10 @@ qf(0.95, df1 = 1, df2 = 4)   # Table A-7 rounds this value to 7.71
 
 **Step 3 — complete the summary table**
 
-$$MS_A = \frac{3.125}{2-1} = 3.125 \qquad MS_B = \frac{10.125}{2-1} = 10.125$$
-$$MS_{A \times B} = \frac{55.125}{(2-1)(2-1)} = 55.125 \qquad MS_W = \frac{3.400}{4} = 0.850$$
+$$MS_A = \frac{12}{2-1} = 12 \qquad MS_B = \frac{108}{2-1} = 108$$
+$$MS_{A \times B} = \frac{300}{(2-1)(2-1)} = 300 \qquad MS_W = \frac{60}{8} = 7.5$$
 
-$$F_A = \frac{3.125}{0.850} = 3.676 \qquad F_B = \frac{10.125}{0.850} = 11.912 \qquad F_{A \times B} = \frac{55.125}{0.850} = 64.853$$
+$$F_A = \frac{12}{7.5} = 1.600 \qquad F_B = \frac{108}{7.5} = 14.400 \qquad F_{A \times B} = \frac{300}{7.5} = 40.000$$
 :::
 
 ---
@@ -1120,15 +1123,15 @@ $$F_A = \frac{3.125}{0.850} = 3.676 \qquad F_B = \frac{10.125}{0.850} = 11.912 \
 
 | Source | Sum of squares | d.f. | Mean square | F |
 |--------|----------------|------|-------------|---|
-| Method (A) | 3.125 | 1 | 3.125 | 3.676 |
-| Shift (B) | 10.125 | 1 | 10.125 | 11.912 |
-| Interaction ($A \times B$) | 55.125 | 1 | 55.125 | 64.853 |
-| Within (error) | 3.400 | 4 | 0.850 | |
-| Total | 71.775 | 7 | | |
+| Method (A) | 12.000 | 1 | 12.000 | 1.600 |
+| Shift (B) | 108.000 | 1 | 108.000 | 14.400 |
+| Interaction ($A \times B$) | 300.000 | 1 | 300.000 | 40.000 |
+| Within (error) | 60.000 | 8 | 7.500 | |
+| Total | 480.000 | 11 | | |
 
-**Step 4.** Make the decision. Since $F_B = 11.912$ and $F_{A \times B} = 64.853$ are greater than the critical value 7.71, the null hypotheses concerning the shift worked and the interaction effect should be rejected; $F_A = 3.676$ is smaller than 7.71, so the null hypothesis for the picking method is not rejected. Since the interaction effect is statistically significant, **no decision should be made about the shift effect without further investigation**.
+**Step 4.** $F_B = 14.400$ and $F_{A \times B} = 40.000$ exceed 5.32, so reject $H_0$ for the shift and for the interaction. $F_A = 1.600 < 5.32$, so do not reject $H_0$ for the method. Because the interaction is significant, the shift effect **should not be described without saying which method is used**.
 
-**Step 5.** Summarize the results. Since the null hypothesis for the interaction effect was rejected, it can be concluded that the combination of picking method and shift does affect the picking rate.
+**Step 5.** The picking rate depends on the combination of method and shift: scanners do better on the day shift, voice picking on the night shift.
 :::
 
 ---
@@ -1142,9 +1145,9 @@ $$F_A = \frac{3.125}{0.850} = 3.676 \qquad F_B = \frac{10.125}{0.850} = 11.912 \
 
 ```{r e12-6-2, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 picking <- data.frame(
-  cartons_per_hour = c(26.6, 25.4, 29.7, 28.3, 33.1, 31.9, 25.7, 24.3),
-  method = rep(c("Scanner", "Voice"), each = 4),
-  shift  = rep(c("Day", "Day", "Night", "Night"), times = 2)
+  cartons_per_hour = c(58, 59, 63, 41, 44, 47, 51, 50, 55, 53, 57, 58),
+  method = rep(c("Scanner", "Voice"), each = 6),
+  shift  = rep(c("Day", "Night"), each = 3, times = 2)
 )
 
 summary(aov(cartons_per_hour ~ method * shift, data = picking))
@@ -1160,7 +1163,7 @@ summary(aov(cartons_per_hour ~ method * shift, data = picking))
 
 **Prepare data** — the cell means
 
-Each cell mean is the average of the two pickers assigned to that treatment group.
+Each cell mean is the average of the three pickers assigned to that treatment group.
 
 ```{r e12-6-3, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 cell_means <- aggregate(cartons_per_hour ~ method + shift,
@@ -1176,15 +1179,15 @@ cell_means
 :::{.callout-tip}
 ## Solution
 
-**Output figure** — Figure 12-6, the graph of the means
+**Output figure** — the graph of the cell means
 
 ```{r e12-6-4, echo=T, warning=FALSE, out.width="70%", fig.align='center', fig.height=3.2}
 ggplot(cell_means, aes(shift, cartons_per_hour,
                        color = method, group = method)) +
   geom_line() +
   geom_point() +
-  labs(title = "Graph of the Means of the Variables in Example 12-6",
-       x = "Shift", y = "Mean cartons per hour")
+  labs(title = "Example 12-6: Cell Means",
+       x = "Shift", y = "Mean cartons per hour", color = "Method")
 ```
 
 The lines **cross**, so the interaction is a **disordinal** interaction.
@@ -1194,35 +1197,34 @@ The lines **cross**, so the interaction is a **disordinal** interaction.
 
 ## Interpreting the Interaction
 
-To interpret the results of a two-way analysis of variance, researchers suggest drawing a graph, plotting the means of each group, analyzing the graph, and interpreting the results.
+To read a two-way ANOVA, plot the cell means: put one factor on the horizontal axis and draw one line for each level of the other factor.
 
 :::{.callout-important}
 ## Rules for Reading an Interaction Plot
 
 | Pattern of the lines | Interaction | How to interpret the main effects |
 |----------------------|-------------|-----------------------------------|
-| Lines **cross** each other and the interaction $F$ is significant | **Disordinal** interaction (Figure 12-6) | Do **not** interpret the main effects without considering the interaction effect |
-| Lines **do not cross** and are **not parallel**, interaction $F$ significant | **Ordinal** interaction (Figure 12-7) | The main effects **can** be interpreted independently of each other |
-| Lines are **parallel** or approximately parallel, interaction $F$ not significant | **No** interaction (Figure 12-8) | The main effects can be interpreted independently |
+| Lines **cross**, interaction $F$ significant | **Disordinal** interaction (panel a) | Do **not** interpret the main effects on their own |
+| Lines **do not cross** but are **not parallel**, interaction $F$ significant | **Ordinal** interaction (panel b) | The main effects **can** be interpreted, with care |
+| Lines **parallel** or nearly so, interaction $F$ not significant | **No** interaction (panel c) | Interpret each main effect on its own |
 :::
 
-If there is no significant interaction effect, the main effects can be interpreted independently; however, if there is a significant interaction effect, the main effects must be interpreted cautiously, if at all.
+In short: check the interaction first. A significant interaction limits what the main effects can tell you.
 
 ---
 
 ## Interaction Patterns in R
 
-**Prepare data** — the three patterns of Figures 12-6, 12-7 and 12-8
+**Prepare data** — three patterns of cell means
 
 ```{r s12-3-1, echo=T, warning=FALSE, out.width="80%", fig.align='center'}
 patterns <- data.frame(
-  pattern   = rep(c("Fig. 12-6: Disordinal", "Fig. 12-7: Ordinal",
-                    "Fig. 12-8: No interaction"), each = 4),
+  pattern   = rep(c("(a) Disordinal", "(b) Ordinal", "(c) No interaction"), each = 4),
   method    = rep(c("Scanner", "Scanner", "Voice", "Voice"), times = 3),
   shift     = rep(c("Day", "Night"), times = 6),
-  mean_rate = c(26.0, 29.0, 32.5, 25.0,
-                26.0, 29.0, 30.0, 31.5,
-                26.0, 29.0, 30.0, 33.0)
+  mean_rate = c(60, 44, 52, 56,
+                60, 50, 52, 48,
+                60, 50, 52, 42)
 )
 ```
 
@@ -1238,7 +1240,7 @@ ggplot(patterns, aes(shift, mean_rate, color = method, group = method)) +
   geom_point() +
   facet_wrap(~ pattern) +
   labs(title = "Crossing, Ordinal and Parallel Patterns",
-       x = "Shift", y = "Mean cartons per hour")
+       x = "Shift", y = "Mean cartons per hour", color = "Method")
 ```
 
 ---
@@ -1248,7 +1250,7 @@ ggplot(patterns, aes(shift, mean_rate, color = method, group = method)) +
 :::{.callout-warning}
 ## Caution
 
-Example 12-6 was a $2 \times 2$ two-way analysis of variance, since each independent variable had two levels. For other designs, such as a $3 \times 2$ or a $4 \times 3$ ANOVA, interpretation of the results can be quite complicated. Procedures using tests such as the Tukey and Scheffé tests for analyzing the cell means exist and are similar to the tests shown for the one-way ANOVA, but they are **beyond the scope of this textbook**. Many other designs, such as three-factor designs and repeated-measure designs, are also beyond the scope of this book.
+Example 12-6 is a $2 \times 2$ design. Larger designs, such as $3 \times 2$ or $4 \times 3$, are harder to interpret; follow-up tests on the cell means (Tukey- and Scheffé-type procedures) exist but are **not covered here**, and neither are three-factor or repeated-measures designs.
 :::
 
 ## Important Terms
@@ -1268,7 +1270,7 @@ $$\bar{X}_{GM} = \frac{\sum X}{N} \qquad F = \frac{s_B^2}{s_W^2}$$
 
 $$s_B^2 = \frac{\sum n_i (\bar{X}_i - \bar{X}_{GM})^2}{k-1} \qquad s_W^2 = \frac{\sum (n_i - 1)s_i^2}{\sum (n_i - 1)}$$
 
-$$d.f.N. = k - 1 \qquad d.f.D. = N - k \qquad N = n_1 + n_2 + \cdots + n_k$$
+$$\text{d.f.N.} = k - 1 \qquad \text{d.f.D.} = N - k \qquad N = n_1 + n_2 + \cdots + n_k$$
 :::
 
 ---
@@ -1278,11 +1280,11 @@ $$d.f.N. = k - 1 \qquad d.f.D. = N - k \qquad N = n_1 + n_2 + \cdots + n_k$$
 :::{.callout-important}
 ## Formulas for the Scheffé, Tukey and Bonferroni Tests
 
-$$F_S = \frac{(\bar{X}_i - \bar{X}_j)^2}{s_W^2 \left[ (1/n_i) + (1/n_j) \right]} \qquad \text{and} \qquad F' = (k-1)(C.V.)$$
+$$F_S = \frac{(\bar{X}_i - \bar{X}_j)^2}{s_W^2 \left[ (1/n_i) + (1/n_j) \right]} \qquad \text{and} \qquad F' = (k-1)(\text{C.V.})$$
 
-$$q = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 / n}}, \qquad d.f.N. = k \ \text{ and } \ d.f.D. = \text{degrees of freedom for } s_W^2$$
+$$q = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 / n}}, \qquad \text{Table A-9 with } k \text{ means and } v = N - k$$
 
-$$t = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 \left( \dfrac{1}{n_i} + \dfrac{1}{n_j} \right)}} \qquad \text{with } d.f. = N - k$$
+$$t = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 \left( \dfrac{1}{n_i} + \dfrac{1}{n_j} \right)}} \qquad \text{with } \text{d.f.} = N - k$$
 :::
 
 ---
@@ -1292,11 +1294,11 @@ $$t = \frac{\bar{X}_i - \bar{X}_j}{\sqrt{s_W^2 \left( \dfrac{1}{n_i} + \dfrac{1}
 :::{.callout-important}
 ## Formulas for the Two-Way ANOVA
 
-$$MS_A = \frac{SS_A}{a-1} \qquad F_A = \frac{MS_A}{MS_W} \qquad d.f.N. = a-1, \ d.f.D. = ab(n-1)$$
+$$MS_A = \frac{SS_A}{a-1} \qquad F_A = \frac{MS_A}{MS_W} \qquad \text{d.f.N.} = a-1, \ \text{d.f.D.} = ab(n-1)$$
 
-$$MS_B = \frac{SS_B}{b-1} \qquad F_B = \frac{MS_B}{MS_W} \qquad d.f.N. = b-1, \ d.f.D. = ab(n-1)$$
+$$MS_B = \frac{SS_B}{b-1} \qquad F_B = \frac{MS_B}{MS_W} \qquad \text{d.f.N.} = b-1, \ \text{d.f.D.} = ab(n-1)$$
 
-$$MS_{A \times B} = \frac{SS_{A \times B}}{(a-1)(b-1)} \qquad F_{A \times B} = \frac{MS_{A \times B}}{MS_W} \qquad d.f.N. = (a-1)(b-1)$$
+$$MS_{A \times B} = \frac{SS_{A \times B}}{(a-1)(b-1)} \qquad F_{A \times B} = \frac{MS_{A \times B}}{MS_W} \qquad \text{d.f.N.} = (a-1)(b-1)$$
 
 $$MS_W = \frac{SS_W}{ab(n-1)}$$
 :::
@@ -1304,12 +1306,12 @@ $$MS_W = \frac{SS_W}{ab(n-1)}$$
 ## Key Takeaways
 
 1. The $F$ test can compare **three or more means**; the technique is called the **analysis of variance (ANOVA)**. Multiple $t$ tests are not used because they ignore the other means, inflate the type I error rate, and grow rapidly in number.
-2. ANOVA uses two estimates of the population variance: the **between-group variance** $s_B^2$ (the variance of the sample means) and the **within-group variance** $s_W^2$ (the overall variance of all the values). The test statistic is $F = s_B^2 / s_W^2$, with $d.f.N. = k-1$ and $d.f.D. = N-k$, and the test is always right-tailed.
+2. ANOVA uses two estimates of the population variance: the **between-group variance** $s_B^2$ (the variance of the sample means) and the **within-group variance** $s_W^2$ (the pooled variance inside the groups). The test statistic is $F = s_B^2 / s_W^2$, with $\text{d.f.N.} = k-1$ and $\text{d.f.D.} = N-k$, and the test is always right-tailed.
 3. When there is no significant difference among the means, the two estimates are approximately equal and $F$ is close to 1; when a difference exists, $s_B^2$ is much larger and $F$ is significant.
 
 ## Key Takeaways
 
-4. A significant $F$ says only that **at least one mean differs**; the **Scheffé**, **Tukey** and **Bonferroni** tests locate the difference. Use Tukey when the sample sizes are equal and Scheffé when they differ; the Scheffé critical value is $F' = (k-1)(C.V.)$ and the Bonferroni P-value is multiplied by $_kC_2$.
+4. A significant $F$ says only that **at least one mean differs**; the **Scheffé**, **Tukey** and **Bonferroni** tests locate the difference. Use Tukey when the sample sizes are equal and Scheffé when they differ; the Scheffé critical value is $F' = (k-1)(\text{C.V.})$ and the Bonferroni P-value is multiplied by ${}_kC_2$.
 5. The **two-way ANOVA** tests the effects of **two independent variables** and their **interaction** on one dependent variable, and requires equal group sizes.
 6. If the interaction is significant and the lines in the interaction plot **cross**, the interaction is **disordinal** and the main effects must not be interpreted on their own; if the lines do not cross, the interaction is **ordinal** and the main effects may be interpreted independently; **parallel** lines indicate no interaction.
 

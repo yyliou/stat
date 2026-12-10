@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="Yu-You Liou">
-  <meta name="dcterms.date" content="2026-10-08">
+  <meta name="dcterms.date" content="2026-12-10">
   <title>Statistics</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -227,7 +227,7 @@ Yu-You Liou
     </div>
 </div>
 
-  <p class="date">2026-10-08</p>
+  <p class="date">2026-12-10</p>
 </section>
 <section id="overview" class="slide level2">
 <h2>Overview</h2>
@@ -292,14 +292,14 @@ Yu-You Liou
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>Draw a scatter plot for a set of ordered pairs.</li>
-<li>Compute the correlation coefficient.</li>
-<li>Test the hypothesis <span class="math inline">H_0: \rho = 0</span>.</li>
-<li>Compute the equation of the regression line.</li>
-<li>Compute the coefficient of determination.</li>
+<li>Draw and read a scatter plot of paired data.</li>
+<li>Compute and interpret the correlation coefficient <span class="math inline">r</span>.</li>
+<li>Test whether a correlation is significant (<span class="math inline">H_0: \rho = 0</span>).</li>
+<li>Find the equation of the least-squares regression line and use it to predict.</li>
+<li>Compute and interpret the coefficient of determination <span class="math inline">r^2</span>.</li>
 <li>Compute the standard error of the estimate.</li>
-<li>Find a prediction interval.</li>
-<li>Be familiar with the concept of multiple regression.</li>
+<li>Build a prediction interval for <span class="math inline">y</span>.</li>
+<li>Read the output of a multiple regression with two independent variables.</li>
 </ol>
 </div>
 </div>
@@ -307,7 +307,7 @@ Yu-You Liou
 </section>
 <section id="four-questions-this-chapter-answers" class="slide level2">
 <h2>Four Questions This Chapter Answers</h2>
-<p>Correlation and regression analysis are part of <strong>inferential statistics</strong>: they decide whether a relationship exists between two or more numerical variables and describe it.</p>
+<p>Does spending more on advertising bring more orders? Do later deliveries earn lower ratings? Correlation and regression use sample data to study such questions about two (or more) numerical variables.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -318,10 +318,10 @@ Yu-You Liou
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>Are two or more variables linearly related?</li>
-<li>If so, what is the strength of the relationship?</li>
-<li>What type of relationship exists?</li>
-<li>What kind of predictions can be made from the relationship?</li>
+<li>Is there a linear relationship between the variables?</li>
+<li>How strong is it?</li>
+<li>Is it positive or negative?</li>
+<li>How well can one variable be predicted from the other?</li>
 </ol>
 </div>
 </div>
@@ -344,12 +344,12 @@ Yu-You Liou
 <p><strong>Independent and Dependent Variables</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>independent variable</strong> is the variable in regression that can be controlled or manipulated; it is designated <span class="math inline">x</span> and is also called the <strong>explanatory variable</strong>.</p>
-<p>The <strong>dependent variable</strong> is the variable in regression that cannot be controlled or manipulated; it is designated <span class="math inline">y</span> and is also called the <strong>response variable</strong>.</p>
+<p>The <strong>independent (explanatory) variable</strong> <span class="math inline">x</span> is the one used to explain or predict; often it can be set or controlled, such as an advertising budget.</p>
+<p>The <strong>dependent (response) variable</strong> <span class="math inline">y</span> is the outcome being explained or predicted, such as the number of orders.</p>
 </div>
 </div>
 </div>
-<p>The choice of <span class="math inline">x</span> and <span class="math inline">y</span> is not always clear-cut. Age can reasonably be taken to affect blood pressure, but for the attitudes of husbands and wives on the same issue the researcher may assign the roles arbitrarily.</p>
+<p>The roles are not always obvious. Delivery delay plausibly affects a customer’s rating, so delay is <span class="math inline">x</span>. For two exam scores of the same students, either one could be called <span class="math inline">x</span>.</p>
 </section>
 <section id="scatter-plots" class="slide level2">
 <h2>Scatter Plots</h2>
@@ -362,15 +362,15 @@ Yu-You Liou
 <p><strong>Scatter Plot</strong></p>
 </div>
 <div class="callout-content">
-<p>A <strong>scatter plot</strong> is a graph of the ordered pairs <span class="math inline">(x, y)</span> of numbers consisting of the independent variable <span class="math inline">x</span> and the dependent variable <span class="math inline">y</span>.</p>
+<p>A <strong>scatter plot</strong> shows each pair of values <span class="math inline">(x, y)</span> as one point.</p>
 </div>
 </div>
 </div>
-<p>The independent variable <span class="math inline">x</span> is plotted on the horizontal axis and the dependent variable <span class="math inline">y</span> on the vertical axis. The scales of the two variables may differ; the coordinates of the axes are set by the smallest and largest data values.</p>
+<p>Put <span class="math inline">x</span> on the horizontal axis and <span class="math inline">y</span> on the vertical axis. Each axis gets its own scale, chosen to cover the range of its data.</p>
 </section>
 <section id="types-of-relationships" class="slide level2">
 <h2>Types of Relationships</h2>
-<p>Researchers look for patterns in a scatter plot (Figure 10-1).</p>
+<p>A scatter plot usually shows one of four patterns.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -381,10 +381,10 @@ Yu-You Liou
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>Positive linear relationship</strong> — as <span class="math inline">x</span> increases, <span class="math inline">y</span> increases; the points form roughly a straight line rising from left to right.</li>
-<li><strong>Negative linear relationship</strong> — as <span class="math inline">x</span> increases, <span class="math inline">y</span> decreases; the points form roughly a straight line falling from left to right.</li>
-<li><strong>Curvilinear (nonlinear) relationship</strong> — the points follow a curve.</li>
-<li><strong>No relationship</strong> — no line or curve can be seen in the points.</li>
+<li><strong>Positive linear</strong> — the points rise from left to right along a rough straight line: larger <span class="math inline">x</span>, larger <span class="math inline">y</span>.</li>
+<li><strong>Negative linear</strong> — the points fall from left to right along a rough straight line: larger <span class="math inline">x</span>, smaller <span class="math inline">y</span>.</li>
+<li><strong>Curvilinear (nonlinear)</strong> — the points bend along a curve.</li>
+<li><strong>No relationship</strong> — the points show neither a line nor a curve.</li>
 </ul>
 </div>
 </div>
@@ -401,9 +401,9 @@ Yu-You Liou
 <p><strong>Drawing a Scatter Plot</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1</strong> Draw and label the <span class="math inline">x</span> and <span class="math inline">y</span> axes.</p>
-<p><strong>Step 2</strong> Plot each point on the graph.</p>
-<p><strong>Step 3</strong> Determine the type of relationship (if any) that exists for the variables.</p>
+<p><strong>Step 1</strong> Draw the axes and label them with the variable names.</p>
+<p><strong>Step 2</strong> Plot one point for each pair <span class="math inline">(x, y)</span>.</p>
+<p><strong>Step 3</strong> Describe the pattern: positive, negative, curved, or none.</p>
 </div>
 </div>
 </div>
@@ -439,7 +439,7 @@ Orders, y      200    180    235    265    270    350</code></pre>
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1 — draw and label the axes; Step 2 — plot each point (Figure 10-2)</strong></p>
+<p><strong>Step 1 — draw and label the axes; Step 2 — plot each point</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>ad_spend <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">50</span>, <span class="dv">60</span>, <span class="dv">70</span>)</span>
 <span id="cb2-2"><a href=""></a>orders   <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">180</span>, <span class="dv">235</span>, <span class="dv">265</span>, <span class="dv">270</span>, <span class="dv">350</span>)</span>
@@ -493,7 +493,7 @@ Customer rating, y       94     84     86     80     78     68     70</code></pr
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1 — draw and label the axes; Step 2 — plot each point (Figure 10-3)</strong></p>
+<p><strong>Step 1 — draw and label the axes; Step 2 — plot each point</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>days_late <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">7</span>)</span>
 <span id="cb4-2"><a href=""></a>rating    <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">94</span>, <span class="dv">84</span>, <span class="dv">86</span>, <span class="dv">80</span>, <span class="dv">78</span>, <span class="dv">68</span>, <span class="dv">70</span>)</span>
@@ -547,7 +547,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1 — draw and label the axes; Step 2 — plot each point (Figure 10-4)</strong></p>
+<p><strong>Step 1 — draw and label the axes; Step 2 — plot each point</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a>years_operating <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">14</span>)</span>
 <span id="cb6-2"><a href=""></a>growth_rate     <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">12</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">10</span>, <span class="dv">9</span>, <span class="dv">11</span>)</span>
@@ -572,7 +572,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </section>
 <section id="correlation" class="slide level2">
 <h2>Correlation</h2>
-<p>Statisticians use a measure called the <strong>correlation coefficient</strong> to determine the strength of the linear relationship between two variables. There are several types of correlation coefficients.</p>
+<p>A scatter plot shows a pattern; the <strong>correlation coefficient</strong> puts a number on it.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -582,12 +582,12 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>Population and Sample Correlation Coefficients</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>population correlation coefficient</strong>, denoted by the Greek letter <span class="math inline">\rho</span>, is the correlation computed by using all possible pairs of data values <span class="math inline">(x, y)</span> taken from a population.</p>
-<p>The <strong>linear correlation coefficient</strong> computed from the sample data measures the strength and direction of a linear relationship between two quantitative variables. The symbol for the sample correlation coefficient is <span class="math inline">r</span>.</p>
+<p>The <strong>sample correlation coefficient</strong> <span class="math inline">r</span> measures the direction and strength of the linear relationship between two quantitative variables in a sample.</p>
+<p>The <strong>population correlation coefficient</strong> <span class="math inline">\rho</span> (Greek rho) is the same measure computed from every pair in the population. <span class="math inline">r</span> is used to estimate and test <span class="math inline">\rho</span>.</p>
 </div>
 </div>
 </div>
-<p>The correlation coefficient of this section is the <strong>Pearson product moment correlation coefficient (PPMC)</strong>, named after Karl Pearson.</p>
+<p>The version used here is the <strong>Pearson product moment correlation coefficient (PPMC)</strong>, named after Karl Pearson.</p>
 </section>
 <section id="range-of-values-for-r" class="slide level2">
 <h2>Range of Values for <span class="math inline">r</span></h2>
@@ -597,7 +597,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Interpreting the Value of <span class="math inline">r</span> (Figure 10-5)</strong></p>
+<p><strong>Interpreting the Value of <span class="math inline">r</span></strong></p>
 </div>
 <div class="callout-content">
 <p>The range of the linear correlation coefficient is from <span class="math inline">-1</span> to <span class="math inline">+1</span>.</p>
@@ -623,11 +623,11 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>The correlation coefficient is a <strong>unitless</strong> measure.</li>
-<li>The value of <span class="math inline">r</span> will always be between <span class="math inline">-1</span> and <span class="math inline">+1</span> inclusively, that is, <span class="math inline">-1 \leq r \leq 1</span>.</li>
-<li>If the values of <span class="math inline">x</span> and <span class="math inline">y</span> are <strong>interchanged</strong>, the value of <span class="math inline">r</span> will be unchanged.</li>
-<li>If the values of <span class="math inline">x</span> and/or <span class="math inline">y</span> are converted to a <strong>different scale</strong>, the value of <span class="math inline">r</span> will be unchanged.</li>
-<li>The value of <span class="math inline">r</span> is <strong>sensitive to outliers</strong> and can change dramatically if they are present in the data.</li>
+<li><span class="math inline">r</span> has <strong>no units</strong>.</li>
+<li><span class="math inline">r</span> always lies between <span class="math inline">-1</span> and <span class="math inline">+1</span>: <span class="math inline">-1 \leq r \leq 1</span>.</li>
+<li><strong>Swapping</strong> <span class="math inline">x</span> and <span class="math inline">y</span> does not change <span class="math inline">r</span>.</li>
+<li><strong>Changing units</strong> (NT$ to thousands of NT$, km to miles) does not change <span class="math inline">r</span>.</li>
+<li><span class="math inline">r</span> is <strong>sensitive to outliers</strong>: a single unusual point can change it a lot.</li>
 </ol>
 </div>
 </div>
@@ -645,14 +645,14 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>The sample is a <strong>random sample</strong>.</li>
-<li>The data pairs fall <strong>approximately on a straight line</strong> and are measured at the <strong>interval or ratio</strong> level.</li>
-<li>The variables have a <strong>bivariate normal distribution</strong>: given any specific value of <span class="math inline">x</span>, the <span class="math inline">y</span> values are normally distributed; and given any specific value of <span class="math inline">y</span>, the <span class="math inline">x</span> values are normally distributed.</li>
+<li>The pairs are a <strong>random sample</strong>.</li>
+<li>Both variables are measured on an <strong>interval or ratio</strong> scale, and the points lie <strong>roughly along a straight line</strong>.</li>
+<li>The pairs follow a <strong>bivariate normal distribution</strong>: for each fixed <span class="math inline">x</span> the <span class="math inline">y</span> values are normal, and for each fixed <span class="math inline">y</span> the <span class="math inline">x</span> values are normal.</li>
 </ol>
 </div>
 </div>
 </div>
-<p>In this book the assumptions are assumed to be met in the exercises; in other situations you must check them before proceeding.</p>
+<p>The examples assume these conditions; with real data, check them first.</p>
 </section>
 <section id="formula-for-the-linear-correlation-coefficient" class="slide level2">
 <h2>Formula for the Linear Correlation Coefficient</h2>
@@ -683,9 +683,9 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <p><strong>Finding the Value of the Linear Correlation Coefficient</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1</strong> Make a table with columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">xy</span>, <span class="math inline">x^2</span>, <span class="math inline">y^2</span>.</p>
-<p><strong>Step 2</strong> Place the values of <span class="math inline">x</span> and <span class="math inline">y</span> in the first two columns. Multiply each <span class="math inline">x</span> value by the corresponding <span class="math inline">y</span> value and place the products in the <span class="math inline">xy</span> column. Square each <span class="math inline">x</span> value and each <span class="math inline">y</span> value and place them in the <span class="math inline">x^2</span> and <span class="math inline">y^2</span> columns. Find the sum of each column.</p>
-<p><strong>Step 3</strong> Substitute in the formula and find the value for <span class="math inline">r</span>.</p>
+<p><strong>Step 1</strong> Set up a table with columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">xy</span>, <span class="math inline">x^2</span>, <span class="math inline">y^2</span>.</p>
+<p><strong>Step 2</strong> Fill in each row and add up every column.</p>
+<p><strong>Step 3</strong> Put the five sums and <span class="math inline">n</span> into the formula for <span class="math inline">r</span>.</p>
 </div>
 </div>
 </div>
@@ -805,7 +805,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <div class="callout-content">
 <p><strong>Step 3 — substitute in the formula and solve for <span class="math inline">r</span></strong></p>
 <p><span class="math display">r = \frac{6(72{,}750) - (270)(1500)}{\sqrt{[6(13{,}900) - 270^2][6(393{,}250) - 1500^2]}} = \frac{31{,}500}{33{,}907.96} = 0.929</span></p>
-<p>The value of <span class="math inline">r</span> suggests a <strong>strong positive linear relationship</strong> between advertising spend and the number of orders: the more a product line spends on advertising, the more orders it takes.</p>
+<p>The value of <span class="math inline">r</span> indicates a <strong>strong positive linear relationship</strong>: product lines with larger advertising budgets tend to receive more orders.</p>
 </div>
 </div>
 </div>
@@ -974,7 +974,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 <pre><code>[1] -0.9503819</code></pre>
 </div>
 </div>
-<p>The value of <span class="math inline">r</span> suggests a <strong>strong negative linear relationship</strong>: the later a shipment arrives, the lower the rating the customer gives.</p>
+<p>The value of <span class="math inline">r</span> indicates a <strong>strong negative linear relationship</strong>: shipments that arrive later tend to receive lower ratings.</p>
 </div>
 </div>
 </div>
@@ -1124,7 +1124,7 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </section>
 <section id="the-significance-of-the-correlation-coefficient" class="slide level2">
 <h2>The Significance of the Correlation Coefficient</h2>
-<p>Since <span class="math inline">r</span> is computed from sample data, there are two possibilities when <span class="math inline">r</span> is not zero: either <span class="math inline">r</span> is high enough to conclude that a <strong>significant</strong> linear relationship exists, or the value of <span class="math inline">r</span> is <strong>due to chance</strong>.</p>
+<p>Even when <span class="math inline">\rho = 0</span>, a sample <span class="math inline">r</span> is rarely exactly zero. A test decides whether the sample <span class="math inline">r</span> is far enough from 0 to signal a real (<strong>significant</strong>) linear relationship, or small enough to be <strong>chance</strong>.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1155,10 +1155,10 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>The data are <strong>quantitative</strong> and are obtained from a <strong>simple random sample</strong>.</li>
-<li>The scatter plot shows that the data are <strong>approximately linearly related</strong>.</li>
-<li>There are <strong>no outliers</strong> in the data.</li>
-<li>The variables <span class="math inline">x</span> and <span class="math inline">y</span> must come from <strong>normally distributed populations</strong>.</li>
+<li>The pairs are <strong>quantitative</strong> data from a <strong>simple random sample</strong>.</li>
+<li>The scatter plot looks <strong>roughly linear</strong>.</li>
+<li>There are <strong>no outliers</strong>.</li>
+<li>Both <span class="math inline">x</span> and <span class="math inline">y</span> come from <strong>normal populations</strong>.</li>
 </ol>
 </div>
 </div>
@@ -1176,12 +1176,12 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho \neq 0</span></p>
-<p><span class="math inline">H_0</span> means that there is <strong>no correlation</strong> between the <span class="math inline">x</span> and <span class="math inline">y</span> variables in the population. <span class="math inline">H_1</span> means that there is a <strong>significant correlation</strong> between the variables in the population.</p>
-<p>You do not have to identify the claim here, since the question will always be whether there is a significant linear relationship between the variables.</p>
+<p><span class="math inline">H_0</span>: there is <strong>no linear correlation</strong> between <span class="math inline">x</span> and <span class="math inline">y</span> in the population. <span class="math inline">H_1</span>: there <strong>is</strong> a linear correlation.</p>
+<p>No claim needs to be marked: the question is always whether the linear relationship is significant.</p>
 </div>
 </div>
 </div>
-<p>When <span class="math inline">H_0</span> is rejected, <span class="math inline">r</span> differs significantly from <span class="math inline">0</span>; when <span class="math inline">H_0</span> is not rejected, <span class="math inline">r</span> is probably due to chance.</p>
+<p>Rejecting <span class="math inline">H_0</span> means <span class="math inline">r</span> is significantly different from 0; not rejecting it means the observed <span class="math inline">r</span> could easily be chance.</p>
 </section>
 <section id="the-t-test-for-the-correlation-coefficient" class="slide level2">
 <h2>The <span class="math inline">t</span> Test for the Correlation Coefficient</h2>
@@ -1195,11 +1195,11 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <p><span class="math display">t = r \sqrt{\frac{n-2}{1-r^2}}</span></p>
-<p>with degrees of freedom equal to <span class="math inline">n - 2</span>, where <span class="math inline">n</span> is the number of ordered pairs <span class="math inline">(x, y)</span>.</p>
+<p>with <span class="math inline">\text{d.f.} = n - 2</span>, where <span class="math inline">n</span> is the number of pairs <span class="math inline">(x, y)</span>.</p>
 </div>
 </div>
 </div>
-<p>The <strong>two-tailed</strong> critical values are used; they are found in <strong>Table A-5</strong>. Both variables <span class="math inline">x</span> and <span class="math inline">y</span> must come from normally distributed populations.</p>
+<p>Compare <span class="math inline">t</span> with the <strong>two-tailed</strong> critical values of <strong>Table A-5</strong>.</p>
 </section>
 <section id="example-10-7" class="slide level2">
 <h2>Example 10-7</h2>
@@ -1229,10 +1229,10 @@ Order growth, y (%)          9     12      7      8     10      9     11</code><
 </div>
 <div class="callout-content">
 <p><strong>Step 1</strong> State the hypotheses: <span class="math inline">H_0: \rho = 0</span> and <span class="math inline">H_1: \rho \neq 0</span>.</p>
-<p><strong>Step 2</strong> Find the critical values. Since <span class="math inline">\alpha = 0.05</span> and there are <span class="math inline">6 - 2 = 4</span> degrees of freedom, the critical values from Table A-5 are <span class="math inline">\pm 2.776</span> (Figure 10-7).</p>
+<p><strong>Step 2</strong> Find the critical values. Since <span class="math inline">\alpha = 0.05</span> and there are <span class="math inline">6 - 2 = 4</span> degrees of freedom, the critical values from Table A-5 are <span class="math inline">\pm 2.776</span>.</p>
 <p><strong>Step 3</strong> Compute the test statistic.</p>
 <p><span class="math display">t = r \sqrt{\frac{n-2}{1-r^2}} = 0.929\sqrt{\frac{6-2}{1-(0.929)^2}} = 5.02</span></p>
-<p><strong>Step 4</strong> Make the decision: <strong>reject the null hypothesis</strong>, since the test statistic falls in the critical region (Figure 10-8).</p>
+<p><strong>Step 4</strong> Make the decision: <strong>reject the null hypothesis</strong>, since the test statistic falls in the critical region.</p>
 <p><strong>Step 5</strong> Summarize the results: there is a <strong>significant relationship</strong> between advertising spend and the number of orders.</p>
 </div>
 </div>
@@ -1307,8 +1307,8 @@ sample estimates:
 <p><strong>Critical Values for the PPMC</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Table A-8</strong> gives the values of the correlation coefficient that are significant for a specific <span class="math inline">\alpha</span> level and a specific number of degrees of freedom. For <span class="math inline">\text{d.f.} = 7</span> and <span class="math inline">\alpha = 0.05</span> the table gives <span class="math inline">0.666</span>: any value of <span class="math inline">r</span> greater than <span class="math inline">+0.666</span> or less than <span class="math inline">-0.666</span> is significant, and <span class="math inline">H_0</span> is rejected (Figure 10-9).</p>
-<p>When Table A-8 is used, <strong>you need not compute the <span class="math inline">t</span> test statistic</strong>. Table A-8 is for <strong>two-tailed tests only</strong>.</p>
+<p><strong>Table A-8</strong> lists, for each d.f. and <span class="math inline">\alpha</span>, the smallest <span class="math inline">|r|</span> that is significant. With <span class="math inline">\text{d.f.} = 10</span> and <span class="math inline">\alpha = 0.05</span> the entry is <span class="math inline">0.576</span>, so <span class="math inline">H_0</span> is rejected when <span class="math inline">r &gt; 0.576</span> or <span class="math inline">r &lt; -0.576</span>.</p>
+<p>Table A-8 replaces the <span class="math inline">t</span> statistic: <strong>compare <span class="math inline">r</span> itself</strong> with the table value. It is for <strong>two-tailed</strong> tests.</p>
 </div>
 </div>
 </div>
@@ -1341,7 +1341,7 @@ sample estimates:
 </div>
 <div class="callout-content">
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho \neq 0</span></p>
-<p>The critical values from Table A-8 at <span class="math inline">\alpha = 0.05</span> with <span class="math inline">5</span> degrees of freedom are <span class="math inline">\pm 0.754</span>. Since <span class="math inline">0.135 &lt; 0.754</span>, the decision is <strong>do not reject the null hypothesis</strong> (Figure 10-10).</p>
+<p>The critical values from Table A-8 at <span class="math inline">\alpha = 0.05</span> with <span class="math inline">5</span> degrees of freedom are <span class="math inline">\pm 0.754</span>. Since <span class="math inline">0.135 &lt; 0.754</span>, the decision is <strong>do not reject the null hypothesis</strong>.</p>
 <p>Hence, there is <strong>not enough evidence</strong> to say that there is a significant relationship between the number of years a company has been in operation and its order growth. <em>(Note: the P-value is <span class="math inline">0.7734</span>.)</em></p>
 </div>
 </div>
@@ -1394,7 +1394,7 @@ sample estimates:
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho &gt; 0</span></p>
 <p>and for a hypothesized <strong>negative</strong> linear relationship,</p>
 <p><span class="math display">H_0: \rho = 0 \qquad H_1: \rho &lt; 0</span></p>
-<p>In these cases the <span class="math inline">t</span> test and the P-value test are one-tailed, and one-tailed versions of Table A-8 exist. In this book the examples and exercises involve two-tailed tests.</p>
+<p>The <span class="math inline">t</span> test then uses one tail, and one-tailed versions of Table A-8 exist. The examples in these slides are all two-tailed.</p>
 </div>
 </div>
 </div>
@@ -1410,13 +1410,13 @@ sample estimates:
 <p><strong>Possible Relationships Between Variables</strong></p>
 </div>
 <div class="callout-content">
-<p>When <span class="math inline">H_0</span> has been rejected for a specific <span class="math inline">\alpha</span> value, any of the following <strong>five</strong> possibilities can exist.</p>
+<p>A significant correlation can arise in <strong>five</strong> ways.</p>
 <ol type="1">
-<li>There is a <strong>direct cause-and-effect</strong> relationship: <span class="math inline">x</span> causes <span class="math inline">y</span> (water causes plants to grow, heat causes ice to melt).</li>
-<li>There is a <strong>reverse cause-and-effect</strong> relationship: <span class="math inline">y</span> causes <span class="math inline">x</span> (an extremely nervous person may crave coffee, rather than coffee causing nervousness).</li>
-<li>The relationship may be caused by a <strong>third variable</strong> (drowning deaths and soft-drink sales are both related to heat and humidity).</li>
-<li>There may be a <strong>complexity of interrelationships</strong> among many variables (high school and college grades are also tied to IQ, hours of study, motivation, age, instructors).</li>
-<li>The relationship may be <strong>coincidental</strong> (the rise in the number of people exercising and the rise in the number of people committing crimes).</li>
+<li><strong>Direct cause and effect</strong>: <span class="math inline">x</span> causes <span class="math inline">y</span> (running the air conditioner longer raises the electricity bill).</li>
+<li><strong>Reverse cause and effect</strong>: <span class="math inline">y</span> causes <span class="math inline">x</span> (busier stores hire more staff; the sales came first, not the staff).</li>
+<li><strong>A third variable</strong> drives both (ice-cream sales and sunburn cases both rise in hot weather).</li>
+<li><strong>Many variables intertwined</strong>, with no single cause (a household’s income and its electricity use are linked through house size, family size and appliances, which also affect one another).</li>
+<li><strong>Coincidence</strong> (over a decade, the number of bubble-tea shops and the number of electric-scooter registrations both grew).</li>
 </ol>
 </div>
 </div>
@@ -1433,9 +1433,9 @@ sample estimates:
 <p><strong>Caution</strong></p>
 </div>
 <div class="callout-content">
-<p>A third variable that is unknown to the researcher or not accounted for in the study is called a <strong>lurking variable</strong>. The researcher should try to identify such variables and control their influence.</p>
-<p>Even if the correlation between two variables is high, it <strong>does not necessarily mean causation</strong>.</p>
-<p>Be cautious when the data for one or both variables are <strong>averages</strong> rather than individual data. Using averages is not wrong, but the results cannot be generalized to individuals, since averaging smooths out the variability among individual values and can produce a <strong>higher correlation than actually exists</strong>.</p>
+<p>A third variable that the study did not measure, but that affects both <span class="math inline">x</span> and <span class="math inline">y</span>, is a <strong>lurking variable</strong>. Look for such variables and control for them where possible.</p>
+<p>A high correlation, on its own, <strong>does not establish causation</strong>.</p>
+<p>Be careful with <strong>averages</strong>: a correlation between, say, city-average income and city-average spending says little about individuals. Averaging removes person-to-person variation, so correlations based on averages are usually <strong>stronger than those for individuals</strong>.</p>
 </div>
 </div>
 </div>
@@ -1447,7 +1447,7 @@ sample estimates:
 </section>
 <section id="line-of-best-fit" class="slide level2">
 <h2>Line of Best Fit</h2>
-<p>If the value of the correlation coefficient is significant, the next step is to determine the equation of the <strong>regression line</strong>, the data’s <em>line of best fit</em>.</p>
+<p>Once a correlation is significant, the next step is to find the straight line that describes the relationship, the <strong>regression line</strong>.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1457,13 +1457,12 @@ sample estimates:
 <p><strong>Best Fit, Residuals and Least Squares</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Best fit</strong> means that the sum of the squares of the vertical distances from each point to the line is at a minimum.</p>
-<p>The difference between the actual value <span class="math inline">y</span> and the predicted value <span class="math inline">y'</span> (the vertical distance) is called a <strong>residual</strong> or a <em>predicted error</em>.</p>
-<p>The method used for making the residuals as small as possible is the <strong>method of least squares</strong>; the regression line is therefore also called the <strong>least squares regression line</strong>.</p>
+<p>For each point, the vertical gap between the observed <span class="math inline">y</span> and the value <span class="math inline">y'</span> on the line is a <strong>residual</strong> (prediction error).</p>
+<p>The <strong>least squares</strong> line is the line that makes the sum of the squared residuals as small as possible. It is the line of <strong>best fit</strong>, also called the <strong>least squares regression line</strong>.</p>
 </div>
 </div>
 </div>
-<p>Determining the regression line when <span class="math inline">r</span> is <strong>not</strong> significant, and then making predictions with it, is meaningless.</p>
+<p>If <span class="math inline">r</span> is <strong>not</strong> significant, a regression line is not worth using for prediction.</p>
 </section>
 <section id="determination-of-the-regression-line-equation" class="slide level2">
 <h2>Determination of the Regression Line Equation</h2>
@@ -1473,7 +1472,7 @@ sample estimates:
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Algebra Versus Statistics (Figure 10-13)</strong></p>
+<p><strong>Algebra Versus Statistics</strong></p>
 </div>
 <div class="callout-content">
 <p>In algebra the equation of a line is written <span class="math inline">y = mx + b</span>, where <span class="math inline">m</span> is the slope and <span class="math inline">b</span> is the <span class="math inline">y</span> intercept.</p>
@@ -1515,9 +1514,9 @@ sample estimates:
 <p><strong>Finding the Regression Line Equation</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1</strong> Make a table with columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">xy</span>, <span class="math inline">x^2</span>, <span class="math inline">y^2</span>.</p>
-<p><strong>Step 2</strong> Find the values of <span class="math inline">xy</span>, <span class="math inline">x^2</span> and <span class="math inline">y^2</span>, place them in the appropriate columns and sum each column.</p>
-<p><strong>Step 3</strong> When <span class="math inline">r</span> is significant, substitute in the formulas to find the values of <span class="math inline">a</span> and <span class="math inline">b</span> for the regression line equation <span class="math inline">y' = a + bx</span>.</p>
+<p><strong>Step 1</strong> Set up the same table as for <span class="math inline">r</span>: <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">xy</span>, <span class="math inline">x^2</span>, <span class="math inline">y^2</span>, with column sums.</p>
+<p><strong>Step 2</strong> Check that <span class="math inline">r</span> is significant.</p>
+<p><strong>Step 3</strong> Put the sums into the formulas for <span class="math inline">a</span> and <span class="math inline">b</span> and write <span class="math inline">y' = a + bx</span>.</p>
 </div>
 </div>
 </div>
@@ -1600,7 +1599,7 @@ sample estimates:
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Output figure (Figure 10-14)</strong></p>
+<p><strong>Output figure</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href=""></a><span class="fu">ggplot</span>(<span class="fu">data.frame</span>(ad_spend, orders), <span class="fu">aes</span>(ad_spend, orders)) <span class="sc">+</span></span>
 <span id="cb27-2"><a href=""></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
@@ -1667,7 +1666,7 @@ sample estimates:
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Compute in R and output the figure (Figure 10-15)</strong></p>
+<p><strong>Compute in R and output the figure</strong></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href=""></a>model_rating <span class="ot">&lt;-</span> <span class="fu">lm</span>(rating <span class="sc">~</span> days_late)</span>
 <span id="cb28-2"><a href=""></a><span class="fu">coef</span>(model_rating)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1703,8 +1702,8 @@ sample estimates:
 <p><strong>Two Properties</strong></p>
 </div>
 <div class="callout-content">
-<p>The sign of the correlation coefficient and the sign of the slope of the regression line are <strong>always the same</strong>: if <span class="math inline">r</span> is positive, <span class="math inline">b</span> is positive; if <span class="math inline">r</span> is negative, <span class="math inline">b</span> is negative. The numerators of the two formulas are identical and the denominators are always positive.</p>
-<p>The regression line <strong>always passes through the point <span class="math inline">(\bar{x}, \bar{y})</span></strong>, whose coordinates are the mean of the <span class="math inline">x</span> values and the mean of the <span class="math inline">y</span> values.</p>
+<p><span class="math inline">r</span> and <span class="math inline">b</span> <strong>always have the same sign</strong>: their formulas share the numerator, and both denominators are positive.</p>
+<p>The regression line <strong>always passes through <span class="math inline">(\bar{x}, \bar{y})</span></strong>, the point made of the two sample means.</p>
 </div>
 </div>
 </div>
@@ -1721,10 +1720,10 @@ sample estimates:
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>The points of the scatter plot fit the linear regression line reasonably well.</li>
-<li>The value of <span class="math inline">r</span> is <strong>significant</strong>.</li>
-<li>The value of a specific <span class="math inline">x</span> is <strong>not much beyond the observed <span class="math inline">x</span> values</strong> in the original data.</li>
-<li>If <span class="math inline">r</span> is <strong>not</strong> significant, then the best predicted value for a specific <span class="math inline">x</span> value is the <strong>mean of the <span class="math inline">y</span> values</strong> in the original data.</li>
+<li>The points lie reasonably close to the line.</li>
+<li><span class="math inline">r</span> is <strong>significant</strong>.</li>
+<li>The new <span class="math inline">x</span> is <strong>inside, or close to, the range of the observed <span class="math inline">x</span> values</strong>.</li>
+<li>If <span class="math inline">r</span> is <strong>not</strong> significant, predict with <span class="math inline">\bar{y}</span>, the mean of the observed <span class="math inline">y</span> values, whatever the <span class="math inline">x</span>.</li>
 </ol>
 </div>
 </div>
@@ -1738,13 +1737,13 @@ sample estimates:
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Three Assumptions (Figure 10-16)</strong></p>
+<p><strong>Three Assumptions</strong></p>
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>The sample is a <strong>random sample</strong>.</li>
-<li>For any specific value of the independent variable <span class="math inline">x</span>, the value of the dependent variable <span class="math inline">y</span> must be <strong>normally distributed about the regression line</strong>.</li>
-<li>The <strong>standard deviation of each of the dependent variables must be the same</strong> for each value of the independent variable, that is, <span class="math inline">\sigma_1 = \sigma_2 = \cdots = \sigma_n</span>.</li>
+<li>The data are a <strong>random sample</strong>.</li>
+<li>For each value of <span class="math inline">x</span>, the <span class="math inline">y</span> values are <strong>normally distributed around the regression line</strong>.</li>
+<li>That spread is <strong>the same for every <span class="math inline">x</span></strong>: <span class="math inline">\sigma_1 = \sigma_2 = \cdots = \sigma_n</span>.</li>
 </ol>
 </div>
 </div>
@@ -1786,7 +1785,7 @@ sample estimates:
 88 </code></pre>
 </div>
 </div>
-<p>Hence, an order that arrives 2 days late is predicted to receive a customer rating of about <strong>88</strong>. This is a <strong>point prediction</strong>: no degree of accuracy or confidence can be attached to it (see Section 10-3).</p>
+<p>An order that arrives 2 days late is predicted to receive a rating of about <strong>88</strong>. This single number is a <strong>point prediction</strong>; it says nothing about how accurate the prediction is (Section 10-3 adds an interval).</p>
 </div>
 </div>
 </div>
@@ -1802,7 +1801,7 @@ sample estimates:
 <p><strong>Marginal Change</strong></p>
 </div>
 <div class="callout-content">
-<p>The magnitude of the change in one variable when the other variable changes <strong>exactly 1 unit</strong> is called a <strong>marginal change</strong>. The value of the slope <span class="math inline">b</span> of the regression line equation represents the marginal change.</p>
+<p>The <strong>marginal change</strong> is how much the predicted <span class="math inline">y</span> changes when <span class="math inline">x</span> increases by <strong>one unit</strong>. It equals the slope <span class="math inline">b</span>.</p>
 <p>In <a href="#/example-10-10">Example 10-10</a>, <span class="math inline">b = -4</span>: for each additional day a shipment is late, the predicted customer rating falls by <span class="math inline">4</span> points, on average.</p>
 </div>
 </div>
@@ -1821,7 +1820,7 @@ sample estimates:
 <div class="callout-content">
 <p><strong>Extrapolation</strong>, or making predictions beyond the bounds of the data, must be interpreted cautiously.</p>
 <p>Suppose the regression of monthly revenue on store floor area is fitted from branches of 8 to 18 ping. Using that line to predict the revenue of a 60-ping flagship store assumes the same straight-line relationship holds far outside the range that was measured. It usually does not: a store that large draws on a different catchment, carries a different product mix, and faces costs the sample never saw.</p>
-<p>Predictions are based on present conditions or on the premise that present trends will continue. That assumption may or may not prove true in the future.</p>
+<p>Predicting the future also assumes that today’s relationship will continue, which may not happen.</p>
 </div>
 </div>
 </div>
@@ -1837,12 +1836,12 @@ sample estimates:
 <p><strong>Influential Points</strong></p>
 </div>
 <div class="callout-content">
-<p>A scatter plot should be checked for <strong>outliers</strong>: points that seem out of place compared with the other points. Outliers that affect the equation of the regression line are called <strong>influential points</strong> (or <em>influential observations</em>).</p>
-<p>An influential point tends to “pull” the regression line toward itself. To check, graph the regression line <strong>with</strong> the point and then <strong>without</strong> it; if the position of the line changes considerably, the point is influential. Points that are outliers in the <span class="math inline">x</span> direction tend to be influential.</p>
+<p>Check the scatter plot for <strong>outliers</strong>, points far from the overall pattern. An outlier that noticeably changes the regression line is an <strong>influential point</strong> (<em>influential observation</em>).</p>
+<p>To check, fit the line <strong>with</strong> and <strong>without</strong> the point. If the line moves a lot, the point is influential; it pulls the line toward itself. Points far out in the <span class="math inline">x</span> direction are the most likely to be influential.</p>
 </div>
 </div>
 </div>
-<p>Researchers use their judgment about whether to include influential observations, or collect additional data near that <span class="math inline">x</span> value.</p>
+<p>Whether to keep an influential point is a judgement call; often the best remedy is to collect more data near that <span class="math inline">x</span>.</p>
 </section></section>
 <section>
 <section id="section-10-3-coefficient-of-determination-and-standard-error-of-the-estimate" class="title-slide slide level1 center" data-background-color="#2c4a6e">
@@ -1851,7 +1850,7 @@ sample estimates:
 </section>
 <section id="types-of-variation-for-the-regression-model" class="slide level2">
 <h2>Types of Variation for the Regression Model</h2>
-<p>Consider a small set of five observations (hypothetical data): <span class="math inline">x</span> is the number of staff on duty at a night-market stall and <span class="math inline">y</span> is the number of set meals sold per hour. Its regression equation is <span class="math inline">y' = 8 + 4x</span> and <span class="math inline">r = 0.933</span>.</p>
+<p>Consider a small set of five observations <em>(hypothetical data)</em>: <span class="math inline">x</span> is the number of staff on duty at a night-market stall and <span class="math inline">y</span> is the number of set meals sold per hour. Its regression equation is <span class="math inline">y' = 8 + 4x</span> and <span class="math inline">r = 0.933</span>.</p>
 <pre><code>x     1     2     3     4     5
 y    14    16    16    24    30</code></pre>
 <div class="callout callout-note callout-titled callout-style-default">
@@ -1863,9 +1862,9 @@ y    14    16    16    24    30</code></pre>
 <p><strong>Three Types of Variation</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>total variation</strong> <span class="math inline">\sum(y - \bar{y})^2</span> is the sum of the squares of the vertical distances each point is from the mean. It divides into two parts.</p>
-<p>The <strong>explained variation</strong> <span class="math inline">\sum(y' - \bar{y})^2</span> is the variation obtained from the relationship, that is, from the predicted <span class="math inline">y'</span> values.</p>
-<p>The <strong>unexplained variation</strong> <span class="math inline">\sum(y - y')^2</span> is the variation due to chance; it cannot be attributed to the relationship.</p>
+<p><strong>Total variation</strong> <span class="math inline">\sum(y - \bar{y})^2</span>: how far the <span class="math inline">y</span> values spread around their mean.</p>
+<p><strong>Explained variation</strong> <span class="math inline">\sum(y' - \bar{y})^2</span>: the part of that spread reproduced by the line, through the predicted values <span class="math inline">y'</span>.</p>
+<p><strong>Unexplained variation</strong> <span class="math inline">\sum(y - y')^2</span>: what is left over, the scatter of the points around the line.</p>
 <p><span class="math display">\sum(y - \bar{y})^2 = \sum(y' - \bar{y})^2 + \sum(y - y')^2</span></p>
 </div>
 </div>
@@ -1904,11 +1903,11 @@ y    14    16    16    24    30</code></pre>
 <p><strong>Residual Plot</strong></p>
 </div>
 <div class="callout-content">
-<p>The values <span class="math inline">y - y'</span> are called <strong>residuals</strong> (sometimes the <em>prediction errors</em>). These values can be plotted against the <span class="math inline">x</span> values, and the plot, called a <strong>residual plot</strong>, can be used to determine how well the regression line can be used to make predictions.</p>
+<p>A <strong>residual plot</strong> graphs the residuals <span class="math inline">y - y'</span> against <span class="math inline">x</span>. It shows whether a straight line is a good description of the data, and so whether it is safe to use for prediction.</p>
 </div>
 </div>
 </div>
-<p>The <span class="math inline">x</span> values are plotted on the horizontal axis and the residuals on the vertical axis. Since the <strong>mean of the residuals is always zero</strong>, a horizontal line at <span class="math inline">0</span> is drawn on the plot.</p>
+<p>The residuals of a least squares line always <strong>average zero</strong>, so the plot includes a horizontal reference line at <span class="math inline">0</span>.</p>
 <pre><code>x            1      2      3      4      5
 y - y'       2      0     -4      0      2</code></pre>
 </section>
@@ -1931,19 +1930,19 @@ y - y'       2      0     -4      0      2</code></pre>
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
-<p><strong>Four Patterns (Figure 10-19)</strong></p>
+<p><strong>What to Look For</strong></p>
 </div>
 <div class="callout-content">
 <ul>
-<li><strong>(a)</strong> The residual values are more or less <strong>evenly distributed about the line</strong>: the relationship between <span class="math inline">x</span> and <span class="math inline">y</span> is linear and the regression line can be used to make predictions. This is the <strong>homoscedasticity assumption</strong> — the standard deviations of each of the dependent variables are the same for each value of the independent variable.</li>
-<li><strong>(b)</strong> The <strong>variance of the residuals increases</strong> as <span class="math inline">x</span> increases: the regression line is not suitable for predictions.</li>
-<li><strong>(c)</strong> A <strong>curvilinear relationship</strong> between the <span class="math inline">x</span> values and the residual values: the regression line is not suitable for predictions.</li>
-<li><strong>(d)</strong> As <span class="math inline">x</span> increases, the residuals <strong>increase and become more dispersed</strong>: the regression line is not suitable for predictions.</li>
+<li><strong>A patternless horizontal band</strong> around 0: the line fits, and the spread is the same at every <span class="math inline">x</span> (<strong>homoscedasticity</strong>). The line can be used for prediction.</li>
+<li><strong>A funnel</strong>, residuals spreading out as <span class="math inline">x</span> grows: the spread is not constant, so predictions are less reliable at large <span class="math inline">x</span>.</li>
+<li><strong>A curve</strong> (a U or an arch): the relationship is not linear, so a straight line is the wrong model.</li>
+<li><strong>A trend</strong>, residuals rising or falling with <span class="math inline">x</span>: something systematic is missing from the model.</li>
 </ul>
 </div>
 </div>
 </div>
-<p>The residual plot for <span class="math inline">y' = 8 + 4x</span> makes that line somewhat questionable for predictions, due to the small sample size.</p>
+<p>The stall residuals 2, 0, <span class="math inline">-4</span>, 0, 2 form a slight U, a hint of curvature. With only five points this is weak evidence, but the line should be used for prediction with care.</p>
 </section>
 <section id="coefficient-of-determination" class="slide level2">
 <h2>Coefficient of Determination</h2>
@@ -1956,9 +1955,8 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>Coefficient of Determination</strong></p>
 </div>
 <div class="callout-content">
-<p>The <strong>coefficient of determination</strong> is the ratio of the explained variation to the total variation, denoted by <span class="math inline">r^2</span>:</p>
-<p><span class="math display">r^2 = \frac{\text{explained variation}}{\text{total variation}}</span></p>
-<p>It measures the variation of the dependent variable that is explained by the regression line and the independent variable, and <span class="math inline">0 \leq r^2 \leq 1</span>.</p>
+<p>The <strong>coefficient of determination</strong> <span class="math inline">r^2</span> is the share of the total variation in <span class="math inline">y</span> that the regression line explains:</p>
+<p><span class="math display">r^2 = \frac{\text{explained variation}}{\text{total variation}} \qquad 0 \leq r^2 \leq 1</span></p>
 </div>
 </div>
 </div>
@@ -1976,8 +1974,8 @@ y - y'       2      0     -4      0      2</code></pre>
 </div>
 <div class="callout-content">
 <p><span class="math display">1.00 - r^2</span></p>
-<p>If <span class="math inline">r = 0.90</span>, then <span class="math inline">r^2 = 0.81</span>, so <span class="math inline">81\%</span> of the variation in the dependent variable is accounted for by the variation in the independent variable, and the remaining <span class="math inline">0.19</span>, or <span class="math inline">19\%</span>, is unexplained.</p>
-<p>As <span class="math inline">r</span> approaches <span class="math inline">0</span>, <span class="math inline">r^2</span> decreases more rapidly: if <span class="math inline">r = 0.6</span>, then <span class="math inline">r^2 = 0.36</span>, so only <span class="math inline">36\%</span> of the variation is attributable to the independent variable.</p>
+<p>It is the share of the variation in <span class="math inline">y</span> that the line does <strong>not</strong> explain. If <span class="math inline">r = 0.80</span>, then <span class="math inline">r^2 = 0.64</span>: the line explains 64% of the variation and <span class="math inline">1 - 0.64 = 0.36</span>, or 36%, is unexplained.</p>
+<p><span class="math inline">r^2</span> shrinks faster than <span class="math inline">r</span>: with <span class="math inline">r = 0.5</span>, the line explains only <span class="math inline">r^2 = 0.25</span>, or 25%.</p>
 </div>
 </div>
 </div>
@@ -2004,7 +2002,7 @@ y - y'       2      0     -4      0      2</code></pre>
 </section>
 <section id="prediction-interval-and-standard-error-of-the-estimate" class="slide level2">
 <h2>Prediction Interval and Standard Error of the Estimate</h2>
-<p>A point prediction gives no information about how accurate it is. The interval estimate used in regression is the <strong>prediction interval</strong>.</p>
+<p>A point prediction gives no sense of its accuracy. Regression adds a <strong>prediction interval</strong>.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2014,13 +2012,13 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>Two Definitions</strong></p>
 </div>
 <div class="callout-content">
-<p>A <strong>prediction interval</strong> is an interval estimate of a predicted value of <span class="math inline">y</span> when the regression equation is used and a specific value of <span class="math inline">x</span> is given.</p>
-<p>The <strong>standard error of the estimate</strong>, denoted by <span class="math inline">s_{est}</span>, is the standard deviation of the observed <span class="math inline">y</span> values about the predicted <span class="math inline">y'</span> values:</p>
+<p>A <strong>prediction interval</strong> is a range that, at a stated confidence level, should contain the value of <span class="math inline">y</span> for a given <span class="math inline">x</span>.</p>
+<p>The <strong>standard error of the estimate</strong> <span class="math inline">s_{est}</span> measures how far the observed <span class="math inline">y</span> values typically fall from the line:</p>
 <p><span class="math display">s_{est} = \sqrt{\frac{\sum(y - y')^2}{n-2}}</span></p>
 </div>
 </div>
 </div>
-<p><span class="math inline">s_{est}</span> is the square root of the unexplained variation divided by <span class="math inline">n - 2</span>: the closer the observed values are to the predicted values, the smaller it is.</p>
+<p>It is the unexplained variation divided by <span class="math inline">n - 2</span>, then square-rooted: the closer the points lie to the line, the smaller <span class="math inline">s_{est}</span>.</p>
 </section>
 <section id="procedure-table-finding-s_est" class="slide level2">
 <h2>Procedure Table: Finding <span class="math inline">s_{est}</span></h2>
@@ -2033,12 +2031,12 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>Finding the Standard Error of the Estimate</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 1</strong> Make a table with columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">y'</span>, <span class="math inline">y - y'</span>, <span class="math inline">(y - y')^2</span>.</p>
-<p><strong>Step 2</strong> Find the predicted values <span class="math inline">y'</span> for each <span class="math inline">x</span> value and place them under <span class="math inline">y'</span>.</p>
-<p><strong>Step 3</strong> Subtract each <span class="math inline">y'</span> value from each <span class="math inline">y</span> value and place the answers in the <span class="math inline">y - y'</span> column.</p>
-<p><strong>Step 4</strong> Square each of the values in Step 3 and place them in the <span class="math inline">(y - y')^2</span> column.</p>
-<p><strong>Step 5</strong> Find the sum of the values in the <span class="math inline">(y - y')^2</span> column.</p>
-<p><strong>Step 6</strong> Substitute in the formula and find <span class="math inline">s_{est}</span>.</p>
+<p><strong>Step 1</strong> Set up columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">y'</span>, <span class="math inline">y - y'</span>, <span class="math inline">(y - y')^2</span>.</p>
+<p><strong>Step 2</strong> For each <span class="math inline">x</span>, compute <span class="math inline">y'</span> from the regression equation.</p>
+<p><strong>Step 3</strong> Compute each residual <span class="math inline">y - y'</span>.</p>
+<p><strong>Step 4</strong> Square the residuals.</p>
+<p><strong>Step 5</strong> Add the squared residuals.</p>
+<p><strong>Step 6</strong> Divide by <span class="math inline">n - 2</span> and take the square root.</p>
 </div>
 </div>
 </div>
@@ -2054,7 +2052,7 @@ y - y'       2      0     -4      0      2</code></pre>
 <p><strong>Store Floor Area and Monthly Revenue</strong></p>
 </div>
 <div class="callout-content">
-<p>A retail analyst collects the following data for six branches of a bubble-tea chain and determines that there is a significant relationship between a store’s floor area and its average monthly revenue. The regression equation is <span class="math inline">y' = 25 + 5x</span>. Find the standard error of the estimate.</p>
+<p>For six branches of a bubble-tea chain, floor area and average monthly revenue have a significant linear relationship, with regression line <span class="math inline">y' = 25 + 5x</span>. How far do the branches’ revenues typically fall from this line? Find the standard error of the estimate.</p>
 <pre><code>Branch                              A      B      C      D      E      F
 Floor area, x (ping)                8     10     12     14     16     18
 Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code></pre>
@@ -2186,10 +2184,9 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 <div class="callout-content">
 <p><span class="math display">s_{est} = \sqrt{\frac{\sum y^2 - a\sum y - b\sum xy}{n-2}}</span></p>
-<p><strong>Step 1</strong> Make a table with columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">xy</span>, <span class="math inline">y^2</span>.</p>
-<p><strong>Step 2</strong> Place the <span class="math inline">x</span> and <span class="math inline">y</span> values in the first two columns, the products <span class="math inline">xy</span> in the third and the squares <span class="math inline">y^2</span> in the fourth.</p>
-<p><strong>Step 3</strong> Find the sum of the values in the <span class="math inline">y</span>, <span class="math inline">xy</span> and <span class="math inline">y^2</span> columns.</p>
-<p><strong>Step 4</strong> Identify <span class="math inline">a</span> and <span class="math inline">b</span> from the regression equation, substitute in the formula and evaluate.</p>
+<p><strong>Step 1</strong> Set up columns <span class="math inline">x</span>, <span class="math inline">y</span>, <span class="math inline">xy</span>, <span class="math inline">y^2</span>.</p>
+<p><strong>Step 2</strong> Add up the <span class="math inline">y</span>, <span class="math inline">xy</span> and <span class="math inline">y^2</span> columns.</p>
+<p><strong>Step 3</strong> Take <span class="math inline">a</span> and <span class="math inline">b</span> from the regression equation and substitute into the formula.</p>
 </div>
 </div>
 </div>
@@ -2222,7 +2219,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Steps 1 to 3 — build the table</strong></p>
+<p><strong>Steps 1 and 2 — build the table and the sums</strong></p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -2292,7 +2289,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Step 4 — substitute and solve</strong></p>
+<p><strong>Step 3 — substitute and solve</strong></p>
 <p><span class="math display">s_{est} = \sqrt{\frac{50{,}450 - (25)(540) - (5)(7370)}{6-2}} = \sqrt{\frac{100}{4}} = 5</span></p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href=""></a><span class="fu">sqrt</span>((<span class="dv">50450</span> <span class="sc">-</span> <span class="dv">25</span> <span class="sc">*</span> <span class="dv">540</span> <span class="sc">-</span> <span class="dv">5</span> <span class="sc">*</span> <span class="dv">7370</span>) <span class="sc">/</span> (<span class="dv">6</span> <span class="sc">-</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2374,20 +2371,27 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <div class="callout-content">
 <p><strong>Compute in R</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href=""></a>margin <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">4</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">*</span></span>
-<span id="cb55-2"><a href=""></a>  <span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span> (<span class="dv">12</span> <span class="sc">-</span> <span class="dv">13</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">6</span> <span class="sc">*</span> <span class="dv">1084</span> <span class="sc">-</span> <span class="dv">78</span><span class="sc">^</span><span class="dv">2</span>))</span>
-<span id="cb55-3"><a href=""></a></span>
-<span id="cb55-4"><a href=""></a>margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href=""></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 15.08604</code></pre>
+<pre><code>[1] 2.776445</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href=""></a><span class="dv">85</span> <span class="sc">-</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href=""></a><span class="fu">sqrt</span>(<span class="dv">1</span> <span class="sc">+</span> <span class="dv">1</span> <span class="sc">/</span> <span class="dv">6</span> <span class="sc">+</span> <span class="dv">6</span> <span class="sc">*</span> (<span class="dv">12</span> <span class="sc">-</span> <span class="dv">13</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> (<span class="dv">6</span> <span class="sc">*</span> <span class="dv">1084</span> <span class="sc">-</span> <span class="dv">78</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 69.91396</code></pre>
+<pre><code>[1] 1.086716</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href=""></a><span class="dv">85</span> <span class="sc">+</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb59"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href=""></a>margin <span class="ot">&lt;-</span> <span class="fl">2.776</span> <span class="sc">*</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fl">1.087</span></span>
+<span id="cb59-2"><a href=""></a></span>
+<span id="cb59-3"><a href=""></a>margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 100.086</code></pre>
+<pre><code>[1] 15.08756</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href=""></a><span class="dv">85</span> <span class="sc">-</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 69.91244</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a href=""></a><span class="dv">85</span> <span class="sc">+</span> margin</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100.0876</code></pre>
 </div>
 </div>
 </div>
@@ -2407,14 +2411,14 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 <div class="callout-content">
 <p><strong>Check with <code>predict()</code></strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href=""></a><span class="fu">predict</span>(model_store, <span class="fu">data.frame</span>(<span class="at">floor_area =</span> <span class="dv">12</span>),</span>
-<span id="cb61-2"><a href=""></a>        <span class="at">interval =</span> <span class="st">"prediction"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href=""></a><span class="fu">predict</span>(model_store, <span class="fu">data.frame</span>(<span class="at">floor_area =</span> <span class="dv">12</span>),</span>
+<span id="cb65-2"><a href=""></a>        <span class="at">interval =</span> <span class="st">"prediction"</span>, <span class="at">level =</span> <span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>  fit      lwr     upr
 1  85 69.91396 100.086</code></pre>
 </div>
 </div>
-<p><code>predict()</code> returns the same interval, <span class="math inline">69.91 &lt; y &lt; 100.09</span>. You can be <strong>95% confident</strong> that a branch with 12 ping of floor space has an average monthly revenue between <span class="math inline">69.91</span> and <span class="math inline">100.09</span> (in units of ten thousand NT dollars). The range is wide because <span class="math inline">n = 6</span> is small.</p>
+<p><code>predict()</code> returns the same interval, <span class="math inline">69.91 &lt; y &lt; 100.09</span>. We are <strong>95% confident</strong> that a branch with 12 ping of floor space has an average monthly revenue between 69.91 and 100.09 (in units of NT$10,000). The interval is wide because <span class="math inline">n = 6</span> is small.</p>
 </div>
 </div>
 </div>
@@ -2426,7 +2430,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </section>
 <section id="from-simple-to-multiple-regression" class="slide level2">
 <h2>From Simple to Multiple Regression</h2>
-<p>In simple linear regression the equation contains one independent variable <span class="math inline">x</span> and one dependent variable <span class="math inline">y'</span>, written <span class="math inline">y' = a + bx</span>. In <strong>multiple regression</strong> there are several independent variables and one dependent variable.</p>
+<p>Simple linear regression predicts <span class="math inline">y</span> from one variable <span class="math inline">x</span>: <span class="math inline">y' = a + bx</span>. <strong>Multiple regression</strong> predicts <span class="math inline">y</span> from several independent variables at once.</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2442,7 +2446,7 @@ Monthly revenue, y (NT$10,000)     70     75     80     90    105    120</code><
 </div>
 </div>
 </div>
-<p>Multiple regression is used when a statistician thinks several independent variables contribute to the variation of the dependent variable; it increases the accuracy of predictions over one independent variable alone.</p>
+<p>When several factors affect <span class="math inline">y</span>, such as both the distance and the weight of a parcel affecting its shipping cost, using them together usually predicts <span class="math inline">y</span> more accurately than any one of them alone.</p>
 </section>
 <section id="shipping-costs-the-data" class="slide level2">
 <h2>Shipping Costs: the Data</h2>
@@ -2459,17 +2463,17 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <section id="multiple-regression-in-r" class="slide level2">
 <h2>Multiple Regression in R</h2>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href=""></a>distance      <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">13</span>, <span class="dv">8</span>)</span>
-<span id="cb64-2"><a href=""></a>weight        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">33</span>, <span class="dv">31</span>)</span>
-<span id="cb64-3"><a href=""></a>shipping_cost <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5400</span>, <span class="dv">4950</span>, <span class="dv">4750</span>, <span class="dv">8200</span>, <span class="dv">6900</span>)</span>
-<span id="cb64-4"><a href=""></a></span>
-<span id="cb64-5"><a href=""></a>model_shipping <span class="ot">&lt;-</span> <span class="fu">lm</span>(shipping_cost <span class="sc">~</span> distance <span class="sc">+</span> weight)</span>
-<span id="cb64-6"><a href=""></a><span class="fu">coef</span>(model_shipping)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href=""></a>distance      <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">6</span>, <span class="dv">13</span>, <span class="dv">8</span>)</span>
+<span id="cb68-2"><a href=""></a>weight        <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">21</span>, <span class="dv">33</span>, <span class="dv">31</span>)</span>
+<span id="cb68-3"><a href=""></a>shipping_cost <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5400</span>, <span class="dv">4950</span>, <span class="dv">4750</span>, <span class="dv">8200</span>, <span class="dv">6900</span>)</span>
+<span id="cb68-4"><a href=""></a></span>
+<span id="cb68-5"><a href=""></a>model_shipping <span class="ot">&lt;-</span> <span class="fu">lm</span>(shipping_cost <span class="sc">~</span> distance <span class="sc">+</span> weight)</span>
+<span id="cb68-6"><a href=""></a><span class="fu">coef</span>(model_shipping)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)    distance      weight 
    844.0155    205.4404    142.0984 </code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href=""></a><span class="fu">predict</span>(model_shipping, <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">10</span>, <span class="at">weight =</span> <span class="dv">28</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href=""></a><span class="fu">predict</span>(model_shipping, <span class="fu">data.frame</span>(<span class="at">distance =</span> <span class="dv">10</span>, <span class="at">weight =</span> <span class="dv">28</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>       1 
 6877.176 </code></pre>
@@ -2488,8 +2492,8 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>Partial Regression Coefficients</strong></p>
 </div>
 <div class="callout-content">
-<p>In <span class="math inline">y' = a + b_1x_1 + b_2x_2 + \cdots + b_kx_k</span>, the <span class="math inline">x</span>’s are the independent variables and <span class="math inline">a</span> is more or less an intercept — with two independent variables the equation describes a <strong>plane</strong> rather than a line.</p>
-<p>The <span class="math inline">b</span>’s are called <strong>partial regression coefficients</strong>. Each <span class="math inline">b</span> represents the amount of change in <span class="math inline">y'</span> for <strong>one unit of change in the corresponding <span class="math inline">x</span> value when the other <span class="math inline">x</span> values are held constant</strong>.</p>
+<p>In <span class="math inline">y' = a + b_1x_1 + \cdots + b_kx_k</span>, <span class="math inline">a</span> plays the role of an intercept; with two independent variables the equation describes a <strong>plane</strong>, not a line.</p>
+<p>Each <span class="math inline">b</span> is a <strong>partial regression coefficient</strong>: the change in <span class="math inline">y'</span> when its own <span class="math inline">x</span> rises by <strong>one unit while every other <span class="math inline">x</span> stays the same</strong>.</p>
 </div>
 </div>
 </div>
@@ -2507,11 +2511,11 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>For any specific value of the independent variable, the values of the <span class="math inline">y</span> variable are <strong>normally distributed</strong> (the <em>normality</em> assumption).</li>
-<li>The variances (or standard deviations) for the <span class="math inline">y</span> variables are the <strong>same for each value</strong> of the independent variable (the <em>equal-variance</em> assumption).</li>
-<li>There is a <strong>linear relationship</strong> between the dependent variable and the independent variables (the <em>linearity</em> assumption).</li>
-<li>The independent variables are <strong>not correlated</strong> (the <em>nonmulticollinearity</em> assumption).</li>
-<li>The values for the <span class="math inline">y</span> variables are <strong>independent</strong> (the <em>independence</em> assumption).</li>
+<li><strong>Normality</strong>: for each set of <span class="math inline">x</span> values, the <span class="math inline">y</span> values are normally distributed.</li>
+<li><strong>Equal variance</strong>: that spread is the same for every set of <span class="math inline">x</span> values.</li>
+<li><strong>Linearity</strong>: <span class="math inline">y</span> is linearly related to the independent variables.</li>
+<li><strong>No multicollinearity</strong>: the independent variables are not strongly correlated with each other.</li>
+<li><strong>Independence</strong>: the observations of <span class="math inline">y</span> are independent of one another.</li>
 </ol>
 </div>
 </div>
@@ -2528,8 +2532,8 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>Multiple Correlation Coefficient</strong></p>
 </div>
 <div class="callout-content">
-<p>The strength of the relationship between the independent variables and the dependent variable is measured by the <strong>multiple correlation coefficient</strong>, symbolized by <span class="math inline">R</span>.</p>
-<p>The value of <span class="math inline">R</span> can range from <span class="math inline">0</span> to <span class="math inline">+1</span> and <strong>can never be negative</strong>. The closer to <span class="math inline">+1</span>, the stronger the relationship. <span class="math inline">R</span> takes into account all the independent variables and is <strong>always higher than the individual correlation coefficients</strong>.</p>
+<p>The <strong>multiple correlation coefficient</strong> <span class="math inline">R</span> measures how strongly <span class="math inline">y</span> is related to all the independent variables together.</p>
+<p><span class="math inline">R</span> runs from 0 to <span class="math inline">+1</span> and <strong>is never negative</strong>; values near 1 mean a strong relationship. Because it uses every <span class="math inline">x</span>, <span class="math inline">R</span> is <strong>at least as large as the largest individual</strong> <span class="math inline">|r|</span> between <span class="math inline">y</span> and one <span class="math inline">x</span>.</p>
 </div>
 </div>
 </div>
@@ -2562,7 +2566,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>Shipping Costs</strong></p>
 </div>
 <div class="callout-content">
-<p>For the data on the five international shipments, find the value of <span class="math inline">R</span>. The values of the correlation coefficients are <span class="math inline">r_{yx_1} = 0.744</span>, <span class="math inline">r_{yx_2} = 0.890</span> and <span class="math inline">r_{x_1x_2} = 0.381</span>.</p>
+<p>For the data on the five international shipments, find the value of <span class="math inline">R</span>. The correlation coefficients, kept to four decimal places because they feed a further calculation, are <span class="math inline">r_{yx_1} = 0.7437</span>, <span class="math inline">r_{yx_2} = 0.8898</span> and <span class="math inline">r_{x_1x_2} = 0.3812</span>.</p>
 <p>Back to <a href="#/example-10-16">Example 10-16</a> and <a href="#/example-10-17">Example 10-17</a></p>
 </div>
 </div>
@@ -2579,26 +2583,26 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>Solution</strong></p>
 </div>
 <div class="callout-content">
-<p><span class="math display">R = \sqrt{\frac{(0.744)^2 + (0.890)^2 - 2(0.744)(0.890)(0.381)}{1 - 0.381^2}} = \sqrt{\frac{0.841070}{0.854839}} = \sqrt{0.983893} = 0.992</span></p>
+<p><span class="math display">R = \sqrt{\frac{(0.7437)^2 + (0.8898)^2 - 2(0.7437)(0.8898)(0.3812)}{1 - 0.3812^2}} = \sqrt{\frac{0.84032}{0.85469}} = \sqrt{0.9832} = 0.992</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, distance)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.7437263</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb70"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href=""></a><span class="fu">cor</span>(shipping_cost, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.8898145</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href=""></a><span class="fu">cor</span>(distance, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href=""></a><span class="fu">cor</span>(distance, weight)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.3812219</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb74"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href=""></a><span class="fu">sqrt</span>((<span class="fl">0.744</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.890</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.744</span> <span class="sc">*</span> <span class="fl">0.890</span> <span class="sc">*</span> <span class="fl">0.381</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.381</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href=""></a><span class="fu">sqrt</span>((<span class="fl">0.7437</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="fl">0.8898</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fl">0.7437</span> <span class="sc">*</span> <span class="fl">0.8898</span> <span class="sc">*</span> <span class="fl">0.3812</span>) <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.3812</span><span class="sc">^</span><span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.9919138</code></pre>
+<pre><code>[1] 0.9915597</code></pre>
 </div>
 </div>
-<p>The correlation between the distance and weight of a parcel and its shipping cost is <strong>0.992</strong>: a strong relationship, since <span class="math inline">R</span> is close to <span class="math inline">1.00</span>. It is higher than either individual coefficient, <span class="math inline">0.744</span> and <span class="math inline">0.890</span>.</p>
+<p>Distance and weight together are very strongly related to shipping cost: <span class="math inline">R = 0.992</span>, close to 1 and higher than either single correlation (0.7437 and 0.8898).</p>
 </div>
 </div>
 </div>
@@ -2614,12 +2618,11 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong><span class="math inline">R^2</span> and the Residual Variation</strong></p>
 </div>
 <div class="callout-content">
-<p>As with simple regression, <span class="math inline">R^2</span> is the <strong>coefficient of multiple determination</strong>: the amount of variation explained by the regression model.</p>
-<p>The expression <span class="math inline">1 - R^2</span> represents the amount of unexplained variation, called the <strong>error</strong> or <strong>residual variation</strong>.</p>
+<p><span class="math inline">R^2</span>, the <strong>coefficient of multiple determination</strong>, is the share of the variation in <span class="math inline">y</span> explained by the model; <span class="math inline">1 - R^2</span> is the unexplained share, the <strong>error</strong> or <strong>residual variation</strong>.</p>
 </div>
 </div>
 </div>
-<p>In <a href="#/example-10-15">Example 10-15</a>, <span class="math inline">R = 0.992</span> and, to four decimal places, <span class="math inline">R^2 = 0.9832</span>, so <span class="math inline">1 - R^2 = 0.0168</span>.</p>
+<p>In <a href="#/example-10-15">Example 10-15</a>, <span class="math inline">R^2 = 0.9832</span> (to four decimal places), so the model explains 98.32% of the variation and <span class="math inline">1 - R^2 = 0.0168</span>.</p>
 </section>
 <section id="testing-the-significance-of-r-1" class="slide level2">
 <h2>Testing the Significance of <span class="math inline">R</span></h2>
@@ -2635,7 +2638,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p>The hypotheses are <span class="math inline">H_0: \rho = 0</span> and <span class="math inline">H_1: \rho \neq 0</span>, where <span class="math inline">\rho</span> is the population correlation coefficient for multiple correlation. The test statistic is</p>
 <p><span class="math display">F = \frac{R^2 / k}{(1 - R^2)/(n - k - 1)}</span></p>
 <p>where <span class="math inline">n</span> is the number of data groups <span class="math inline">(x_1, x_2, \ldots, y)</span> and <span class="math inline">k</span> is the number of independent variables.</p>
-<p>The degrees of freedom are <span class="math inline">\text{d.f.N.} = n - k</span> and <span class="math inline">\text{d.f.D.} = n - k - 1</span>.</p>
+<p>The degrees of freedom are <span class="math inline">\text{d.f.N.} = k</span> and <span class="math inline">\text{d.f.D.} = n - k - 1</span>. (Some textbooks print <span class="math inline">\text{d.f.N.} = n - k</span>, but the numerator of <span class="math inline">F</span> is <span class="math inline">R^2/k</span>, so its degrees of freedom are <span class="math inline">k</span>.)</p>
 </div>
 </div>
 </div>
@@ -2668,9 +2671,9 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 <div class="callout-content">
 <p>Here <span class="math inline">k = 2</span> and <span class="math inline">n - k - 1 = 2</span>, so the two divisors cancel and</p>
-<p><span class="math display">F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{R^2}{1-R^2} = 58.6</span></p>
-<p>The critical value obtained from Table A-7 with <span class="math inline">\alpha = 0.05</span>, <span class="math inline">\text{d.f.N.} = n - k = 3</span> and <span class="math inline">\text{d.f.D.} = n - k - 1 = 2</span> is <span class="math inline">19.16</span>.</p>
-<p>Hence, the decision is to <strong>reject the null hypothesis</strong> and conclude that there is a <strong>significant relationship</strong> among the distance a parcel travels, its weight and its shipping cost.</p>
+<p><span class="math display">F = \frac{R^2/k}{(1-R^2)/(n-k-1)} = \frac{R^2}{1-R^2} = \frac{0.9832}{0.0168} = 58.5</span></p>
+<p>From Table A-7 with <span class="math inline">\alpha = 0.05</span>, <span class="math inline">\text{d.f.N.} = k = 2</span> and <span class="math inline">\text{d.f.D.} = n - k - 1 = 2</span>, the critical value is <span class="math inline">19.00</span>.</p>
+<p>Since <span class="math inline">58.5 &gt; 19.00</span>, <strong>reject <span class="math inline">H_0</span></strong>: distance and weight together are significantly related to shipping cost.</p>
 </div>
 </div>
 </div>
@@ -2688,22 +2691,20 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <div class="callout-content">
 <p><strong>Compute in R</strong></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href=""></a>r_squared <span class="ot">&lt;-</span> <span class="fu">summary</span>(model_shipping)<span class="sc">$</span>r.squared</span>
-<span id="cb76-2"><a href=""></a></span>
-<span id="cb76-3"><a href=""></a>r_squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href=""></a><span class="fu">summary</span>(model_shipping)<span class="sc">$</span>r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9832215</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb78-1"><a href=""></a>(r_squared <span class="sc">/</span> <span class="dv">2</span>) <span class="sc">/</span> ((<span class="dv">1</span> <span class="sc">-</span> r_squared) <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href=""></a><span class="fl">0.9832</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.9832</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 58.59991</code></pre>
+<pre><code>[1] 58.52381</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb80-1"><a href=""></a><span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">3</span>, <span class="at">df2 =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href=""></a><span class="fu">qf</span>(<span class="fl">0.95</span>, <span class="at">df1 =</span> <span class="dv">2</span>, <span class="at">df2 =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 19.16429</code></pre>
+<pre><code>[1] 19</code></pre>
 </div>
 </div>
-<p><span class="math inline">F = 58.6 &gt; 19.16</span>, so reject <span class="math inline">H_0</span>.</p>
+<p><span class="math inline">F = 58.5 &gt; 19.00</span>, so reject <span class="math inline">H_0</span>.</p>
 </div>
 </div>
 </div>
@@ -2719,7 +2720,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><strong>Why Adjust <span class="math inline">R^2</span></strong></p>
 </div>
 <div class="callout-content">
-<p>Since the value of <span class="math inline">R^2</span> depends on <span class="math inline">n</span> (the number of data pairs) and <span class="math inline">k</span> (the number of variables), statisticians also calculate an <strong>adjusted <span class="math inline">R^2</span></strong>, denoted <span class="math inline">R^2_{adj}</span>, which is based on the number of degrees of freedom.</p>
+<p>Adding variables never lowers <span class="math inline">R^2</span>, even useless ones, and with few observations <span class="math inline">R^2</span> looks better than it should. The <strong>adjusted <span class="math inline">R^2</span></strong>, <span class="math inline">R^2_{adj}</span>, corrects for <span class="math inline">n</span> and <span class="math inline">k</span> through the degrees of freedom.</p>
 </div>
 </div>
 </div>
@@ -2736,7 +2737,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 </div>
 </div>
 </div>
-<p>The adjusted <span class="math inline">R^2</span> is <strong>smaller than <span class="math inline">R^2</span></strong> and takes into account that when <span class="math inline">n</span> and <span class="math inline">k</span> are approximately equal, <span class="math inline">R</span> may be artificially high because of sampling error rather than a true relationship. Both <span class="math inline">R^2</span> and <span class="math inline">R^2_{adj}</span> are usually reported.</p>
+<p><span class="math inline">R^2_{adj}</span> is <strong>smaller than <span class="math inline">R^2</span></strong>, and the gap is largest when <span class="math inline">n</span> is not much bigger than <span class="math inline">k</span>. Reports usually give both.</p>
 </section>
 <section id="example-10-17" class="slide level2">
 <h2>Example 10-17</h2>
@@ -2767,16 +2768,16 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <div class="callout-content">
 <p><span class="math display">R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1} = 1 - \frac{(1 - 0.9832)(5-1)}{5-2-1} = 1 - 0.0336 = 0.966</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb82-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.9832</span>) <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb86"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb86-1"><a href=""></a><span class="dv">1</span> <span class="sc">-</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.9832</span>) <span class="sc">*</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (<span class="dv">5</span> <span class="sc">-</span> <span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9664</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb84"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb84-1"><a href=""></a><span class="fu">summary</span>(model_shipping)<span class="sc">$</span>adj.r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb88"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb88-1"><a href=""></a><span class="fu">summary</span>(model_shipping)<span class="sc">$</span>adj.r.squared</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.9664429</code></pre>
 </div>
 </div>
-<p>When the number of data groups and the number of independent variables are accounted for, the adjusted multiple coefficient of determination is <strong>0.966</strong>.</p>
+<p>After adjusting for only five shipments and two variables, $R^2_{adj} = $ <strong>0.966</strong>, still very high.</p>
 </div>
 </div>
 </div>
@@ -2833,7 +2834,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <p><span class="math display">s_{est} = \sqrt{\frac{\sum(y-y')^2}{n-2}} \qquad \text{or} \qquad s_{est} = \sqrt{\frac{\sum y^2 - a\sum y - b\sum xy}{n-2}}</span></p>
 <p>The prediction interval for a value <span class="math inline">y'</span>, <span class="math inline">\text{d.f.} = n - 2</span>:</p>
 <p><span class="math display">y' \pm t_{\alpha/2}\, s_{est} \sqrt{1 + \frac{1}{n} + \frac{n(x - \bar{x})^2}{n\sum x^2 - (\sum x)^2}}</span></p>
-<p>The multiple correlation coefficient, the <span class="math inline">F</span> test for <span class="math inline">R</span> with <span class="math inline">\text{d.f.N.} = n - k</span> and <span class="math inline">\text{d.f.D.} = n - k - 1</span>, and the adjusted <span class="math inline">R^2</span>:</p>
+<p>The multiple correlation coefficient, the <span class="math inline">F</span> test for <span class="math inline">R</span> with <span class="math inline">\text{d.f.N.} = k</span> and <span class="math inline">\text{d.f.D.} = n - k - 1</span>, and the adjusted <span class="math inline">R^2</span>:</p>
 <p><span class="math display">R = \sqrt{\frac{r_{yx_1}^2 + r_{yx_2}^2 - 2r_{yx_1} r_{yx_2} r_{x_1x_2}}{1 - r_{x_1x_2}^2}} \qquad F = \frac{R^2/k}{(1-R^2)/(n-k-1)} \qquad R^2_{adj} = 1 - \frac{(1-R^2)(n-1)}{n-k-1}</span></p>
 </div>
 </div>
@@ -2876,7 +2877,7 @@ Shipping cost, y (NT dollars)  5400    4950    4750    8200    6900</code></pre>
 <li>The slope <span class="math inline">b</span> is the <strong>marginal change</strong> in <span class="math inline">y</span> per one-unit change in <span class="math inline">x</span>; <strong>extrapolation</strong> beyond the observed <span class="math inline">x</span> values is unreliable, and influential points can pull the line toward themselves</li>
 <li>Total variation <span class="math inline">=</span> explained variation <span class="math inline">+</span> unexplained variation; the <strong>residual plot</strong> shows whether the line is suitable for predictions, and <span class="math inline">r^2</span> is the proportion of variation explained, with <span class="math inline">1 - r^2</span> the <strong>coefficient of nondetermination</strong></li>
 <li>The <strong>standard error of the estimate</strong> <span class="math inline">s_{est}</span> measures the spread of the observed <span class="math inline">y</span> values about the regression line and is used to build a <strong>prediction interval</strong> with <span class="math inline">\text{d.f.} = n - 2</span></li>
-<li>In <strong>multiple regression</strong> <span class="math inline">y' = a + b_1x_1 + \cdots + b_kx_k</span> the <span class="math inline">b</span>’s are partial regression coefficients; <span class="math inline">R</span> is never negative and is always higher than the individual correlation coefficients, its significance is tested with an <span class="math inline">F</span> test, and <span class="math inline">R^2_{adj}</span> corrects <span class="math inline">R^2</span> for <span class="math inline">n</span> and <span class="math inline">k</span></li>
+<li>In <strong>multiple regression</strong> <span class="math inline">y' = a + b_1x_1 + \cdots + b_kx_k</span> the <span class="math inline">b</span>’s are partial regression coefficients; <span class="math inline">R</span> is never negative and is at least as large as any single <span class="math inline">|r|</span>, its significance is tested with an <span class="math inline">F</span> test (<span class="math inline">\text{d.f.N.} = k</span>), and <span class="math inline">R^2_{adj}</span> corrects <span class="math inline">R^2</span> for <span class="math inline">n</span> and <span class="math inline">k</span></li>
 </ul>
 </div>
 </div>

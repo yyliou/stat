@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.9.38">
 
   <meta name="author" content="劉昱佑">
-  <meta name="dcterms.date" content="2026-10-08">
+  <meta name="dcterms.date" content="2026-12-10">
   <title>統計學</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -227,7 +227,7 @@
     </div>
 </div>
 
-  <p class="date">2026-10-08</p>
+  <p class="date">2026-12-10</p>
 </section>
 <section id="本章概覽" class="slide level2">
 <h2>本章概覽</h2>
@@ -300,13 +300,13 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>說出無母數方法的優點與缺點。</li>
-<li>使用符號檢定進行假設檢定。</li>
-<li>使用 Wilcoxon 等級和檢定進行假設檢定。</li>
-<li>使用符號等級檢定進行假設檢定。</li>
-<li>使用 Kruskal-Wallis 檢定進行假設檢定。</li>
-<li>計算 Spearman 等級相關係數。</li>
-<li>使用連串檢定進行假設檢定。</li>
+<li>說明無母數方法何時有用，以及要付出的代價。</li>
+<li>以符號檢定檢定中位數或成對資料。</li>
+<li>以 Wilcoxon 等級和檢定比較兩個獨立樣本。</li>
+<li>以 Wilcoxon 符號等級檢定比較兩個相依樣本。</li>
+<li>以 Kruskal-Wallis 檢定比較三個以上的樣本。</li>
+<li>計算並檢定 Spearman 等級相關係數。</li>
+<li>以連串檢定判斷一個序列是否隨機。</li>
 </ol>
 </div>
 </div>
@@ -314,8 +314,8 @@
 </section>
 <section id="導論" class="slide level2">
 <h2>導論</h2>
-<p><span class="math inline">z</span>、<span class="math inline">t</span>、<span class="math inline">F</span> 等統計檢定稱為<strong>母數檢定</strong>。它們是針對平均數、變異數、比例等母體參數的檢定，並且對抽樣所來自的母體有所假設——其中一項假設就是這些母體呈常態分配。</p>
-<p>但如果某個假設檢定情境中的母體<strong>不是</strong>常態分配呢？統計學家為此發展出一支稱為<strong>無母數統計</strong>或<strong>無分配假設統計</strong>的方法。無母數統計也可以用來檢定與 <span class="math inline">\mu</span>、<span class="math inline">\sigma</span>、<span class="math inline">p</span> 等特定母體參數無關的假設。</p>
+<p><span class="math inline">z</span>、<span class="math inline">t</span>、<span class="math inline">F</span> 檢定屬於<strong>母數檢定</strong>：它們針對平均數、變異數、比例等母體參數，並對母體的形狀有所假設，通常是常態。</p>
+<p>當常態性存疑，或資料只是名次或類別時，就改用<strong>無母數</strong>（又稱<strong>無分配假設</strong>）方法。其中有些方法檢定的假設根本不涉及參數，例如一個序列是否隨機。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -325,14 +325,14 @@
 <p><strong>無母數統計檢定</strong></p>
 </div>
 <div class="callout-content">
-<p>當常態性的假設無法滿足時，<strong>無母數統計檢定</strong>用來檢定關於母體參數的假設。</p>
+<p><strong>無母數檢定</strong>是不要求母體呈常態分配的檢定方法。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="本章涵蓋的方法" class="slide level2">
 <h2>本章涵蓋的方法</h2>
-<p>體育記者可能想知道兩位裁判對 10 位奧運跳水選手的評分排名之間是否有關聯；社會學家可能想確認男性與女性報名某個戒毒復健計畫的順序是否隨機。這些情境所使用的統計檢定就是無母數（無分配假設）檢定。</p>
+<p>兩位評審為烘焙比賽的十件作品排名，兩人的排名一致嗎？咖啡店依顧客到店順序記錄付款方式是刷卡還是現金，這個順序是隨機的嗎？這類問題要用無母數方法。</p>
 <p>本章說明的無母數檢定包括<strong>符號檢定</strong>、<strong>Wilcoxon 等級和檢定</strong>、<strong>Wilcoxon 符號等級檢定</strong>、<strong>Kruskal-Wallis 檢定</strong>與<strong>連串檢定</strong>；此外也介紹用來判斷等級之間關聯的統計量——<strong>Spearman 等級相關係數</strong>。</p>
 </section>
 <section>
@@ -342,7 +342,7 @@
 </section>
 <section id="無母數方法的優點" class="slide level2">
 <h2>無母數方法的優點</h2>
-<p>當常態性的假設無法滿足時，無母數檢定與統計量可以取代其母數版本（<span class="math inline">z</span>、<span class="math inline">t</span>、<span class="math inline">F</span>）。但<strong>不要</strong>因此就認為無母數統計一定比母數統計好——使用無母數方法有優點，也有缺點。</p>
+<p>常態性不成立時，無母數方法可以取代 <span class="math inline">z</span>、<span class="math inline">t</span>、<span class="math inline">F</span>，但它們並非一律比較好：有優點，也有缺點。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -353,12 +353,12 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>當變數<strong>不呈常態分配</strong>時仍可用來檢定母體參數。</li>
-<li>可用於<strong>名目或順序尺度</strong>的資料。</li>
-<li>可用來檢定<strong>與母體參數無關</strong>的假設。</li>
-<li>在某些情況下，<strong>計算比</strong>母數版本<strong>容易</strong>。</li>
+<li><strong>不需常態性</strong>：變數不呈常態分配時也能使用。</li>
+<li>可處理<strong>名目或順序</strong>資料。</li>
+<li>能檢定<strong>不涉及母體參數</strong>的假設。</li>
+<li><strong>計算</strong>通常<strong>比較簡單</strong>。</li>
 <li><strong>容易理解</strong>。</li>
-<li>需要滿足的<strong>假設條件較少</strong>，而且這些假設<strong>比較容易驗證</strong>。</li>
+<li>需要的<strong>假設較少</strong>，而且<strong>比較容易檢查</strong>。</li>
 </ol>
 </div>
 </div>
@@ -376,9 +376,9 @@
 </div>
 <div class="callout-content">
 <ol type="1">
-<li>當母數方法的假設條件成立時，無母數方法<strong>較不敏感</strong>。因此需要更大的差異才能拒絕虛無假設。</li>
-<li>無母數檢定所<strong>運用的資訊較少</strong>。例如符號檢定只要求研究者判斷資料值在中位數之上或之下，而不管高出或低於中位數<strong>多少</strong>。</li>
-<li>當母數方法的假設條件成立時，無母數方法<strong>效率較低</strong>——必須以較大的樣本數來彌補資訊的流失。無母數的符號檢定大約只有其母數版本（<span class="math inline">z</span> 檢定）的 <strong>60% 效率</strong>：符號檢定需要 100 個樣本，才能得到 <span class="math inline">z</span> 檢定用 60 個樣本就能得到的結果。</li>
+<li><strong>較不敏感</strong>：母數假設成立時，無母數檢定需要更大的差異才能拒絕 <span class="math inline">H_0</span>。</li>
+<li><strong>用到的資訊較少</strong>：例如符號檢定只記錄數值在中位數之上或之下，不管差多少。</li>
+<li><strong>效率較低</strong>：母數假設成立時，需要更多資料才能達到相同的檢定力。資料為常態時，符號檢定的效率約只有 <span class="math inline">z</span> 檢定的 <strong>64%</strong>：<span class="math inline">z</span> 檢定用約 64 個觀察值能做到的事，符號檢定約需 100 個。</li>
 </ol>
 </div>
 </div>
@@ -395,7 +395,7 @@
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>既然無母數方法有優點也有缺點，研究者在選用時就應該<strong>謹慎</strong>。如果母數方法的假設條件<strong>可以</strong>滿足，就應優先採用母數方法；當母數方法的假設條件<strong>無法</strong>滿足時，無母數方法才是分析資料的有力工具。</p>
+<p>選用無母數方法要有判斷。母數假設<strong>可以</strong>滿足時，優先用母數檢定；<strong>無法</strong>滿足時，無母數檢定是很有用的替代方案。</p>
 </div>
 </div>
 </div>
@@ -428,15 +428,15 @@
 <p><strong>排序</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>排序</strong>是依照某種評分尺度，把一個資料值在資料序列中定出位置。排序屬於<strong>順序</strong>尺度的變數。</p>
+<p><strong>排序</strong>是把資料值依大小排好，並給每個值一個位置（第 1、第 2……）。名次屬於<strong>順序</strong>變數。</p>
 </div>
 </div>
 </div>
-<p>某位評審用 1 到 10 的量尺替五位演講者評分，1 分最好、10 分最差。</p>
+<p>某位美食評論家用 1 到 10 的量尺替五家麵包店評分，1 分最好、10 分最差。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>演講者</th>
+<th>麵包店</th>
 <th>A</th>
 <th>B</th>
 <th>C</th>
@@ -447,22 +447,22 @@
 <tbody>
 <tr class="odd">
 <td>評分</td>
-<td>8</td>
-<td>6</td>
-<td>10</td>
-<td>3</td>
-<td>1</td>
+<td>7</td>
+<td>4</td>
+<td>9</td>
+<td>2</td>
+<td>5</td>
 </tr>
 </tbody>
 </table>
-<p>演講者 E 分數最低（1 分），排名第一；D 次低（3 分），排名第二，其餘依此類推。</p>
+<p>麵包店 D 分數最低（2 分），排名第一；B 次低（4 分），排名第二，其餘依此類推。</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>演講者</th>
-<th>E</th>
+<th>麵包店</th>
 <th>D</th>
 <th>B</th>
+<th>E</th>
 <th>A</th>
 <th>C</th>
 </tr>
@@ -470,11 +470,11 @@
 <tbody>
 <tr class="odd">
 <td>評分</td>
-<td>1</td>
-<td>3</td>
-<td>6</td>
-<td>8</td>
-<td>10</td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+<td>9</td>
 </tr>
 <tr class="even">
 <td>名次</td>
@@ -489,11 +489,11 @@
 </section>
 <section id="有同分時的排序" class="slide level2">
 <h2>有同分時的排序</h2>
-<p>假設兩位以上的演講者得到相同分數：</p>
+<p>假設兩家以上的麵包店得到相同分數：</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>演講者</th>
+<th>麵包店</th>
 <th>A</th>
 <th>B</th>
 <th>C</th>
@@ -504,11 +504,11 @@
 <tbody>
 <tr class="odd">
 <td>評分</td>
-<td>8</td>
-<td>6</td>
-<td>10</td>
-<td>6</td>
-<td>3</td>
+<td>7</td>
+<td>4</td>
+<td>9</td>
+<td>4</td>
+<td>2</td>
 </tr>
 </tbody>
 </table>
@@ -521,18 +521,17 @@
 <p><strong>同分的處理規則</strong></p>
 </div>
 <div class="callout-content">
-<p>名次同分時，必須採用這些<strong>名次的平均數</strong>。此處 D 與 B 並列第 2、第 3 名，兩人的名次都是</p>
-<p><span class="math display">\frac{2 + 3}{2} = \frac{5}{2} = 2.5</span></p>
+<p>同分的數值各自取它們原本會占據之<strong>名次的平均數</strong>。B 與 D 並列第 2、第 3 名，因此兩者的名次都是 <span class="math inline">(2 + 3)/2 = 2.5</span>。</p>
 </div>
 </div>
 </div>
 <table class="caption-top">
 <thead>
 <tr class="header">
-<th>演講者</th>
+<th>麵包店</th>
 <th>E</th>
-<th>D</th>
 <th>B</th>
+<th>D</th>
 <th>A</th>
 <th>C</th>
 </tr>
@@ -540,11 +539,11 @@
 <tbody>
 <tr class="odd">
 <td>評分</td>
-<td>3</td>
-<td>6</td>
-<td>6</td>
-<td>8</td>
-<td>10</td>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>7</td>
+<td>9</td>
 </tr>
 <tr class="even">
 <td>名次</td>
@@ -556,26 +555,26 @@
 </tr>
 </tbody>
 </table>
-<p>資料常常本來就是名次。P 值方法僅限於常態或卡方分配的檢定。</p>
+<p>有時資料本來就是名次。本章的臨界值表不提供 P 值；以查表求 P 值，只適用於使用常態或卡方分配的檢定。</p>
 </section>
 <section id="排序的-r-實作" class="slide level2">
 <h2>排序的 R 實作</h2>
 <p><strong>準備資料</strong>——<code>rank()</code> 由小到大排序，並且預設把同分者指定為這些名次的<strong>平均數</strong>，正好就是上述規則。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>rating <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">10</span>, <span class="dv">6</span>, <span class="dv">3</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>rating <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">4</span>, <span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">2</span>)</span>
 <span id="cb1-2"><a href=""></a></span>
 <span id="cb1-3"><a href=""></a><span class="fu">rank</span>(rating)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 4.0 2.5 5.0 2.5 1.0</code></pre>
 </div>
 </div>
-<p>兩位得 6 分的演講者原本會占據第 2 與第 3 名，所以各得名次 2.5。</p>
+<p>兩家得 4 分的麵包店原本會占據第 2 與第 3 名，所以各得名次 2.5。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a><span class="fu">sort</span>(rating)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  3  6  6  8 10</code></pre>
+<pre><code>[1] 2 4 4 7 9</code></pre>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a><span class="fu">rank</span>(<span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">10</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a><span class="fu">rank</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">9</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 1.0 2.5 2.5 4.0 5.0</code></pre>
 </div>
@@ -588,7 +587,7 @@
 </section>
 <section id="單一樣本符號檢定" class="slide level2">
 <h2>單一樣本符號檢定</h2>
-<p>最簡單的無母數檢定是<strong>單一樣本的符號檢定</strong>，用來檢定某個樣本所對應的中位數值。</p>
+<p>最簡單的無母數檢定是<strong>單一樣本符號檢定</strong>，用來檢定母體中位數是否等於某個主張值。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -598,17 +597,17 @@
 <p><strong>單一樣本符號檢定</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>單一樣本符號檢定</strong>是用來檢定<strong>母體中位數</strong>數值的無母數檢定。</p>
+<p><strong>單一樣本符號檢定</strong>只利用資料與主張中位數之差的正負號，檢定<strong>母體中位數</strong>的主張值。</p>
 </div>
 </div>
 </div>
-<p>研究者先對母體中位數假設一個特定數值，接著抽取隨機樣本，並把每個資料值與這個假設中位數比較。</p>
+<p>把每個樣本值與主張的中位數比較：</p>
 <ul>
 <li>資料值<strong>高於</strong>假設中位數，給一個<strong>正號</strong>。</li>
 <li>資料值<strong>低於</strong>假設中位數，給一個<strong>負號</strong>。</li>
 <li>資料值<strong>恰好等於</strong>假設中位數，給 <strong>0</strong>。</li>
 </ul>
-<p>若 <span class="math inline">H_0</span> 為真，正號個數應與負號個數大致相等；若 <span class="math inline">H_0</span> 不為真，正號或負號的個數就會明顯偏多。</p>
+<p>若 <span class="math inline">H_0</span> 為真，數值落在中位數之上或之下的機會相同，正號與負號應大致一樣多；某一種符號明顯偏多，就是不利於 <span class="math inline">H_0</span> 的證據。</p>
 </section>
 <section id="符號檢定的檢定統計量" class="slide level2">
 <h2>符號檢定的檢定統計量</h2>
@@ -764,7 +763,7 @@
 </div>
 <div class="callout-content">
 <p>某物流分析師假設桃園一座跨境電商物流中心每日出貨包裹數的中位數為 500 件。隨機抽出 40 天，其中有 15 天的出貨量少於 500 件<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，檢定「每日出貨包裹數的中位數為 500」這項主張。</p>
-<p>回到 <a href="#/example-13-3">Example 13-3</a></p>
+<p>回到 <a href="#/example-13-3">範例 13-3</a></p>
 </div>
 </div>
 </div>
@@ -819,7 +818,7 @@
 </section>
 <section id="x-要取哪一個個數" class="slide level2">
 <h2><span class="math inline">X</span> 要取哪一個個數？</h2>
-<p>假設研究者主張某市住宅屋齡的中位數為 40 年，而在 100 戶的隨機樣本中有 68 戶屋齡超過 40 年。此時會有 68 個正號與 32 個負號，所以 <span class="math inline">X = 32</span>——兩者中較小的那一個。</p>
+<p>假設主張的外送時間中位數為 30 分鐘，在 80 筆隨機抽出的外送中，有 51 筆超過 30 分鐘、29 筆少於 30 分鐘。正號有 51 個、負號有 29 個，因此 <span class="math inline">X = 29</span>，也就是較少的那個個數。</p>
 <div class="callout callout-warning callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -829,9 +828,9 @@
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>因為符號檢定取正負號中<strong>個數較少</strong>者，所以這個檢定不是<strong>雙尾</strong>檢定就是<strong>左尾</strong>檢定。雙尾檢定時，臨界值取自標準常態分配的左側。若要做<strong>右尾</strong>符號檢定，公式改為</p>
+<p>取<strong>較少</strong>的個數會使 <span class="math inline">z</span> 為負，所以雙尾檢定拿 <span class="math inline">z</span> 與<strong>左側</strong>臨界值比較，左尾檢定也是如此。若是<strong>右尾</strong>檢定，公式改為</p>
 <p><span class="math display">z = \frac{(X - 0.5) - 0.5n}{\sqrt{n}/2}</span></p>
-<p>而且 <span class="math inline">X</span> 改取正負號中<strong>個數較多</strong>者。此時假設為 <span class="math inline">H_0</span>：中位數 <span class="math inline">= k</span>、<span class="math inline">H_1</span>：中位數 <span class="math inline">&gt; k</span>，臨界值取自 <span class="math inline">z</span> 分配的右側。</p>
+<p>其中 <span class="math inline">X</span> 取<strong>較多</strong>的個數；假設為 <span class="math inline">H_0</span>：中位數 <span class="math inline">= k</span>、<span class="math inline">H_1</span>：中位數 <span class="math inline">&gt; k</span>，臨界值落在右尾。</p>
 </div>
 </div>
 </div>
@@ -848,7 +847,7 @@
 <p><strong>成對樣本符號檢定</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>成對樣本符號檢定</strong>是在樣本為<strong>相依</strong>時，用來檢定兩個<strong>母體中位數</strong>之差的無母數檢定。</p>
+<p><strong>成對樣本符號檢定</strong>只看每一對差的正負號，用來比較兩個<strong>相依</strong>樣本。</p>
 </div>
 </div>
 </div>
@@ -881,7 +880,7 @@
 <p><strong>導入新揀貨系統前後的揀錯件數</strong></p>
 </div>
 <div class="callout-content">
-<p>某倉儲主管認為，若以燈號揀貨系統取代紙本揀貨單，每班的揀錯件數可以減少。挑選 10 位揀貨員，分別記錄系統導入前一個班次與導入後一個班次的揀錯件數<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，主管能否推論新系統減少了揀錯件數？</p>
+<p>某倉庫以燈號揀貨系統取代紙本揀貨單。下表為十位揀貨員在導入前一個班次（<span class="math inline">X_B</span>）與導入後一個班次（<span class="math inline">X_A</span>）的揀錯件數<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，是否有足夠證據說這套系統減少了揀錯件數？</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1041,8 +1040,8 @@
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>進行<strong>單尾</strong>符號檢定時，研究者必須先仔細檢視資料，判斷資料是否<strong>支持虛無假設</strong>。如果資料支持 <span class="math inline">H_0</span>，就沒有必要做這個檢定。</p>
-<p>在範例 13-3 中，<span class="math inline">H_0</span> 主張揀錯件數不會減少。如果負號多於正號，資料就是支持 <span class="math inline">H_0</span>，因為這代表導入前的值 <span class="math inline">X_B</span> 多半小於導入後的值 <span class="math inline">X_A</span>，研究者到此就可以停止。範例 13-3 的正號占多數，所以才繼續進行檢定程序。</p>
+<p>進行<strong>單尾</strong>符號檢定之前，先看看正負號。若它們的方向與 <span class="math inline">H_1</span> <strong>相反</strong>，資料就不可能支持 <span class="math inline">H_1</span>，不必檢定。</p>
+<p>在範例 13-3 中，<span class="math inline">H_1</span> 說揀錯件數減少，也就是差 <span class="math inline">X_B - X_A</span> 多為<strong>正</strong>。若負號占多數，就可以直接停止；這裡正號占多數（7 比 2），所以值得繼續檢定。</p>
 <p>當樣本數為 <strong>26 以上</strong>時，就像<a href="#/example-13-2">範例 13-2</a>那樣使用常態近似。</p>
 </div>
 </div>
@@ -1055,7 +1054,7 @@
 </section>
 <section id="為什麼要用等級" class="slide level2">
 <h2>為什麼要用等級？</h2>
-<p>符號檢定不考慮資料的<strong>大小</strong>：不論一個數值低於中位數 1 分還是 100 分，都只得到一個負號。<strong>Wilcoxon 檢定</strong>則透過等級把差異的大小納入考量。</p>
+<p>符號檢定不管數值離中位數<strong>有多遠</strong>：低 1 個單位與低 100 個單位都只得到一個負號。<strong>Wilcoxon 檢定</strong>改用等級，保留了部分大小的資訊。</p>
 <p>本章的兩種檢定是：用於<em>獨立</em>樣本的 <strong>Wilcoxon 等級和檢定</strong>（本節），以及用於<em>相依</em>樣本的 <strong>Wilcoxon 符號等級檢定</strong>（第13-4節）。兩者都用來比較分配。其母數版本分別是獨立樣本的 <span class="math inline">z</span> 與 <span class="math inline">t</span> 檢定，以及相依樣本的 <span class="math inline">t</span> 檢定。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -1066,11 +1065,11 @@
 <p><strong>Wilcoxon 等級和檢定</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Wilcoxon 等級和檢定</strong>（有時稱為 <strong>Mann-Whitney 檢定</strong>）是利用等級來判斷兩個<strong>獨立</strong>樣本是否取自具有<strong>相同分配</strong>之母體的無母數檢定。</p>
+<p><strong>Wilcoxon 等級和檢定</strong>（又稱 <strong>Mann-Whitney 檢定</strong>）利用等級，檢定兩個<strong>獨立</strong>樣本是否來自<strong>分配相同</strong>的母體。</p>
 </div>
 </div>
 </div>
-<p>在此檢定中，兩個樣本的資料值會被<strong>合併後一起排序</strong>。若 <span class="math inline">H_0</span> 為真，兩個樣本中的數值所得到的等級應該差不多，因此等級和也應該接近。若等級和相差很大，就表示兩個分配並不相同，<span class="math inline">H_0</span> 應被拒絕。</p>
+<p>把兩個樣本<strong>合併後一起排等級</strong>。若 <span class="math inline">H_0</span> 為真，高低等級應平均地分散在兩個樣本中，每個樣本的等級和應接近依其樣本數所預期的值；等級和偏離太多，就是不利於 <span class="math inline">H_0</span> 的證據。</p>
 </section>
 <section id="假設條件與公式" class="slide level2">
 <h2>假設條件與公式</h2>
@@ -1285,7 +1284,7 @@
 <p><span class="math display">R = 1 + 2 + 3 + 5 + 6 + 7 + 8 + 11.5 + 13 + 15 + 20 = 91.5</span></p>
 <p><strong>步驟 3c.</strong> 以 <span class="math inline">n_1 = 11</span>、<span class="math inline">n_2 = 12</span> 代入公式。</p>
 <p><span class="math display">\mu_R = \frac{11(11 + 12 + 1)}{2} = 132 \qquad \sigma_R = \sqrt{\frac{(11)(12)(11 + 12 + 1)}{12}} = \sqrt{264} = 16.248</span></p>
-<p><span class="math display">z = \frac{R - \mu_R}{\sigma_R} = \frac{91.5 - 132}{16.248} = -2.493</span></p>
+<p><span class="math display">z = \frac{R - \mu_R}{\sigma_R} = \frac{91.5 - 132}{16.248} = -2.49</span></p>
 </div>
 </div>
 </div>
@@ -1337,16 +1336,16 @@
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 4.</strong> 做成決策。因為 <span class="math inline">-2.493 &lt; -1.96</span>，所以<strong>拒絕</strong>虛無假設。</p>
+<p><strong>步驟 4.</strong> 做成決策。因為 <span class="math inline">-2.49 &lt; -1.96</span>，所以<strong>拒絕</strong>虛無假設。</p>
 <p><strong>步驟 5.</strong> 總結結果。有足夠證據支持「兩座物流中心的揀貨時間有差異」這項主張。</p>
-<p><strong>P 值.</strong> 本檢定為雙尾，所以 P 值是 <span class="math inline">z = -2.493</span> 左側面積的兩倍。</p>
+<p><strong>P 值.</strong> 本檢定為雙尾，所以 P 值是 <span class="math inline">z = -2.49</span> 左側面積的兩倍。查表 A-4 得 0.0064，因此 <span class="math inline">P = 2(0.0064) = 0.0128</span>。</p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href=""></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(z)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href=""></a><span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="sc">-</span><span class="fl">2.49</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.01268107</code></pre>
+<pre><code>[1] 0.01277431</code></pre>
 </div>
 </div>
-<p>因為 <span class="math inline">P = 0.0127 &lt; 0.05</span>，拒絕 <span class="math inline">H_0</span>，與傳統方法的決策一致。</p>
+<p>因為 <span class="math inline">P = 0.0128 &lt; 0.05</span>，拒絕 <span class="math inline">H_0</span>，與傳統方法的決策一致。</p>
 </div>
 </div>
 </div>
@@ -1374,7 +1373,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>注意</strong></p>
 </div>
 <div class="callout-content">
-<p>這裡教的手算採用單純的常態近似，既沒有同分校正也沒有連續性校正，得到 <span class="math inline">P = 0.0127</span>。<code>wilcox.test()</code> 預設會做連續性校正，因此報告 <span class="math inline">P = 0.0138</span>。兩個 P 值都遠小於 <span class="math inline">\alpha = 0.05</span>，決策不變。</p>
+<p>這裡教的手算採用單純的常態近似，既沒有同分校正也沒有連續性校正，得到 <span class="math inline">P = 0.0128</span>。<code>wilcox.test()</code> 預設會做連續性校正，因此報告 <span class="math inline">P = 0.0138</span>。兩個 P 值都遠小於 <span class="math inline">\alpha = 0.05</span>，決策不變。</p>
 </div>
 </div>
 </div>
@@ -1386,7 +1385,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="wilcoxon-符號等級檢定" class="slide level2">
 <h2>Wilcoxon 符號等級檢定</h2>
-<p>當樣本是<strong>相依</strong>的（例如對同一批受試者做前後測），就可以用 Wilcoxon 符號等級檢定取代相依樣本的 <span class="math inline">t</span> 檢定。這個檢定同樣不要求常態性條件。</p>
+<p>對<strong>相依</strong>樣本（例如同一批受試者的前後測），Wilcoxon 符號等級檢定可取代成對 <span class="math inline">t</span> 檢定，而且不需要常態性。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1396,7 +1395,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Wilcoxon 符號等級檢定</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Wilcoxon 符號等級檢定</strong>是用來檢定兩個<strong>相依</strong>樣本是否取自具有<strong>相同分配</strong>之兩個母體的無母數檢定。</p>
+<p><strong>Wilcoxon 符號等級檢定</strong>利用成對差的等級，檢定兩個<strong>相依</strong>樣本是否來自<strong>分配相同</strong>的母體。</p>
 </div>
 </div>
 </div>
@@ -1477,7 +1476,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>新增語音自助選單前後的客訴件數</strong></p>
 </div>
 <div class="callout-content">
-<p>某客服中心主管想了解，在客服專線新增語音自助選單後，每日升級處理的客訴件數是否會改變。分別記錄新增選單前 7 天，以及隔週對應 7 天的升級客訴件數<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，是否有足夠證據支持「新增選單前後的升級客訴件數有差異」這項主張？</p>
+<p>某客服中心在客服專線新增了語音自助選單。下表記錄新增前一週每天的升級客訴件數，以及新增後一週同一星期的件數<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，是否有足夠證據說升級客訴件數有改變？</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -1489,37 +1488,37 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <tbody>
 <tr class="odd">
 <td>週一</td>
+<td>12</td>
 <td>9</td>
-<td>7</td>
 </tr>
 <tr class="even">
 <td>週二</td>
-<td>4</td>
-<td>5</td>
+<td>6</td>
+<td>8</td>
 </tr>
 <tr class="odd">
 <td>週三</td>
-<td>5</td>
+<td>11</td>
 <td>6</td>
 </tr>
 <tr class="even">
 <td>週四</td>
 <td>8</td>
-<td>5</td>
+<td>6</td>
 </tr>
 <tr class="odd">
 <td>週五</td>
 <td>7</td>
-<td>3</td>
+<td>8</td>
 </tr>
 <tr class="even">
 <td>週六</td>
-<td>10</td>
-<td>8</td>
+<td>15</td>
+<td>9</td>
 </tr>
 <tr class="odd">
 <td>週日</td>
-<td>14</td>
+<td>10</td>
 <td>6</td>
 </tr>
 </tbody>
@@ -1568,66 +1567,66 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <tbody>
 <tr class="odd">
 <td>週一</td>
+<td>12</td>
 <td>9</td>
-<td>7</td>
-<td>2</td>
-<td>2</td>
-<td>3.5</td>
-<td><span class="math inline">+3.5</span></td>
+<td>3</td>
+<td>3</td>
+<td>4</td>
+<td><span class="math inline">+4</span></td>
 </tr>
 <tr class="even">
 <td>週二</td>
-<td>4</td>
-<td>5</td>
-<td><span class="math inline">-1</span></td>
-<td>1</td>
-<td>1.5</td>
-<td><span class="math inline">-1.5</span></td>
+<td>6</td>
+<td>8</td>
+<td><span class="math inline">-2</span></td>
+<td>2</td>
+<td>2.5</td>
+<td><span class="math inline">-2.5</span></td>
 </tr>
 <tr class="odd">
 <td>週三</td>
-<td>5</td>
+<td>11</td>
 <td>6</td>
-<td><span class="math inline">-1</span></td>
-<td>1</td>
-<td>1.5</td>
-<td><span class="math inline">-1.5</span></td>
-</tr>
-<tr class="even">
-<td>週四</td>
-<td>8</td>
 <td>5</td>
-<td>3</td>
-<td>3</td>
 <td>5</td>
-<td><span class="math inline">+5</span></td>
-</tr>
-<tr class="odd">
-<td>週五</td>
-<td>7</td>
-<td>3</td>
-<td>4</td>
-<td>4</td>
 <td>6</td>
 <td><span class="math inline">+6</span></td>
 </tr>
 <tr class="even">
-<td>週六</td>
-<td>10</td>
+<td>週四</td>
 <td>8</td>
+<td>6</td>
 <td>2</td>
 <td>2</td>
-<td>3.5</td>
-<td><span class="math inline">+3.5</span></td>
+<td>2.5</td>
+<td><span class="math inline">+2.5</span></td>
+</tr>
+<tr class="odd">
+<td>週五</td>
+<td>7</td>
+<td>8</td>
+<td><span class="math inline">-1</span></td>
+<td>1</td>
+<td>1</td>
+<td><span class="math inline">-1</span></td>
+</tr>
+<tr class="even">
+<td>週六</td>
+<td>15</td>
+<td>9</td>
+<td>6</td>
+<td>6</td>
+<td>7</td>
+<td><span class="math inline">+7</span></td>
 </tr>
 <tr class="odd">
 <td>週日</td>
-<td>14</td>
+<td>10</td>
 <td>6</td>
-<td>8</td>
-<td>8</td>
-<td>7</td>
-<td><span class="math inline">+7</span></td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td><span class="math inline">+5</span></td>
 </tr>
 </tbody>
 </table>
@@ -1647,25 +1646,25 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>步驟 3 (f)、(g).</strong> 分別加總正等級與負等級，取絕對值較小者。</p>
-<p><span class="math display">\text{正等級和} = (+3.5) + (+5) + (+6) + (+3.5) + (+7) = +25</span></p>
-<p><span class="math display">\text{負等級和} = (-1.5) + (-1.5) = -3 \qquad \Rightarrow \qquad w_s = \lvert -3 \rvert = 3</span></p>
+<p><span class="math display">\text{正等級和} = (+4) + (+6) + (+2.5) + (+7) + (+5) = +24.5</span></p>
+<p><span class="math display">\text{負等級和} = (-2.5) + (-1) = -3.5 \qquad \Rightarrow \qquad w_s = \lvert -3.5 \rvert = 3.5</span></p>
 <div class="cell" data-layout-align="center">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href=""></a>complaints_before <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">10</span>, <span class="dv">14</span>)</span>
-<span id="cb34-2"><a href=""></a>complaints_after  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>,  <span class="dv">8</span>,  <span class="dv">6</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href=""></a>complaints_before <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">6</span>, <span class="dv">11</span>, <span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">15</span>, <span class="dv">10</span>)</span>
+<span id="cb34-2"><a href=""></a>complaints_after  <span class="ot">&lt;-</span> <span class="fu">c</span>( <span class="dv">9</span>, <span class="dv">8</span>,  <span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>,  <span class="dv">9</span>,  <span class="dv">6</span>)</span>
 <span id="cb34-3"><a href=""></a>differences  <span class="ot">&lt;-</span> complaints_before <span class="sc">-</span> complaints_after</span>
 <span id="cb34-4"><a href=""></a>signed_ranks <span class="ot">&lt;-</span> <span class="fu">sign</span>(differences) <span class="sc">*</span> <span class="fu">rank</span>(<span class="fu">abs</span>(differences))</span>
 <span id="cb34-5"><a href=""></a></span>
 <span id="cb34-6"><a href=""></a>signed_ranks</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1]  3.5 -1.5 -1.5  5.0  6.0  3.5  7.0</code></pre>
+<pre><code>[1]  4.0 -2.5  6.0  2.5 -1.0  7.0  5.0</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href=""></a><span class="fu">sum</span>(signed_ranks[signed_ranks <span class="sc">&gt;</span> <span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 25</code></pre>
+<pre><code>[1] 24.5</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href=""></a><span class="fu">sum</span>(signed_ranks[signed_ranks <span class="sc">&lt;</span> <span class="dv">0</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] -3</code></pre>
+<pre><code>[1] -3.5</code></pre>
 </div>
 </div>
 </div>
@@ -1683,8 +1682,8 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 4.</strong> 做成決策。若檢定統計量小於或等於臨界值就拒絕 <span class="math inline">H_0</span>。此處 <span class="math inline">3 &gt; 2</span>，所以<strong>不拒絕</strong>虛無假設。</p>
-<p><strong>步驟 5.</strong> 總結結果。在 <span class="math inline">\alpha = 0.05</span> 下沒有足夠證據支持「新增選單前後的升級客訴件數有差異」這項主張。因此新增語音自助選單大概沒有改變升級客訴的件數。</p>
+<p><strong>步驟 4.</strong> 做成決策。若檢定統計量小於或等於臨界值就拒絕 <span class="math inline">H_0</span>。此處 <span class="math inline">3.5 &gt; 2</span>，所以<strong>不拒絕</strong>虛無假設。</p>
+<p><strong>步驟 5.</strong> 總結結果。在 <span class="math inline">\alpha = 0.05</span> 下沒有足夠證據支持「新增選單前後的升級客訴件數有差異」這項主張。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href=""></a><span class="fu">wilcox.test</span>(complaints_before, complaints_after, <span class="at">paired =</span> <span class="cn">TRUE</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1692,19 +1691,19 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
     Wilcoxon signed rank test with continuity correction
 
 data:  complaints_before and complaints_after
-V = 25, p-value = 0.07488
+V = 24.5, p-value = 0.09039
 alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 </div>
-<p>R 報告 <span class="math inline">V = 25</span>，也就是<strong>正</strong>等級之和；而 <span class="math inline">w_s = 3</span> 則是兩個和中較小者。P 值 <span class="math inline">0.0749 &gt; 0.05</span>，導出相同的決策。</p>
+<p>R 報告 <span class="math inline">V = 24.5</span>，也就是<strong>正</strong>等級之和；而 <span class="math inline">w_s = 3.5</span> 則是兩個和中較小者。P 值 <span class="math inline">0.0904 &gt; 0.05</span>，導出相同的決策。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="符號等級檢定的道理" class="slide level2">
 <h2>符號等級檢定的道理</h2>
-<p>以減重飲食為例。如果這套飲食有效，多數人的後測體重會小於前測體重。以前測減後測時，多數符號會是<strong>正</strong>的，而<strong>負</strong>等級和的絕對值會<strong>很小</strong>——很可能小於表 A-11 的臨界值，於是拒絕 <span class="math inline">H_0</span>。</p>
-<p>如果這套飲食<strong>無效</strong>，有些人變重、有些人變輕、有些人差不多。此時正等級和與負等級和的絕對值會大致相等，各約為所有等級總和的一半。兩者中較小的絕對值仍會<strong>大於</strong>臨界值，於是不拒絕 <span class="math inline">H_0</span>。</p>
+<p>假設一門訓練課程是為了減少包裝錯誤。若課程有效，多數員工上課後的錯誤較少，差 <span class="math inline">X_B - X_A</span> 多半為<strong>正</strong>。少數的負差只占到小的等級，因此<strong>負</strong>等級和<strong>很小</strong>，很可能不超過表 A-11 的臨界值，於是拒絕 <span class="math inline">H_0</span>。</p>
+<p>若課程<strong>無效</strong>，差有正有負，正、負等級和各約占全部等級和的一半。較小的那個和就<strong>太大</strong>，達不到臨界值，不拒絕 <span class="math inline">H_0</span>。</p>
 </section></section>
 <section>
 <section id="第13-5節kruskal-wallis-檢定" class="title-slide slide level1 center" data-background-color="#2c4a6e">
@@ -1713,7 +1712,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="kruskal-wallis-檢定" class="slide level2">
 <h2>Kruskal-Wallis 檢定</h2>
-<p>變異數分析用 <span class="math inline">F</span> 檢定比較三個以上母體的平均數。ANOVA 的假設條件是各母體呈<strong>常態分配</strong>且<strong>母體變異數相等</strong>。當這些假設無法滿足時，可以用無母數的 Kruskal-Wallis 檢定（有時稱為 <strong><span class="math inline">H</span> 檢定</strong>）來比較三個以上的平均數。</p>
+<p>ANOVA 比較三個以上的平均數，但假設母體為<strong>常態</strong>且<strong>變異數相等</strong>。這些假設不成立時，就改用以等級為基礎的 <strong>Kruskal-Wallis 檢定</strong>（<strong><span class="math inline">H</span> 檢定</strong>）。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1723,7 +1722,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 <p><strong>Kruskal-Wallis 檢定</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Kruskal-Wallis 檢定</strong>是用來判斷<strong>三個以上</strong>的樣本是否取自具有<strong>相同分配</strong>之母體的無母數檢定。</p>
+<p><strong>Kruskal-Wallis 檢定</strong>利用等級，檢定<strong>三個以上</strong>的獨立樣本是否來自<strong>分配相同</strong>的母體。</p>
 </div>
 </div>
 </div>
@@ -1747,7 +1746,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="h-統計量" class="slide level2">
 <h2><span class="math inline">H</span> 統計量</h2>
-<p>在 Kruskal-Wallis 檢定中，先把所有資料值視為一個整體加以排序，再把等級依組拆開並計算 <span class="math inline">H</span> 公式，這個公式近似等級的變異數。若各樣本來自不同母體，等級和會有差異、<span class="math inline">H</span> 會<strong>很大</strong>，於是拒絕 <span class="math inline">H_0</span>；若來自同一母體，等級和會相近、<span class="math inline">H</span> 會<strong>很小</strong>。本檢定一律是<strong>右尾檢定</strong>，臨界值由自由度 <span class="math inline">\text{d.f.} = k - 1</span> 的<strong>表 A-6</strong>（卡方表）查得。</p>
+<p>把所有數值合併排等級，再分別加總各樣本的等級。<span class="math inline">H</span> 衡量各樣本等級和偏離「分配相同」時應有之值的程度：等級和相近時 <span class="math inline">H</span> 小，差異大時 <span class="math inline">H</span> 大。因此這是<strong>右尾</strong>檢定，臨界值查<strong>表 A-6</strong>（卡方），<span class="math inline">\text{d.f.} = k - 1</span>。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -1999,7 +1998,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 </section>
 <section id="spearman-等級相關係數" class="slide level2">
 <h2>Spearman 等級相關係數</h2>
-<p>第10章用介於 <span class="math inline">-1</span> 與 <span class="math inline">+1</span> 之間的 Pearson 相關係數判斷兩個變數是否<strong>線性相關</strong>。該處檢定 <span class="math inline">\rho = 0</span> 需假設母體呈<strong>常態分配</strong>；若此假設無法滿足而資料可排定等級，就改用無母數版本。</p>
+<p>第10章的 Pearson 相關係數衡量<strong>線性</strong>關聯，其檢定假設母體為常態。若這點存疑，或資料本身就是名次，就改用以等級為基礎的版本。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2009,11 +2008,11 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <p><strong>Spearman 等級相關係數</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>Spearman 等級相關係數</strong>（記為 <span class="math inline">r_s</span>）是利用<strong>等級</strong>來判斷兩個變數之間是否有關聯的無母數統計量。</p>
+<p><strong>Spearman 等級相關係數</strong> <span class="math inline">r_s</span> 是兩個變數<strong>等級</strong>之間的相關，衡量一個變數是否隨另一個變數一致地增加（或減少）。</p>
 </div>
 </div>
 </div>
-<p>計算較為簡單：分別對兩組資料排定等級，求等級差，再由這些差算出 <span class="math inline">r_s</span>。</p>
+<p>計算方式：兩個變數各自排等級，再利用成對等級之差。</p>
 <ul>
 <li>若兩組資料的等級<strong>完全相同</strong>，<span class="math inline">r_s = +1</span>。</li>
 <li>若兩組資料的等級<strong>完全相反</strong>，<span class="math inline">r_s = -1</span>。</li>
@@ -2054,7 +2053,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 </div>
 </div>
 </div>
-<p>檢定 <span class="math inline">r_s</span> 時，<span class="math inline">n \leq 30</span> 查<strong>表 A-12</strong>；<span class="math inline">n</span> 更大時用常態分配。本書一律採<strong>雙尾</strong>：<span class="math inline">H_0: \rho = 0</span>、<span class="math inline">H_1: \rho \neq 0</span>，其中 <span class="math inline">\rho</span> 為母體相關係數。</p>
+<p>檢定 <span class="math inline">r_s</span> 時，<span class="math inline">n \leq 30</span> 查<strong>表 A-12</strong>；<span class="math inline">n</span> 更大時用常態分配。本講義一律採<strong>雙尾</strong>：<span class="math inline">H_0: \rho = 0</span>、<span class="math inline">H_1: \rho \neq 0</span>，其中 <span class="math inline">\rho</span> 為母體相關係數。</p>
 </section>
 <section id="程序表求-r_s-並檢定其顯著性" class="slide level2">
 <h2>程序表：求 <span class="math inline">r_s</span> 並檢定其顯著性</h2>
@@ -2087,7 +2086,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <p><strong>供應商的下單量與品質稽核分數</strong></p>
 </div>
 <div class="callout-content">
-<p>某採購主管想了解供應商每年取得的下單量是否與該供應商的品質稽核分數有關。挑選 8 家供應商，記錄年下單量（千單位）與稽核分數（滿分 100）<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，下單量與稽核分數之間是否有顯著的線性關係？</p>
+<p>某採購主管想了解供應商每年取得的下單量是否與該供應商的品質稽核分數有關。挑選 8 家供應商，記錄年下單量（千單位）與稽核分數（滿分 100）<em>（模擬資料）</em>。在 <span class="math inline">\alpha = 0.05</span> 下，下單量與稽核分數之間是否有顯著的關係？</p>
 <pre><code>供應商     年下單量     稽核分數
    A           24           81
    B           52           72
@@ -2263,7 +2262,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 </div>
 <div class="callout-content">
 <p><strong>步驟 4.</strong> 做成決策。因為 <span class="math inline">-0.286 &gt; -0.738</span>，所以<strong>不拒絕</strong>虛無假設。</p>
-<p><strong>步驟 5.</strong> 總結結果。沒有足夠證據說供應商的下單量與品質稽核分數之間存在線性關係。</p>
+<p><strong>步驟 5.</strong> 總結結果。沒有足夠證據說供應商的下單量與品質稽核分數之間存在關係。</p>
 </div>
 </div>
 </div>
@@ -2301,7 +2300,7 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <img data-src="ch13-zh_files/figure-revealjs/s13-6-2-1.png" class="quarto-figure quarto-figure-center r-stretch" style="width:80.0%"></section>
 <section id="連串檢定" class="slide level2">
 <h2>連串檢定</h2>
-<p>抽樣時我們假定樣本是<strong>隨機</strong>抽取的。但要怎麼知道樣本資料真的是隨機的呢？其中一個方法就是使用<strong>連串檢定</strong>。在使用之前，必須先會判斷一個事件序列中有幾個<strong>連串</strong>。</p>
+<p>大多數方法都假設資料是隨機蒐集的。<strong>連串檢定</strong>利用觀察值出現的<strong>順序</strong>來檢查這一點，它的基礎是計算<strong>連串</strong>的個數。</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2311,18 +2310,18 @@ Kruskal-Wallis chi-squared = 9.62, df = 2, p-value = 0.008148</code></pre>
 <p><strong>連串</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>連串</strong>（run）是一段相同字母的連續出現，其前後若不是不同的字母，就是什麼都沒有（也就是序列的開頭或結尾）。</p>
+<p><strong>連串</strong>（run）是一段無法再延伸的相同字母：它的兩端各是不同的字母，或是序列的開頭或結尾。</p>
 </div>
 </div>
 </div>
 </section>
 <section id="序列中連串的計算" class="slide level2">
 <h2>序列中連串的計算</h2>
-<p>考慮一位研究者訪問 20 個人做調查，以 M 代表男性、F 代表女性。</p>
-<pre><code>Situation 1    M M M M M M M M M M F F F F F F F F F F
-Situation 2    F M F M F M F M F M F M F M F M F M F M
-Situation 3    F F F M M F M F M M F F M M F F M M M F</code></pre>
-<p>情境 1 看起來不隨機——先選了 10 位男性，再選 10 位女性；它只有 <strong>2 個連串</strong>。情境 2 看起來也不隨機——研究者似乎是男女交替選取；它有 <strong>20 個連串</strong>，每個字母自成一個連串。情境 3 看起來可能是隨機的；它有 <strong>11 個連串</strong>。三種情境中都是 <span class="math inline">n_1 = 10</span>、<span class="math inline">n_2 = 10</span>，並以 <span class="math inline">G</span> 表示連串數。</p>
+<p>某收銀員依顧客結帳順序記錄 16 位顧客的付款方式，C 代表現金、M 代表行動支付。</p>
+<pre><code>情境 1    C C C C C C C C M M M M M M M M
+情境 2    C M C M C M C M C M C M C M C M
+情境 3    C M M C C C M C M M C C M M M C</code></pre>
+<p>情境 1 只有 <strong>2 個連串</strong>：現金全部排在前面，很難說是隨機。情境 2 有 <strong>16 個連串</strong>，完全交替，同樣可疑。情境 3 有 <strong>9 個連串</strong>，看起來是隨機的。三種情境都是 <span class="math inline">n_1 = 8</span>、<span class="math inline">n_2 = 8</span>；<span class="math inline">G</span> 代表連串個數。</p>
 </section>
 <section id="example-13-8" class="slide level2">
 <h2>範例 13-8</h2>
@@ -2339,7 +2338,7 @@ Situation 3    F F F M M F M F M M F F M M F F M M M F</code></pre>
 <pre><code>a.   D D D X X D D X          (D = 內銷訂單，X = 外銷訂單)
 b.   L L E L E E E E L L      (E = 早班，L = 晚班)
 c.   C C P P C P P P C C P    (C = 現金，P = 刷卡)</code></pre>
-<p>回到 <a href="#/example-13-9">Example 13-9</a></p>
+<p>回到 <a href="#/example-13-9">範例 13-9</a></p>
 </div>
 </div>
 </div>
@@ -2392,12 +2391,12 @@ c.   C C P P C P P P C C P    (C = 現金，P = 刷卡)</code></pre>
 <p><strong>隨機性連串檢定</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>隨機性連串檢定</strong>是用來判斷一個資料序列是否隨機出現的無母數檢定。</p>
+<p><strong>隨機性連串檢定</strong>利用連串個數判斷一個序列是否隨機出現。</p>
 </div>
 </div>
 </div>
-<p>這個檢定看的是<strong>連串數</strong>，而不是各字母出現的次數：資料若是隨機抽取的，連串數既不應該<strong>太少</strong>，也不應該<strong>太多</strong>。連串檢定不管每一類各被選了幾個，也不管某個連串裡有幾個元素。</p>
-<p>當資料是<strong>數值</strong>時，用<strong>中位數</strong>來決定連串：先求中位數，凡高於中位數者標為 <strong>A</strong>，低於中位數者標為 <strong>B</strong>，<strong>等於中位數的資料值一律略去</strong>。</p>
+<p>只看<strong>連串個數</strong>，不看各類字母有幾個，也不看每個連串有多長。隨機序列的連串既不會<strong>太少</strong>（成群出現），也不會<strong>太多</strong>（規律交替）。</p>
+<p>若資料是<strong>數值</strong>，先求中位數；高於中位數的值記為 <strong>A</strong>，低於的記為 <strong>B</strong>，等於中位數的值略去。</p>
 <div class="callout callout-important callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -2431,7 +2430,7 @@ c.   C C P P C P P P C C P    (C = 現金，P = 刷卡)</code></pre>
 </div>
 </div>
 </div>
-<p>當 <span class="math inline">n_1 \leq 20</span> 且 <span class="math inline">n_2 \leq 20</span> 時，臨界值查<strong>表 A-13</strong>；該表的數值是<strong>雙尾檢定、<span class="math inline">\alpha = 0.05</span></strong> 的結果。例如 12 位男性與 8 位女性的樣本，連串數在 <strong>7 到 15</strong> 之間都視為隨機；若連串數為 6 以下或 16 以上，樣本大概就不是隨機的，應拒絕 <span class="math inline">H_0</span>。此時臨界值為 6 與 16。</p>
+<p>當 <span class="math inline">n_1 \leq 20</span> 且 <span class="math inline">n_2 \leq 20</span> 時，臨界值查<strong>表 A-13</strong>，表中數值為<strong>雙尾、<span class="math inline">\alpha = 0.05</span></strong> 的臨界值。例如 <span class="math inline">n_1 = 10</span>、<span class="math inline">n_2 = 12</span> 時臨界值為 7 與 17：連串個數在 <strong>8 到 16</strong> 之間與隨機相符；7 以下或 17 以上則拒絕 <span class="math inline">H_0</span>。</p>
 </section>
 <section id="程序表連串檢定" class="slide level2">
 <h2>程序表：連串檢定</h2>
@@ -2534,7 +2533,7 @@ c.   C C P P C P P P C C P    (C = 現金，P = 刷卡)</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 3 的 R 實作</strong>——與 <a href="#/example-13-8">Example 13-8</a> 一樣，用 <code>rle()</code> 數出連串的個數。</p>
+<p><strong>步驟 3 的 R 實作</strong>——與 <a href="#/example-13-8">範例 13-8</a> 一樣，用 <code>rle()</code> 數出連串的個數。</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb72"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href=""></a>order_types <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,<span class="st">"E"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,<span class="st">"E"</span>,</span>
 <span id="cb72-2"><a href=""></a>                 <span class="st">"E"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,<span class="st">"E"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"D"</span>,<span class="st">"E"</span>,<span class="st">"E"</span>)</span>
@@ -2721,7 +2720,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <p><strong>步驟 3.</strong> 求檢定統計量。數出連串個數得 <span class="math inline">G = 18</span>。</p>
 <p><span class="math display">\mu_G = \frac{2 n_1 n_2}{n_1 + n_2} + 1 = \frac{2(20)(25)}{20 + 25} + 1 = 23.222</span></p>
 <p><span class="math display">\sigma_G = \sqrt{\frac{2(20)(25)\left[2(20)(25) - 20 - 25\right]}{(20+25)^2(20+25-1)}} = \sqrt{\frac{955{,}000}{89{,}100}} = \sqrt{10.718} = 3.274</span></p>
-<p><span class="math display">z = \frac{G - \mu_G}{\sigma_G} = \frac{18 - 23.222}{3.274} = -1.595</span></p>
+<p><span class="math display">z = \frac{G - \mu_G}{\sigma_G} = \frac{18 - 23.222}{3.274} = -1.60</span></p>
 </div>
 </div>
 </div>
@@ -2784,7 +2783,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <p><strong>解題</strong></p>
 </div>
 <div class="callout-content">
-<p><strong>步驟 4.</strong> 做成決策。因為 <span class="math inline">-1.96 &lt; -1.595</span>，所以<strong>不拒絕</strong>虛無假設。</p>
+<p><strong>步驟 4.</strong> 做成決策。因為 <span class="math inline">-1.96 &lt; -1.60</span>，所以<strong>不拒絕</strong>虛無假設。</p>
 <p><strong>步驟 5.</strong> 總結結果。沒有足夠證據拒絕「目的地的出現順序是隨機的」這項主張。</p>
 </div>
 </div>
@@ -2883,7 +2882,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <p><span class="math display">z = \frac{(X + 0.5) - 0.5n}{\sqrt{n}/2}</span></p>
 <p><strong>Wilcoxon 等級和檢定</strong>公式，其中 <span class="math inline">R</span> 為樣本數較小那一組（<span class="math inline">n_1</span>）的等級和，且 <span class="math inline">n_1 \geq 10</span>、<span class="math inline">n_2 \geq 10</span>：</p>
 <p><span class="math display">z = \frac{R - \mu_R}{\sigma_R}, \qquad \mu_R = \frac{n_1(n_1 + n_2 + 1)}{2}, \qquad \sigma_R = \sqrt{\frac{n_1 n_2 (n_1 + n_2 + 1)}{12}}</span></p>
-<p><strong>Wilcoxon 符號等級檢定</strong>公式，其中 <span class="math inline">n</span> 為差不為 0 的配對數（<span class="math inline">n \geq 30</span>），<span class="math inline">w_s</span> 為符號等級和之絕對值中較小者：</p>
+<p><strong>Wilcoxon 符號等級檢定</strong>公式，其中 <span class="math inline">n</span> 為差不為 0 的配對數（<span class="math inline">n &gt; 30</span>），<span class="math inline">w_s</span> 為符號等級和之絕對值中較小者：</p>
 <p><span class="math display">z = \frac{w_s - \dfrac{n(n+1)}{4}}{\sqrt{\dfrac{n(n+1)(2n+1)}{24}}}</span></p>
 </div>
 </div>
@@ -2923,7 +2922,7 @@ N N A A N A N N N N A N A A A A A N N N N</code></pre>
 <div class="callout-content">
 <ul>
 <li><strong>母數檢定</strong>（<span class="math inline">z</span>、<span class="math inline">t</span>、<span class="math inline">F</span>）是針對母體參數的檢定，並假設母體呈常態分配；當此假設無法滿足時，改用<strong>無母數</strong>（<strong>無分配假設</strong>）方法</li>
-<li>無母數方法有<strong>六項優點</strong>——不需常態性、可用於名目或順序資料、可檢定與參數無關的假設、計算較簡單、容易理解、假設條件較少也較好驗證——以及<strong>三項缺點</strong>：較不敏感、運用的資訊較少、效率較低（符號檢定約為 <span class="math inline">z</span> 檢定的 60% 效率）</li>
+<li>無母數方法有<strong>六項優點</strong>——不需常態性、可用於名目或順序資料、可檢定與參數無關的假設、計算較簡單、容易理解、假設條件較少也較好驗證——以及<strong>三項缺點</strong>：較不敏感、運用的資訊較少、效率較低（資料為常態時，符號檢定的效率約為 <span class="math inline">z</span> 檢定的 64%）</li>
 <li><strong>同分時取這些名次的平均數作為等級</strong></li>
 <li><strong>符號檢定</strong>檢定<strong>中位數</strong>：<span class="math inline">n \leq 25</span> 時以正負號中個數較少者為檢定統計量（表 A-10），<span class="math inline">n &gt; 25</span> 時用 <span class="math inline">z = \dfrac{(X+0.5) - 0.5n}{\sqrt{n}/2}</span>（表 A-4）；值為 0 者一律捨去</li>
 <li><strong>成對樣本符號檢定</strong>以 <span class="math inline">X_B - X_A</span> 的正負號比較兩個<strong>相依</strong>樣本</li>

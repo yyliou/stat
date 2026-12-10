@@ -1,0 +1,79 @@
+---
+title: "Exercise 9"
+author: "A114290001"
+date: "`r Sys.Date()`"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+# Question 1
+
+## Part 1: P(z < 1.28)
+
+```{r}
+p_q1_1 <- pnorm(1.28)
+cat("P(z < 1.28):", p_q1_1, "\n")
+
+p_q1_2 <- pnorm(-0.75, lower.tail = FALSE)
+cat("P(z > -0.75):", p_q1_2, "\n")
+
+p_q1_3 <- pnorm(2.10) - pnorm(-1.50)
+cat("P(-1.50 < z < 2.10):", p_q1_3, "\n")
+
+z_q1_4 <- qnorm(0.95)
+cat("z with area 0.95 to its left:", z_q1_4, "\n")
+
+```
+# Question 2
+
+```{r}
+mu <- 100
+sigma <- 15
+
+p_q2_1 <- pnorm(120, mean = mu, sd = sigma, lower.tail = FALSE)
+cat("P(X > 120):", p_q2_1, "\n")
+
+p_q2_2 <- pnorm(115, mean = mu, sd = sigma) - pnorm(90, mean = mu, sd = sigma)
+cat("P(90 < X < 115):", p_q2_2, "\n")
+
+z_120 <- (120 - mu) / sigma
+p_q2_3 <- pnorm(z_120, lower.tail = FALSE)
+cat("z score for X = 120:", z_120, "\n")
+cat("Verified P(Z > z):", p_q2_3, "\n")
+```
+# Question 3
+
+```{r}
+top_5_score <- qnorm(0.95, mean = mu, sd = sigma)
+cat("IQ score separating the top 5%:", top_5_score, "\n")
+
+mid_90_bounds <- qnorm(c(0.05, 0.95), mean = mu, sd = sigma)
+cat("Lower bound (5th percentile):", mid_90_bounds[1], "\n")
+cat("Upper bound (95th percentile):", mid_90_bounds[2], "\n")
+
+library(ggplot2)
+
+x_vals <- seq(mu - 4 * sigma, mu + 4 * sigma, length.out = 400)
+df_norm <- data.frame(
+  x = x_vals,
+  y = dnorm(x_vals, mean = mu, sd = sigma)
+)
+
+shade_vals <- seq(mid_90_bounds[1], mid_90_bounds[2], length.out = 200)
+df_shade <- data.frame(
+  x = shade_vals,
+  y = dnorm(shade_vals, mean = mu, sd = sigma)
+)
+
+ggplot(df_norm, aes(x = x, y = y)) +
+  geom_line(linewidth = 1) +
+  geom_area(data = df_shade, aes(x = x, y = y), fill = "skyblue", alpha = 0.6) +
+  labs(
+    title = "Normal Distribution of IQ (mu = 100, sigma = 15) with Middle 90% Shaded",
+    x = "IQ Score (X)",
+    y = "Density"
+  ) +
+  theme_minimal()
+```
